@@ -203,11 +203,17 @@ VOCAB_DECK = f"{DECK_ROOT}::Vocab"
 LESSON_DECK = f"{DECK_ROOT}::Lessons"
 BASICS_DECK = f"{DECK_ROOT}::Kanji N5-N4"
 BASICS_LEVELS = ("5", "4")
+# Katakana Words (2026-11-27, user's request, to drill reading loanwords):
+# every Words card whose Front is all katakana (コップ, エレベーター) lives
+# here for good, studied or not, unless it is new and a lesson mentions it
+# (then Lessons first). A lane of Words, so the words seed still owns it.
+KATAKANA_DECK = f"{DECK_ROOT}::Katakana Words"
+_KATAKANA_WORD = re.compile(r"^[ァ-ヺー・]+$")
 MATURE_DAYS = 21                # Anki's "mature": interval of 21 days or more
 # Home deck -> its lanes: a seed treats a card in one of them as in place.
 # Every study deck a lesson can mention belongs here (a future deck too), with
 # the tag its seed gives every note, so its lane cards stay in its seed's scope.
-LANES = {KANJI_DECK: (LESSON_DECK, BASICS_DECK), WORD_DECK: (LESSON_DECK,),
+LANES = {KANJI_DECK: (LESSON_DECK, BASICS_DECK), WORD_DECK: (LESSON_DECK, KATAKANA_DECK),
          VERB_DECK: (LESSON_DECK,), NUMBER_DECK: (LESSON_DECK,)}
 LANE_HOME_TAGS = {WORD_DECK: "word", VERB_DECK: "verb", KANJI_DECK: "core_kanji",
                   NUMBER_DECK: "numbers"}
@@ -1652,7 +1658,8 @@ def fill_lanes(dry_run=False):
     """Move cards between home decks and their fast lanes (LANES). A new card
     goes to LESSON_DECK if a lesson mentions it (references.tsv; for Core Kanji
     also a kanji inside a mentioned word), else a new N5/N4 kanji to
-    BASICS_DECK, else it stays home. A mature card (interval >= MATURE_DAYS)
+    BASICS_DECK, else it stays home. A katakana word goes to KATAKANA_DECK
+    (new and lesson-mentioned: LESSON_DECK first). A mature card (interval >= MATURE_DAYS)
     goes home; a young one stays where it is. Runs first in --order. Moving
     keeps the note, its format and its review history."""
     _require_anki()
@@ -1662,6 +1669,10 @@ def fill_lanes(dry_run=False):
 
     def target(home, card):
         front = _field(card, "Front")
+        if home == WORD_DECK and _KATAKANA_WORD.match(front):
+            if card["type"] == 0 and front in mentioned:
+                return LESSON_DECK
+            return KATAKANA_DECK
         if card["interval"] >= MATURE_DAYS:
             return home
         if card["type"] != 0:            # studied but young: stays put

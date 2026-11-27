@@ -14,7 +14,7 @@ Reported as drift:
 
 Not drift (expected):
   - Nihongo::Kanji Look-alikes: dynamic, adds a pair once both kanji are studied
-  - cards in the fast lanes (Lessons, Kanji N5-N4) instead of their home deck
+  - cards in the fast lanes (Lessons, Kanji N5-N4, Katakana Words) instead of their home deck
   - tags set by --order from review history (kanji_ready, word_seen, ...)
 
 Usage (Anki open with AnkiConnect):
@@ -38,7 +38,7 @@ import main  # noqa: E402
 REAL_URL = main.ANKICONNECT_URL
 SEEDS = ["kana", "kanji", "verbs", "words", "numbers", "sentences"]
 DYNAMIC_DECKS = {"Nihongo::Kanji Look-alikes"}
-LANE_DECKS = {"Nihongo::Lessons", "Nihongo::Kanji N5-N4"}
+LANE_DECKS = {main.LESSON_DECK, main.BASICS_DECK, main.KATAKANA_DECK}
 # Tags that come from the TSVs; other tags (study order, legacy) are ignored.
 COMPARED_TAG_PREFIXES = (main.REF_TAG_PREFIX, main.TOPIC_TAG_PREFIX)
 
