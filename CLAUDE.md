@@ -21,7 +21,7 @@ progress. The user studies early N5, mostly through these decks plus textbooks.
 | Kanji Look-alikes | `--seed-lookalikes` | `lookalikes.tsv` | only pairs of studied kanji |
 | Lessons | `--order` | `references.tsv` | fast lane: new cards a lesson mentioned, and their kanji |
 | Kanji N5-N4 | `--order` | kanji `jlpt` column | fast lane: new N5/N4 kanji |
-| Katakana Words | `--order` | `words.tsv` | every all-katakana word, for good (lane of Words) |
+| Words::Katakana | `--order` | `words.tsv` | every all-katakana word, for good (lane of Words) |
 | (all new cards) | `--order` | — | lanes first, then study order; needs the helper add-on |
 | (any mode) | `--profile NAME` | — | Anki profile to use; default `User 1` (the user's) |
 

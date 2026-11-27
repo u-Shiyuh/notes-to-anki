@@ -207,7 +207,7 @@ BASICS_LEVELS = ("5", "4")
 # every Words card whose Front is all katakana (コップ, エレベーター) lives
 # here for good, studied or not, unless it is new and a lesson mentions it
 # (then Lessons first). A lane of Words, so the words seed still owns it.
-KATAKANA_DECK = f"{DECK_ROOT}::Katakana Words"
+KATAKANA_DECK = f"{WORD_DECK}::Katakana"  # a subdeck: Words' limit covers it
 _KATAKANA_WORD = re.compile(r"^[ァ-ヺー・]+$")
 MATURE_DAYS = 21                # Anki's "mature": interval of 21 days or more
 # Home deck -> its lanes: a seed treats a card in one of them as in place.
