@@ -49,6 +49,7 @@ A new book gets a new short code there first. Standalone study uses `self::<YYYY
    python3 tools/add_parts.py --write
    python3 tools/mark_readings.py --write
    python3 tools/dedupe_readings.py --write
+   python3 tools/add_kun_meanings.py --write
    ```
    `mark_readings` only bolds readings N5/N4 words use, so bold a blank-level word's reading in
    its new kanji row by hand (`*かき`).

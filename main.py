@@ -480,13 +480,16 @@ def load_kanji(path=KANJI_FILE):
                 if line.startswith("#") or not line.strip():
                     continue
                 cols = line.rstrip("\n").split("\t")
-                cols += [""] * (10 - len(cols))
-                rank, kanji, strokes, jlpt, meanings, on, kun, example, radical, parts = cols[:10]
+                cols += [""] * (11 - len(cols))
+                (rank, kanji, strokes, jlpt, meanings, on, kun, example, radical, parts,
+                 kun_meanings) = cols[:11]
                 rows.append({"rank": rank, "kanji": kanji, "strokes": strokes,
                              "jlpt": jlpt, "meanings": meanings.split("; "),
                              "on": on, "kun": kun,
                              "example": example.split("|") if example else None,
-                             "radical": radical, "parts": parts.split()})
+                             "radical": radical, "parts": parts.split(),
+                             "kun_meanings": dict(item.split("=", 1) for item in
+                                                  kun_meanings.split("; ") if "=" in item)})
     except OSError as e:
         print(f"Could not read the kanji list: {e}", file=sys.stderr)
         sys.exit(1)
@@ -506,21 +509,26 @@ def kanji_key(front):
     return (front.split() or [""])[0]
 
 
-def kanji_readings(label, readings):
+def kanji_readings(label, readings, meanings=None):
     """One "On:"/"Kun:" line. The readings marked * in KANJI_FILE are bold:
     the most common one (always first), then any other reading a learned
     word or verb uses (後 あと). The rest are faded. With no common
     reading, the readings are all rare, so all are faded, even a lone one
-    (万's よろず)."""
+    (万's よろず). `meanings` ({reading: meaning}, the kun_meanings column)
+    puts each bold reading's own meaning after it: し(る) to know、し(らせる)
+    to inform (2026-11-30, user's request)."""
     esc = html.escape
+    meanings = meanings or {}
     items = readings.split("、")
     bold = []
     while items and items[0].startswith("*"):
         bold.append(items.pop(0).lstrip("*"))
     line, sep = f"{label}: ", ""
     if bold:
-        line += f"<b>{esc('、'.join(bold))}</b>"
-        sep = "、"
+        glossed = any(r in meanings for r in bold)
+        sep = " · " if glossed else "、"
+        line += sep.join(f"<b>{esc(r)}</b>" + (f" {esc(meanings[r])}" if r in meanings else "")
+                         for r in bold)
     if items:
         line += f'<span style="opacity:0.65">{sep}{esc("、".join(items))}</span>'
     return _LINE.format(line)
@@ -706,7 +714,7 @@ def kanji_back(row, headline=None, notes=()):
     if row["example"]:
         parts.append(example_word(*row["example"]))
     if row["kun"]:
-        parts.append(kanji_readings("Kun", row["kun"]))
+        parts.append(kanji_readings("Kun", row["kun"], row["kun_meanings"]))
     for note in notes:
         parts.append(_NOTE.format(esc(note)))
     parts.append(radical_line(row))
