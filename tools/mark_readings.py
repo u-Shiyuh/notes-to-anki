@@ -16,6 +16,14 @@ Rule (WaniKani order, via kanji-data's wk_readings_on / wk_readings_kun):
   3. Kun'yomi WaniKani doesn't accept still follow its order, which matches
      its vocabulary (日 ひ, 人 ひと); word counts mislead there because short
      kun stems match unrelated words (入 い(る) over はい(る)).
+     But only if a word uses it (added 2026-12-02, user's request: 図 bolded
+     え, 嬢 むすめ, readings nobody learns): when WaniKani teaches none of the
+     kun'yomi, the bold one must be used: a word in words.tsv (any level) or
+     verbs.tsv spells it, or a common JMdict word reads the kanji with it
+     (燃 も(える), 牛 うし are used). An unused bold reading moves to the
+     first used one in WaniKani's order (図 え -> はか(る)); with none used,
+     the whole kun line is unbolded, even a lone reading (嬢 むすめ), so the
+     card shows it faded.
   4. No WaniKani data (mostly name kanji): left as is.
 A reading already bold that matches the choice is kept, so the file only
 changes where the choice changes.
@@ -147,6 +155,49 @@ def choose(readings, wk, counts, on):
     return next((r for r in plain if stem(r) == hira(pick)), None)
 
 
+def kun_usage():
+    """{kanji: set of kana spellings} for common JMdict words: the kana a
+    kanji carries plus the kana right after it (終わる -> おわる, おわ, お),
+    so a kun'yomi counts as used whichever way the furigana splits it."""
+    with zipfile.ZipFile(_fetch("jmdict.zip")) as z:
+        words = json.loads(z.read(next(n for n in z.namelist() if n.endswith(".json"))))["words"]
+    common = set()
+    for w in words:
+        for kf in w["kanji"]:
+            if not kf["common"]:
+                continue
+            for kn in w["kana"]:
+                if kn["common"] and (kn["appliesToKanji"] == ["*"] or kf["text"] in kn["appliesToKanji"]):
+                    common.add((kf["text"], kn["text"]))
+    out = collections.defaultdict(set)
+    with open(_fetch("furigana.txt"), encoding="utf-8-sig") as f:
+        for line in f:
+            text, reading, furi = line.rstrip("\n").split("|")
+            if (text, reading) not in common:
+                continue
+            for part in furi.split(";"):
+                idx, kana = part.split(":")
+                if "-" in idx:
+                    continue
+                i = int(idx)
+                tail = re.match(r"[ぁ-ゖ]*", text[i + 1:]).group(0)
+                for n in range(len(tail) + 1):
+                    out[text[i]].add(kana + tail[:n])
+    return out
+
+
+def kun_spellings(reading):
+    """い(く) -> {い, いく} (and voiced/geminated forms), -じ -> {じ}."""
+    base = hira(re.sub(r"[*\-.]", "", reading))
+    m = re.fullmatch(r"([^()]+)(?:\((.*)\))?", base)
+    if not m:
+        return set()
+    out = set()
+    for x in (m.group(1), m.group(1) + (m.group(2) or "")):
+        out |= sound_variants(x)
+    return out
+
+
 def learned_words():
     """{kanji: [(word, kana, okurigana)]} for the N5/N4 words in words.tsv and
     the verbs in verbs.tsv that are one kanji, optionally followed by kana."""
@@ -159,6 +210,36 @@ def learned_words():
             for kana in r["kana"].split(";"):
                 out[word].append((r["word"], kana.strip(), okuri))
     return out
+
+
+def all_words():
+    """{kanji: [(word, kana, okurigana)]} like learned_words, at every level
+    (blank-level lesson words like 城 しろ count too)."""
+    out = collections.defaultdict(list)
+    for r in seed.load_words() + seed.load_verbs():
+        word, okuri = r["word"][:1], r["word"][1:]
+        if not okuri or re.fullmatch(r"[ぁ-ゖ]+", okuri):
+            for kana in r["kana"].split(";"):
+                out[word].append((r["word"], kana.strip(), okuri))
+    return out
+
+
+def untaught_kun(readings, wk, words, counts):
+    """For a kun line WaniKani teaches none of: the reading to bold, or ""
+    to unbold the line (None: no bold reading, leave it). Used = a
+    words.tsv/verbs.tsv word spells it, or a common JMdict word reads the
+    kanji with it (counts: kun_usage()'s spellings for this kanji). The current bold
+    reading stays if used; else the first used one in WaniKani's order."""
+    plain = [r.lstrip("*") for r in readings]
+
+    def used(r):
+        return bool(kun_spellings(r) & counts) or any(
+            reads_as(r, kana, okuri) or hira(kana) in kun_spellings(r) for _, kana, okuri in words)
+    current = next((r.lstrip("*") for r in readings if r.startswith("*")), None)
+    if not current or used(current):
+        return current
+    order = [r for x in wk for r in plain if stem(r) == hira(x.lstrip("!"))]
+    return next((r for r in order + plain if used(r)), "")
 
 
 def reads_as(reading, kana, okuri):
@@ -205,7 +286,9 @@ def main(argv):
                 c = line.split("\t")
                 on_lines[c[1]] = [r.lstrip("*") for r in c[5].split("、") if r]
     counts = word_counts(on_lines)
+    kun_counts = kun_usage()
     learned = learned_words()
+    every = all_words()
 
     changes = []
     for path, lines in tables.items():
@@ -216,12 +299,26 @@ def main(argv):
             k = c[1]
             for col, key, on in ((5, "wk_readings_on", True), (6, "wk_readings_kun", False)):
                 readings = [r for r in c[col].split("、") if r]
-                if len(readings) < 2:
-                    continue
                 wk = (kdata.get(k) or {}).get(key) or []
-                chosen = choose(readings, wk, counts[k], on)
                 current = next((r.lstrip("*") for r in readings if r.startswith("*")), None)
                 label = f"{path.name}: {k} {'on' if on else 'kun'}"
+                if not on and readings and wk and all(x.startswith("!") for x in wk):
+                    chosen = untaught_kun(readings, wk, every.get(k, []), kun_counts[k])
+                    if chosen is None:
+                        continue
+                    if not chosen:
+                        if current:
+                            changes.append(f"{label}: no longer bold {current} "
+                                           "(WaniKani doesn't teach it, no word uses it)")
+                            c[col] = "、".join(r.lstrip("*") for r in readings)
+                        continue
+                    if chosen != current:
+                        changes.append(f"{label}: {current} -> {chosen} ({current} is unused)")
+                        current = chosen
+                elif len(readings) < 2:
+                    continue
+                else:
+                    chosen = choose(readings, wk, counts[k], on)
                 if chosen and chosen != current:
                     why = (f"{counts[k][chosen]} common words vs {counts[k].get(current, 0)}"
                            if on and not [x for x in wk if not x.startswith("!")]
@@ -236,7 +333,7 @@ def main(argv):
                     if r not in old:
                         changes.append(f"{label}: also bold {r} (used by {word})")
                 for r in old:
-                    if r not in extras:
+                    if r not in extras and r != primary:
                         changes.append(f"{label}: no longer bold {r}")
                 c[col] = remark(c[col], primary, extras)
             lines[i] = "\t".join(c)

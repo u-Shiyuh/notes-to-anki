@@ -133,7 +133,7 @@
 1342	卵	7	2	egg; ovum; spawn; roe	*ラン	*たまご	鶏卵|けいらん|hen's egg|	26|卩	卯 丶	たまご=egg
 1344	湖	12	2	lake	*コ	*みずうみ	湖水|こすい|lake|	85|氵	氵 ~胡	みずうみ=lake
 1346	狭	9	1	cramped; narrow; contract; tight	*キョウ、コウ	*せま(い)、せば(める)、せば(まる)、さ	偏狭|へんきょう|narrow-mindedness|	94|犭	犭 二 从 大	せま(い)=narrow
-1347	喫	12	2	consume; eat; drink; smoke	*キツ	*の(む)	喫茶店|きっさてん|café|N5	30|口	口 ~契	の(む)=to smoke
+1347	喫	12	2	consume; eat; drink; smoke	*キツ	の(む)	喫茶店|きっさてん|café|N5	30|口	口 ~契	
 1351	虫	6	2	insect; bug; temper	*チュウ、キ	*むし	昆虫|こんちゅう|insect|N1	142|虫		むし=insect
 1356	湯	12	2	hot water; bath; hot spring	*トウ	*ゆ	熱湯|ねっとう|boiling water|N1	85|氵	氵 ~昜	ゆ=hot water
 1357	箱	15	3	box; chest; case; bin	ソウ	*はこ		118|竹	竹 ~相	はこ=box
@@ -146,10 +146,10 @@
 1386	暇	13	1	spare time; rest; leisure; time	*カ	*ひま、いとま	休暇|きゅうか|vacation|N3	72|日	日 又	ひま=free time
 1392	飼	13	1	domesticate; raise; keep; feed	*シ	*か(う)	飼育|しいく|breeding|N1	184|食	食 ~司	か(う)=to keep
 1393	陰	11	1	shade; yin; negative; sex organs	*イン	*かげ、かげ(る)	陰気|いんき|gloom|N1	170|阝	阝 今 云	かげ=shade
-1396	随	12	1	follow; though; notwithstanding; while	*ズイ	*したが(う)、まにま(に)	随分|ずいぶん|extremely|N4	170|阝	~陏 辶	したが(う)=to obey (an order
+1396	随	12	1	follow; though; notwithstanding; while	*ズイ	したが(う)、まにま(に)	随分|ずいぶん|extremely|N4	170|阝	~陏 辶	
 1401	枝	8	2	bough; branch; twig; limb	*シ	*えだ	爪楊枝|つまようじ|toothpick|	75|木	木 ~支	えだ=branch
 1408	漫	14	1	cartoon; involuntarily; unrestrained; in spite of oneself	*マン	みだり(に)、そぞ(ろ)	漫画|まんが|comic (book)|N4	85|氵	氵 ~曼
-1409	玄	5	1	mysterious; occultness; black; deep	*ゲン	*くろ、くろ(い)	玄関|げんかん|entrance (to a house or a building)|N5	95|玄	亠 幺
+1409	玄	5	1	mysterious; occultness; black; deep	*ゲン	くろ、くろ(い)	玄関|げんかん|entrance (to a house or a building)|N5	95|玄	亠 幺
 1414	塗	13	2	paint; plaster; daub; smear	*ト	*ぬ(る)、ぬ(り)、まみ(れる)	塗装|とそう|coating|	32|土	氵 ~余 土	ぬ(る)=to paint
 1416	軒	10	2	flats; counter for houses; eaves	*ケン	*のき	一軒|いっけん|one house|	159|車	車 ~干	のき=eaves
 1424	晩	12	3	nightfall; night	*バン		今晩|こんばん|tonight|N5	72|日	日 ~免
@@ -173,7 +173,7 @@
 1514	魔	21	1	witch; demon; evil spirit	*マ		邪魔|じゃま|hindrance|N4	194|鬼	~麻 鬼
 1516	紫	12	1	purple; violet	*シ	*むらさき	紫外線|しがいせん|ultraviolet rays|	120|糸	~此 糸	むらさき=purple
 1527	眼	11	1	eyeball	*ガン、ゲン	*め、まなこ	眼科|がんか|ophthalmology|N1	109|目	目 ~艮	め=eye
-1528	瓶	11	2	bottle; vial; jar; jug	*ビン	*かめ	花瓶|かびん|(flower) vase|N5	98|瓦	~并 瓦	かめ=earthenware pot
+1528	瓶	11	2	bottle; vial; jar; jug	*ビン	かめ	花瓶|かびん|(flower) vase|N5	98|瓦	~并 瓦	
 1534	咲	9	2	blossom; bloom	*ショウ	*さ(く)、-ざき		30|口	口 天	さ(く)=to bloom
 1561	靴	13	3	shoes	*カ	*くつ		177|革	革 ~化	くつ=shoes
 1575	恥	10	3	shame; dishonor	*チ	*は(じる)、*は(ずかしい)、はじ、は(じらう)	無恥|むち|shameless|	61|心	~耳 心	は(じる)=to feel ashamed; は(ずかしい)=ashamed
@@ -192,14 +192,14 @@
 1671	机	6	2	desk; table	*キ	*つくえ	机上|きじょう|on the desk|	75|木	木 ~几	つくえ=desk
 1694	傘	12	1	umbrella	*サン	*かさ	傘下|さんか|affiliated with|	9|人	人 从 从 十	かさ=umbrella
 1697	寧	14	1	rather; preferably; peaceful; quiet	*ネイ	*むし(ろ)	丁寧|ていねい|polite|N4	40|宀	宀 心 罒 丁	むし(ろ)=rather
-1698	濯	17	2	laundry; wash; pour on; rinse	*タク	*すす(ぐ)、ゆす(ぐ)	洗濯|せんたく|washing|N5	85|氵	氵 羽 隹	すす(ぐ)=to rinse
+1698	濯	17	2	laundry; wash; pour on; rinse	*タク	すす(ぐ)、ゆす(ぐ)	洗濯|せんたく|washing|N5	85|氵	氵 羽 隹	
 1702	猫	11	3	cat	ビョウ	*ねこ		94|犭	犭 ~苗	ねこ=cat
 1710	鉛	13	1	lead	*エン	*なまり	鉛筆|えんぴつ|pencil|N5	167|金	金 八 口	なまり=lead
 1717	灰	6	2	ashes; puckery juice; cremate	*カイ	*はい	石灰|せっかい|lime|	86|火	厂 火	はい=ash
 1719	菓	11	2	candy; cakes; fruit	*カ		お菓子|おかし|confections|N5	140|艹	艹 ~果
 1742	帽	12	2	cap; headgear	*ボウ、モウ	ずきん、おお(う)	帽子|ぼうし|hat|N5	50|巾	巾 ~冒
 1745	柿	9		persimmon	シ	*かき		75|木	木 市	かき=persimmon
-1758	麗	19	1	lovely; beautiful; graceful; resplendent	*レイ	*うるわ(しい)、うら(らか)	綺麗|きれい|pretty|N5	198|鹿	一 鹿	うるわ(しい)=beautiful (of one's appearance
+1758	麗	19	1	lovely; beautiful; graceful; resplendent	*レイ	うるわ(しい)、うら(らか)	綺麗|きれい|pretty|N5	198|鹿	一 鹿	
 1783	涼	11	2	refreshing; nice and cool	*リョウ	*すず(しい)、すず(む)、すず(やか)、うす(い)、ひや(す)、まことに	清涼|せいりょう|cool|	85|氵	氵 京	すず(しい)=cool
 1786	舟	6	2	boat; ship	*シュウ	*ふね、ふな-、-ぶね	舟艇|しゅうてい|boat|	137|舟		ふね=ship
 1798	符	11	2	token; sign; mark; tally	*フ		切符|きっぷ|a ticket|N5	118|竹	竹 ~付
@@ -213,8 +213,8 @@
 2015	頃	11		time; about; toward	ケイ、キョウ	*ころ、ごろ、しばら(く)		181|頁	匕 頁	ころ=time
 2020	汽	7	1	vapor; steam	*キ		汽車|きしゃ|train (steam)|N4	85|氵	氵 ~气
 2029	鍵	17		key	*ケン	*かぎ	鍵盤|けんばん|keyboard (of a piano, typewriter, etc.)|	167|金	金 建	かぎ=key
-2055	呂	7	1	spine; backbone	*ロ、リョ	*せぼね	お風呂|おふろ|a bath|N5	30|口	口 丿
-2059	嬢	16	1	lass; girl; Miss; daughter	*ジョウ	*むすめ	お嬢さん|おじょうさん|(someone's) daughter (polite)|N4	38|女	女 六 三
+2055	呂	7	1	spine; backbone	*ロ、リョ	せぼね	お風呂|おふろ|a bath|N5	30|口	口 丿
+2059	嬢	16	1	lass; girl; Miss; daughter	*ジョウ	むすめ	お嬢さん|おじょうさん|(someone's) daughter (polite)|N4	38|女	女 六 三
 2156	箸	15		chopsticks	*チャク、チョ	*はし		118|竹	竹 者	はし=chopsticks
 2213	匂	4		fragrant; stink; glow; insinuate		にお(う)、にお(い)、にお(わせる)		20|勹	勹 匕
 2235	嘘	14		lie; falsehood	キョ、コ	うそ、ふ(く)		30|口	口 ~虚
