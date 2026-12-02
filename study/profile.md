@@ -77,6 +77,16 @@ One list across all sources, grouped by topic. Each bullet ends with where it wa
 - Units are katakana loanwords: リットル, グラム, キロ(グラム/メートル), メートル, センチ, ミリ, マイル, インチ, ドル; 円 yen. (CG L3)
 - 〜目 turns a count into an order: 一つ目 the first one, 二番目 the second, 三回目 the third time. (CG L3)
 
+### Verb forms
+- Verb groups: る-verbs (ichidan: 食べる, 見る), う-verbs (godan: 書く, 飲む), irregular する and 来る. Some -iru/-eru verbs are godan (帰る, 入る, 知る). (CG L4)
+- Basic forms: dictionary (書く), ます (書きます), ない (書かない), stem (書き). (CG L4)
+- て-form ("continuing form"): る→て (食べて); う・つ・る→って (買って, 待って, 帰って); む・ぬ・ぶ→んで (飲んで); く→いて (書いて; but 行く→行って); ぐ→いで (泳いで); す→して (話して); する→して, 来る→きて. (CG L4)
+- た-form (plain past) is the て-form with た/だ: 書いた, 飲んだ. Plain past negative: ない→なかった (書かなかった). Dictionary, ない, た and なかった forms are the plain forms. (CG L4)
+- Polite: 書きます, 書きません, 書きました, 書きませんでした. (CG L4)
+- Progressive: て-form + いる: 飲んでいる / 飲んでいます (is drinking); past 飲んでいた / 飲んでいました. (CG L4)
+- Potential ("can"): る→られる (食べられる); う-verbs change the last sound to the e-row + る (書く→書ける, 飲む→飲める); する→できる, 来る→来られる (こられる). (CG L4)
+- Copula です: 犬です; negative 犬じゃありません or 犬じゃないです (plain 犬じゃない). (CG L4)
+
 ## Where lesson vocabulary goes
 
 Not here. New words and kanji go into the data files, so they get cards like everything else:
@@ -97,3 +107,4 @@ Short dated entries; the detail goes in the sections above.
 - 2026-11-26 · CG Lesson 3 (Numbers: Sino-Japanese and native numbers, counters and sound changes, time, units, 何 + counter, 〜目). Mostly already in Numbers & Time; tagged 82 existing cards.
   Added: 6 words (リットル センチ ミリ マイル インチ ドル), 9 Numbers & Time cards (何回 1位 5ページ 何ページ 10ページから20ページまで 5分間 1つ目 2番目 3回目), and lesson notes on 十 一つ 一人 何時 ～時間 午後 キロ ～目. No new kanji. Corrected: kiro(meteru) → キロメートル, inichi → インチ; "doru" was listed twice.
 - 2026-11-27: CG L3 addendum (months, dates): 7 month cards (2, 3, 5, 6, 8, 10, 11月) and 3 dates (19日, 30日, 31日) added; ついたち vs いちにち notes on 1日 and 一日.
+- 2026-12-02 · CG Lesson 4 (Basic verb forms: groups, ます/ない/stem, て-form rules, た/なかった, polite forms, progressive, potential, copula です). No new cards; tagged 書く 飲む 犬 する 来る and added conjugation notes on 書く and 飲む. Left out です (grammar, no card).
