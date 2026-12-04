@@ -14,7 +14,8 @@ A word on the user's decks shows its own meaning there (so both cards
 agree); others the JLPT list's gloss. With no JLPT word, the most common
 JMdict word (as tools/add_kanji_extra.py does). A row's example is only
 replaced by one of an easier level (same-level ones stay, as they may be
-hand-picked); rows in KEEP are left alone.
+hand-picked); rows in KEEP are left alone. A replaced example of N3 or
+easier moves to the example2 column, so the card shows both.
 
 Sources: as tools/add_kanji_extra.py (JLPT lists, JMdict, JmdictFurigana).
 
@@ -31,7 +32,7 @@ import add_kanji_extra as ake  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KANJI_FILES = [ROOT / "kanji_top1000.tsv", ROOT / "kanji_extra.tsv"]
-EXAMPLE = 7  # 0-based column
+EXAMPLE, EXAMPLE2 = 7, 11  # 0-based columns
 KEEP = {"夏"}  # hand-picked examples (夏季, 2026-11-06)
 
 
@@ -97,6 +98,10 @@ def main(argv):
                 nw = new.split("|")
                 print(f"{path.name}: {cols[1]} {old[0]} {old[-1] if len(old) > 3 else ''}"
                       f" -> {nw[0]} {nw[-1]}")
+                # A replaced N3-N5 example stays as the second one (column 12).
+                cols += [""] * (EXAMPLE2 + 1 - len(cols))
+                if rank(cols[EXAMPLE]) <= 2 and not cols[EXAMPLE2]:
+                    cols[EXAMPLE2] = cols[EXAMPLE]
                 cols[EXAMPLE] = new
                 lines[i] = "\t".join(cols)
                 changed += 1

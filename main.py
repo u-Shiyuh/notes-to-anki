@@ -480,13 +480,14 @@ def load_kanji(path=KANJI_FILE):
                 if line.startswith("#") or not line.strip():
                     continue
                 cols = line.rstrip("\n").split("\t")
-                cols += [""] * (11 - len(cols))
+                cols += [""] * (12 - len(cols))
                 (rank, kanji, strokes, jlpt, meanings, on, kun, example, radical, parts,
-                 kun_meanings) = cols[:11]
+                 kun_meanings, example2) = cols[:12]
                 rows.append({"rank": rank, "kanji": kanji, "strokes": strokes,
                              "jlpt": jlpt, "meanings": meanings.split("; "),
                              "on": on, "kun": kun,
                              "example": example.split("|") if example else None,
+                             "example2": example2.split("|") if example2 else None,
                              "radical": radical, "parts": parts.split(),
                              "kun_meanings": dict(item.split("=", 1) for item in
                                                   kun_meanings.split("; ") if "=" in item)})
@@ -713,6 +714,8 @@ def kanji_back(row, headline=None, notes=()):
         parts.append(kanji_readings("On", row["on"]))
     if row["example"]:
         parts.append(example_word(*row["example"]))
+    if row.get("example2"):  # a second, slightly harder one (2026-12-04)
+        parts.append(example_word(*row["example2"]))
     if row["kun"]:
         parts.append(kanji_readings("Kun", row["kun"], row["kun_meanings"]))
     for note in notes:

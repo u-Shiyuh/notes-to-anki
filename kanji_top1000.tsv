@@ -21,6 +21,8 @@
 #   https://github.com/KanjiVG/kanjivg, release r20260714)
 #   kun_meanings (a meaning per bold kun'yomi, `し(る)=to know; し(らせる)=to inform`;
 #   set by tools/add_kun_meanings.py from verbs.tsv/words.tsv, else JMdict; hand-editable)
+#   example2 (optional second example, same format as example: the N3-N5 example a
+#   re-pick replaced, kept so both show; tools/pick_examples.py, 2026-12-04)
 # Example words (re-picked 2026-12-04 by tools/pick_examples.py, any length, own decks first): the easiest word (JLPT N5 first, then N4 ... N1) that reads
 #   this kanji with one of its on'yomi, the main on'yomi winning ties; if no
 #   JLPT word fits, the most frequent common 2-3 kanji word in JMdict.
@@ -101,7 +103,7 @@
 68	実	8	3	reality; truth; seed; fruit	*ジツ、シツ	*み、みの(る)、まこと、みの、みち(る)	事実|じじつ|fact|N3	40|宀	宀 三 人	み=fruit
 69	円	4	5	circle; yen; round	*エン	*まる(い)、まる、まど、まど(か)、まろ(やか)	円周|えんしゅう|circumference|N2	13|冂		まる(い)=round
 70	関	14	3	connection; barrier; gateway; involve	*カン	*かか(わる)、せき、からくり、かんぬき、-ぜき	玄関|げんかん|entrance (to a house or a building)|N5	169|門	門 天	かか(わる)=to be involved
-71	決	7	3	decide; fix; agree upon; appoint	*ケツ	*き(める)、*き(まる)、さ(く)、-ぎ(め)	決して|けっして|never|N4	85|氵	氵 ~夬	き(める)=to decide; き(まる)=to be decided
+71	決	7	3	decide; fix; agree upon; appoint	*ケツ	*き(める)、*き(まる)、さ(く)、-ぎ(め)	決して|けっして|never|N4	85|氵	氵 ~夬	き(める)=to decide; き(まる)=to be decided	解決|かいけつ|settlement|N3
 72	子	3	5	child; sign of the rat; 11PM-1AM; first sign of Chinese zodiac	*シ、ス、ツ	*こ、ね	帽子|ぼうし|hat|N5	39|子		こ=child
 73	動	11	4	move; motion; change; confusion	*ドウ	*うご(く)、うご(かす)	自動車|じどうしゃ|automobile|N5	19|力	~重 力	うご(く)=to move
 74	京	8	4	capital; 10**16	*キョウ、ケイ、キン	みやこ	上京|じょうきょう|proceeding to the capital (Tokyo)|N3	8|亠	亠 口 小	
@@ -125,7 +127,7 @@
 92	八	2	5	eight	*ハチ、ハツ	*や、*やっ(つ)、や(つ)、よう	八月|はちがつ|August|	12|八		や=eight; やっ(つ)=eight things
 93	六	4	5	six	*ロク、リク	*む(つ)、*むっ(つ)、む、むい	六月|ろくがつ|June|	12|八	亠 八	む(つ)=six; むっ(つ)=six things
 94	約	9	3	promise; approximately; shrink	*ヤク	つづ(まる)、つづ(める)、つづま(やか)	約束|やくそく|arrangement|N4	120|糸	糸 勺
-95	主	5	4	lord; chief; master; main thing	*シュ、ス、シュウ	*おも、ぬし、あるじ	ご主人|ごしゅじん|(someone's) husband|N4	3|丶	亠 王	おも=chief
+95	主	5	4	lord; chief; master; main thing	*シュ、ス、シュウ	*おも、ぬし、あるじ	ご主人|ごしゅじん|(someone's) husband|N4	3|丶	亠 王	おも=chief	主要|しゅよう|chief|N3
 96	題	18	4	topic; subject	*ダイ		問題|もんだい|a problem|N5	181|頁	~是 頁
 97	下	3	5	below; down; descend; give	*カ、ゲ	*した、しも、もと、さ(げる)、さ(がる)、くだ(る)、くだ(り)、くだ(す)、くだ(さる)、お(ろす)、お(りる)	地下鉄|ちかてつ|underground train|N5	1|一	一 卜	した=under
 98	首	9	3	neck; counter for songs and poems	*シュ	*くび	首相|しゅしょう|Prime Minister|N3	185|首		くび=neck
@@ -192,12 +194,12 @@
 159	支	4	3	branch; support; sustain	*シ	*ささ(える)、つか(える)、か(う)	支店|してん|branch store (office)|N3	65|支	十 又	ささ(える)=to support
 160	第	11	1	No.; residence	*ダイ、テイ		次第|しだい|order|N3	118|竹	竹 弔 丿
 161	産	11	3	products; bear; give birth; yield	*サン	*う(む)、う(まれる)、む(す)、うぶ-	産業|さんぎょう|industry|N4	100|生	立 厂 生	う(む)=to give birth
-162	結	12	1	tie; bind; contract; join	*ケツ、ケチ	*むす(ぶ)、ゆ(う)、ゆ(わえる)	結構|けっこう|fine|N5	120|糸	糸 ~吉	むす(ぶ)=to tie
+162	結	12	1	tie; bind; contract; join	*ケツ、ケチ	*むす(ぶ)、ゆ(う)、ゆ(わえる)	結構|けっこう|fine|N5	120|糸	糸 ~吉	むす(ぶ)=to tie	結論|けつろん|conclusion|N3
 163	百	6	5	hundred	*ヒャク、ビャク	もも	百科事典|ひゃっかじてん|encyclopedia|N2	106|白	一 白	
 164	派	9	1	faction; group; party; clique	*ハ		派手|はで|showy|N3	85|氵	氵 丿 丿 亻 丿
 165	点	9	3	spot; point; mark; speck	*テン	*つ(ける)、つ(く)、た(てる)、さ(す)、とぼ(す)、とも(す)、ぼち	交差点|こうさてん|intersection|N5	86|灬	~占 灬	つ(ける)=to turn on
 166	教	11	4	teach; faith; doctrine	*キョウ	*おし(える)、おそ(わる)	教室|きょうしつ|classroom|N5	66|攵	~孝 攵	おし(える)=to teach
-167	報	12	3	report; news; reward; retribution	*ホウ	*むく(いる)	天気予報|てんきよほう|weather forecast|N4	32|土	幸 卩 又	むく(いる)=to reward
+167	報	12	3	report; news; reward; retribution	*ホウ	*むく(いる)	天気予報|てんきよほう|weather forecast|N4	32|土	幸 卩 又	むく(いる)=to reward	報告|ほうこく|report|N3
 168	済	11	3	settle (debt, etc.); relieve (burden); finish; come to an end	*サイ、セイ	*す(む)、す(まない)、す(ます)、すく(う)、な(す)、わたし、わた(る)、-ず(み)	経済|けいざい|economics|N4	85|氵	氵 ~斉	す(む)=to finish
 169	書	10	5	write	*ショ	*か(く)、-が(き)	図書館|としょかん|library|N5	73|曰	聿 ~日	か(く)=to write
 170	府	8	2	borough; urban prefecture; govt office; representative body	*フ		政府|せいふ|government|N3	53|广	广 ~付
@@ -259,7 +261,7 @@
 226	昨	9	3	yesterday; previous	*サク		一昨年|いっさくねん|year before last|N2	72|日	日 ~乍
 227	論	15	3	argument; discourse	*ロン	あげつら(う)	議論|ぎろん|argument|N3	149|言	言 ~侖
 228	計	9	4	plot; plan; scheme; measure	*ケイ	*はか(る)、はか(らう)	合計|ごうけい|sum total|N3	149|言	言 十	はか(る)=to measure
-229	死	6	4	death; die	*シ	*し(ぬ)、し(に-)	死ぬ|しぬ|to die|N5	78|歹	歹 匕	し(ぬ)=to die
+229	死	6	4	death; die	*シ	*し(ぬ)、し(に-)	死ぬ|しぬ|to die|N5	78|歹	歹 匕	し(ぬ)=to die	死亡|しぼう|death|N3
 230	官	8	3	bureaucrat; the government; organ	*カン		警官|けいかん|police officer|N5	40|宀	宀 口
 231	増	14	3	increase; add; augment; gain	*ゾウ	*ふ(える)、ま(す)、ま(し)、ふ(やす)	増加|ぞうか|increase|N3	32|土	土 ~曽	ふ(える)=to increase
 232	係	9	3	person in charge; connection; duty; concern oneself	*ケイ	*かか(る)、かかり、かか(わる)、-がかり	関係|かんけい|relation(ship)|N4	9|亻	亻 ~系	かか(る)=to be the work of
@@ -311,7 +313,7 @@
 278	企	6	1	undertake; scheme; design; attempt	*キ	*くわだ(てる)、たくら(む)	企業|きぎょう|industry|N3	9|人	人 止	くわだ(てる)=to plan
 279	真	10	4	true; reality; Buddhist sect	*シン	*ま、まこと	写真|しゃしん|a picture|N5	109|目	十 具	ま=just
 280	流	10	3	current; a sink; flow; forfeit	*リュウ、ル	*なが(れる)、なが(れ)、なが(す)	流行|りゅうこう|fashionable|N3	85|氵	氵 亠 厶 川	なが(れる)=to stream
-281	格	10	3	status; rank; capacity; character	*カク、コウ、キャク、ゴウ		格好|かっこう|appearance|N4	75|木	木 ~各
+281	格	10	3	status; rank; capacity; character	*カク、コウ、キャク、ゴウ		格好|かっこう|appearance|N4	75|木	木 ~各		価格|かかく|price|N3
 282	有	6	4	possess; have; exist; happen	*ユウ、ウ	*あ(る)	有名|ゆうめい|famous|N5	74|月		あ(る)=to be
 283	疑	14	3	doubt; distrust; be suspicious; question	*ギ	*うたが(う)	疑問|ぎもん|question|N3	103|疋	匕 矢 マ 疋	うたが(う)=to doubt
 284	口	3	4	mouth	*コウ、ク	*くち	人口|じんこう|population|N4	30|口		くち=mouth
@@ -323,7 +325,7 @@
 290	検	12	1	examination; investigate	*ケン	しら(べる)	検査|けんさ|inspection|N3	75|木	木 人 一 口
 291	藤	18	1	wisteria	*トウ、ドウ	*ふじ		140|艹	艹 滕	ふじ=wisteria (esp. Japanese wisteria
 292	町	7	4	town; village; block; street	*チョウ	*まち	市町村|しちょうそん|cities, towns and villages|	102|田	田 ~丁	まち=town
-293	常	11	3	usual; ordinary; normal; common	*ジョウ	*つね、とこ-	非常に|ひじょうに|extremely|N4	50|巾	~尚 吊	つね=usual state of things
+293	常	11	3	usual; ordinary; normal; common	*ジョウ	*つね、とこ-	非常に|ひじょうに|extremely|N4	50|巾	~尚 吊	つね=usual state of things	非常|ひじょう|emergency|N3
 294	校	10	5	exam; school; printing; proof	*コウ、キョウ		学校|がっこう|a school|N5	75|木	木 ~交
 295	料	10	4	fee; materials	*リョウ		料理|りょうり|cooking|N5	68|斗	米 斗
 296	沢	7	1	swamp; marsh; brilliance; grace	*タク	*さわ、うるお(い)、うるお(す)、つや	沢山|たくさん|many|N5	85|氵	氵 ~尺	さわ=mountain stream
@@ -345,7 +347,7 @@
 312	援	12	1	abet; help; save	*エン		援助|えんじょ|assistance|N3	64|扌	扌 ~爰
 313	供	8	3	submit; offer; present; serve (meal)	*キョウ、ク、クウ、グ	*とも、そな(える)、-ども	供給|きょうきゅう|supply|N3	9|亻	亻 ~共	とも=companion
 314	可	5		can; passable; approval	*カ、コク	-べ(き)、-べ(し)	可能|かのう|possible|N3	30|口	丁 口
-315	役	7	3	duty; war; campaign; drafted labor	*ヤク、エキ		役に立つ|やくにたつ|to be helpful|N4	60|彳	彳 殳
+315	役	7	3	duty; war; campaign; drafted labor	*ヤク、エキ		役に立つ|やくにたつ|to be helpful|N4	60|彳	彳 殳		役割|やくわり|assigning (allotment of) parts|N3
 316	構	14	3	posture; stance; appearance; build	*コウ	*かま(える)、かま(う)	結構|けっこう|splendid|N5	75|木	木 ~冓	かま(える)=to set up (a house
 317	木	4	5	tree; wood	*モク、ボク	*き、こ-	木曜日|もくようび|Thursday|N5	75|木		き=tree
 318	割	12	3	proportion; comparatively; divide; cut	*カツ	*わり、わ(る)、わ(れる)、さ(く)	分割|ぶんかつ|partition|	18|刂	~害 刂	わり=rate
@@ -372,7 +374,7 @@
 339	井	4	1	well; well crib; town; community	*ショウ、セイ	*い	油井|ゆせい|oil well|	7|二	二 廾	い=well
 340	何	7	5	what	カ	*なに、*なん		9|亻	亻 ~可	なに=what; なん=what
 341	南	9	5	south	*ナン、ナ	*みなみ	南北|なんぼく|south and north|N2	24|十	十 冂 干	みなみ=south
-342	石	5	3	stone	*セキ、シャク、コク	*いし	石鹸|せっけん|soap|N5	112|石		いし=stone
+342	石	5	3	stone	*セキ、シャク、コク	*いし	石鹸|せっけん|soap|N5	112|石		いし=stone	石油|せきゆ|oil|N3
 343	足	7	4	leg; foot; be sufficient; counter for pairs of footwear	*ソク	*あし、*た(りる)、た(る)、た(す)	不足|ふそく|insufficiency|N3	157|足	口 止	あし=foot; た(りる)=to be enough
 344	違	13	3	difference; differ	*イ	*ちが(う)、ちが(い)、ちが(える)、たが(う)、たが(える)	違反|いはん|violation (of law)|N3	162|辶	~韋 辶	ちが(う)=to be different
 345	消	10	3	extinguish; blow out; turn off; neutralize	*ショウ	*き(える)、*け(す)	消費|しょうひ|consumption|N3	85|氵	氵 ~肖	き(える)=to go out; け(す)=to turn off
@@ -387,7 +389,7 @@
 354	導	15	2	guidance; leading; conduct; usher	*ドウ	*みちび(く)	指導|しどう|leadership|N3	41|寸	~道 寸	みちび(く)=to guide
 355	鮮	17	1	fresh; vivid; clear; brilliant	*セン	*あざ(やか)	新鮮|しんせん|fresh|N3	195|魚	魚 羊	あざ(やか)=vivid
 356	備	12	3	equip; provision; preparation	*ビ	*そな(える)、そな(わる)、つぶさ(に)	設備|せつび|equipment|N3	9|亻	亻 艹 厂 用	そな(える)=to furnish with
-357	宅	6	3	home; house; residence; our house	*タク		お宅|おたく|(someone's) home (polite)|N4	40|宀	宀 丿 七
+357	宅	6	3	home; house; residence; our house	*タク		お宅|おたく|(someone's) home (polite)|N4	40|宀	宀 丿 七		住宅|じゅうたく|resident|N3
 358	害	10	3	harm; injury	*ガイ		被害|ひがい|damage|N3	40|宀	宀 口
 359	配	10	3	distribute; spouse; exile; rationing	*ハイ	*くば(る)	支配|しはい|rule|N3	164|酉	酉 己	くば(る)=to distribute
 360	副	11	2	vice-; assistant; aide; duplicate	*フク		副詞|ふくし|adverb|N2	18|刂	一 口 田 刂
@@ -495,7 +497,7 @@
 462	美	9	3	beauty; beautiful	*ビ、ミ	*うつく(しい)	美術館|びじゅつかん|art gallery|N4	123|羊	羊 大	うつく(しい)=beautiful
 463	岡	8		mount; hill; knoll	コウ	*おか		46|山	冂 山	おか=hill
 464	影	15	1	shadow; silhouette; phantom	*エイ	*かげ	影響|えいきょう|influence|N3	59|彡	~景 彡	かげ=shadow
-465	命	8	3	fate; command; decree; destiny	*メイ、ミョウ	*いのち	一生懸命|いっしょうけんめい|very hard|N4	30|口	人 一 口 卩	いのち=life
+465	命	8	3	fate; command; decree; destiny	*メイ、ミョウ	*いのち	一生懸命|いっしょうけんめい|very hard|N4	30|口	人 一 口 卩	いのち=life	生命|せいめい|life|N3
 466	含	7	2	contain; include; hold in the mouth; bear in mind	*ガン	*ふく(む)、ふく(める)	含有|がんゆう|containing (an ingredient, mineral, etc.)|	30|口	~今 口	ふく(む)=to contain
 467	福	13	3	blessing; fortune; luck; wealth	*フク		幸福|こうふく|happiness|N3	113|礻	礻 一 口 田
 468	蔵	15	2	storehouse; hide; own; have	*ゾウ、ソウ	*くら、おさ(める)、かく(れる)	冷蔵庫|れいぞうこ|refrigerator|N5	140|艹	艹 厂 戈 臣	くら=warehouse
@@ -588,7 +590,7 @@
 555	離	19	1	detach; separation; disjoin; digress	*リ	*はな(れる)、はな(す)	離婚|りこん|divorce|N3	172|隹	亠 凶 冂 隹	はな(れる)=to be separated
 556	岸	8	2	beach	*ガン	*きし	海岸|かいがん|coast|N4	46|山	山 厂 干	きし=bank
 557	客	9	3	guest; visitor; customer; client	*キャク、カク		観客|かんきゃく|audience|N3	40|宀	宀 ~各
-558	風	9	4	wind; air; style; manner	*フウ、フ	*かぜ、かざ-	お風呂|おふろ|a bath|N5	182|風	~几 虫	かぜ=wind
+558	風	9	4	wind; air; style; manner	*フウ、フ	*かぜ、かざ-	お風呂|おふろ|a bath|N5	182|風	~几 虫	かぜ=wind	台風|たいふう|typhoon|N4
 559	紙	10	4	paper	*シ	*かみ	表紙|ひょうし|front cover|N2	120|糸	糸 ~氏	かみ=paper
 560	激	16	1	violent; get excited; enraged; chafe	*ゲキ	*はげ(しい)	急激|きゅうげき|sudden|N3	85|氵	氵 白 放	はげ(しい)=violent
 561	否	7	3	negate; no; noes; refuse	*ヒ	*いな、いや	否定|ひてい|negation|N3	30|口	~不 口	いな=no
@@ -607,7 +609,7 @@
 574	火	4	5	fire	*カ	*ひ、-び、ほ-	火曜日|かようび|Tuesday|N5	86|火		ひ=fire
 575	戸	4	2	door; counter for houses	*コ	*と	戸籍|こせき|census|N1	63|戸		と=door
 576	速	10	3	quick; fast	*ソク	*はや(い)、はや(める)、すみ(やか)、はや-	急速|きゅうそく|rapid (e.g.|N3	162|辶	~束 辶	はや(い)=fast
-577	存	6	3	exist; suppose; be aware of; believe	*ソン、ゾン	ながら(える)、あ(る)、たも(つ)、と(う)	ご存じ|ごぞんじ|knowing|N4	39|子	亻 子
+577	存	6	3	exist; suppose; be aware of; believe	*ソン、ゾン	ながら(える)、あ(る)、たも(つ)、と(う)	ご存じ|ごぞんじ|knowing|N4	39|子	亻 子		存在|そんざい|existence|N3
 578	花	7	4	flower	*カ、ケ	*はな	花瓶|かびん|(flower) vase|N5	140|艹	艹 ~化	はな=flower
 579	春	9	4	springtime; spring (season)	*シュン	*はる	青春|せいしゅん|youth|N1	72|日	三 大 日	はる=spring
 580	飛	9	3	fly; skip (pages); scatter	*ヒ	*と(ぶ)、と(ばす)	飛行機|ひこうき|airplane|N5	183|飛		と(ぶ)=to fly
@@ -649,7 +651,7 @@
 616	屋	9	4	roof; house; shop; dealer	*オク	*や	屋上|おくじょう|rooftop|N4	44|尸	尸 至	や=shop
 617	介	4	2	jammed in; shellfish; mediate; concern oneself with	*カイ		紹介|しょうかい|an introduction|N4	9|人	人 丿 丨
 618	読	14	5	read	*ドク、トウ、トク	*よ(む)、-よ(み)	読書|どくしょ|reading|N3	149|言	言 ~売	よ(む)=to read
-619	弁	5	1	valve; petal; braid; speech	*ベン、ヘン	かんむり、わきま(える)、わ(ける)、はなびら、あらそ(う)	お弁当|おべんとう|a boxed lunch|N5	55|廾	厶 廾
+619	弁	5	1	valve; petal; braid; speech	*ベン、ヘン	かんむり、わきま(える)、わ(ける)、はなびら、あらそ(う)	お弁当|おべんとう|a boxed lunch|N5	55|廾	厶 廾		弁当|べんとう|box lunch|N3
 620	根	10	2	root; radical; head (pimple)	*コン	*ね	根拠|こんきょ|basis|N1	75|木	木 ~艮	ね=root
 621	色	6	4	color	*ショク、シキ	*いろ	特色|とくしょく|characteristic|N2	139|色	ク 巴	いろ=color
 622	友	4	5	friend	*ユウ	*とも	友人|ゆうじん|friend (formal)|N3	29|又	ナ 又	とも=friend
@@ -690,7 +692,7 @@
 657	装	12	2	attire; dress; pretend; disguise	*ソウ、ショウ	*よそお(う)、よそお(い)	装置|そうち|equipment|N3	145|衣	~壮 衣	よそお(う)=to dress
 658	諸	15	2	various; many; several; together	*ショ	もろ	諸君|しょくん|Gentlemen!|N1	149|言	言 ~者	
 659	夏	10	4	summer	*カ、ゲ、ガ	*なつ	夏季|かき|summer season|	35|夊	一 自 夂	なつ=summer
-660	素	10	1	elementary; principle; naked; uncovered	*ソ、ス	もと	素晴らしい|すばらしい|wonderful|N4	120|糸	三 糸
+660	素	10	1	elementary; principle; naked; uncovered	*ソ、ス	もと	素晴らしい|すばらしい|wonderful|N4	120|糸	三 糸		要素|ようそ|element|N3
 661	亡	3	3	deceased; the late; dying; perish	*ボウ、モウ	*な(い)、な(き-)、ほろ(びる)、ほろ(ぶ)、ほろ(ぼす)	死亡|しぼう|death|N3	8|亠	亠 匸	な(い)=dead
 662	劇	15	2	drama; play	*ゲキ		劇場|げきじょう|theater|N3	18|刂	虍 豕 刂
 663	河	8	2	river	*カ	*かわ	運河|うんが|canal|N2	85|氵	氵 ~可	かわ=river
@@ -828,7 +830,7 @@
 795	城	9	2	castle	*ジョウ、セイ	*しろ	城下|じょうか|land near the castle|N1	32|土	土 ~成	しろ=castle
 796	患	11	2	afflicted; disease; suffer from; be ill	*カン	*わずら(う)	患者|かんじゃ|patient|N3	61|心	~串 心	わずら(う)=to be ill
 797	締	15	1	tighten; tie; shut; lock	*テイ	*し(まる)、*し(める)、し(まり)、-し(め)、-じ(め)	締結|ていけつ|conclusion|	120|糸	糸 ~帝	し(まる)=to be shut; し(める)=to tie
-798	等	12	3	etc.; and so forth; class (first); quality	*トウ	*ひと(しい)、など、-ら	高等学校|こうとうがっこう|high school|N4	118|竹	竹 ~寺	ひと(しい)=equal
+798	等	12	3	etc.; and so forth; class (first); quality	*トウ	*ひと(しい)、など、-ら	高等学校|こうとうがっこう|high school|N4	118|竹	竹 ~寺	ひと(しい)=equal	上等|じょうとう|first class|N3
 799	救	11	1	salvation; save; help; rescue	*キュウ	*すく(う)	救助|きゅうじょ|relief|N3	66|攵	~求 攵	すく(う)=to rescue
 800	執	11	1	tenacious; take hold; grasp; take to heart	*シュウ、シツ	*と(る)	執筆|しっぴつ|writing|N2	32|土	幸 丸	と(る)=to take
 801	層	14	2	stratum; social class; layer; story	*ソウ		一層|いっそう|much more|N3	44|尸	尸 ~曽
@@ -869,7 +871,7 @@
 836	居	8	3	reside; to be; exist; live with	*キョ、コ	*い(る)、お(る)、-い	住居|じゅうきょ|dwelling|N2	44|尸	尸 ~古	い(る)=to be
 837	染	9	1	dye; color; paint; stain	*セン	*し(みる)、そ(める)、そ(まる)、し(み)	汚染|おせん|pollution|N3	75|木	氵 九 木	し(みる)=to soak
 838	温	12	2	warm	*オン	*あたた(か)、あたた(かい)、あたた(まる)、あたた(める)、ぬく	気温|きおん|temperature (weather - not used for things)|N3	85|氵	氵 日 皿	あたた(か)=warm
-839	雑	14	3	miscellaneous	*ザツ、ゾウ	まじ(える)、まじ(る)	雑誌|ざっし|magazine|N5	172|隹	九 ~木 ~隹
+839	雑	14	3	miscellaneous	*ザツ、ゾウ	まじ(える)、まじ(る)	雑誌|ざっし|magazine|N5	172|隹	九 ~木 ~隹		複雑|ふくざつ|complexity|N4
 840	招	8	3	beckon; invite; summon; engage	*ショウ	*まね(く)	招待|しょうたい|invitation|	64|扌	扌 ~召	まね(く)=to invite
 841	奈	8	1	Nara; what?	*ナ、ナイ、ダイ	いかん、からなし	奈良|なら|Nara (city, prefecture)|	37|大	大 示
 842	季	8	2	seasons	*キ		季節|きせつ|season (in reference to weather)|N4	39|子	禾 子
