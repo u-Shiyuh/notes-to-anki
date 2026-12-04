@@ -34,6 +34,9 @@ reopens the previous profile at the end. A profile's settings live in `users/<pr
 (verge: only `jlpt`/`tatoeba` ref tags, no Lessons lane, `--order` follows `default_order.tsv`);
 no file = the user's behaviour. His progress record goes to `users/verge/progress.tsv`. Seeded 2026-11-21.
 
+**Bisaya (Cebuano)** is planned, not built: `docs/bisaya-plan.md`. It must stay isolated from
+`main.py` and the `Nihongo::` decks, and is opt-in per profile.
+
 **The Notion ledger sync is disabled** (2026-11-06; `NOTION_SYNC_ENABLED = False`). A run without a
 `--seed-*` option or `--order` exits 1. Don't re-enable it unless the user asks.
 
