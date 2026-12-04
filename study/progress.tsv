@@ -779,3 +779,87 @@ date	metric	value
 2026-12-02	pace.n5_left	260
 2026-12-02	pace.n5_done_estimate	2026-12-22
 2026-12-02	today.reviews	116
+2026-12-04	deck.Core Kanji.cards	1067
+2026-12-04	deck.Core Kanji.seen	254
+2026-12-04	deck.Core Kanji.known	132
+2026-12-04	deck.Kana::Hiragana.cards	104
+2026-12-04	deck.Kana::Hiragana.seen	104
+2026-12-04	deck.Kana::Hiragana.known	38
+2026-12-04	deck.Kana::Katakana.cards	104
+2026-12-04	deck.Kana::Katakana.seen	104
+2026-12-04	deck.Kana::Katakana.known	67
+2026-12-04	deck.Kanji Look-alikes.cards	183
+2026-12-04	deck.Kanji Look-alikes.seen	58
+2026-12-04	deck.Kanji Look-alikes.known	3
+2026-12-04	deck.Kanji N5-N4.cards	77
+2026-12-04	deck.Kanji N5-N4.seen	49
+2026-12-04	deck.Kanji N5-N4.known	0
+2026-12-04	deck.Lessons.cards	193
+2026-12-04	deck.Lessons.seen	28
+2026-12-04	deck.Lessons.known	0
+2026-12-04	deck.Numbers & Time.cards	149
+2026-12-04	deck.Numbers & Time.seen	90
+2026-12-04	deck.Numbers & Time.known	28
+2026-12-04	deck.Sentences.cards	100
+2026-12-04	deck.Sentences.seen	37
+2026-12-04	deck.Sentences.known	13
+2026-12-04	deck.Verbs.cards	215
+2026-12-04	deck.Verbs.seen	111
+2026-12-04	deck.Verbs.known	37
+2026-12-04	deck.Words.cards	785
+2026-12-04	deck.Words.seen	261
+2026-12-04	deck.Words.known	132
+2026-12-04	deck.Words::Katakana.cards	104
+2026-12-04	deck.Words::Katakana.seen	76
+2026-12-04	deck.Words::Katakana.known	15
+2026-12-04	jlpt.n5.words.total	699
+2026-12-04	jlpt.n5.words.seen	455
+2026-12-04	jlpt.n5.words.known	209
+2026-12-04	jlpt.n4.words.total	562
+2026-12-04	jlpt.n4.words.seen	88
+2026-12-04	jlpt.n4.words.known	19
+2026-12-04	jlpt.n5.kanji.total	79
+2026-12-04	jlpt.n5.kanji.seen	77
+2026-12-04	jlpt.n5.kanji.known	66
+2026-12-04	jlpt.n4.kanji.total	166
+2026-12-04	jlpt.n4.kanji.seen	131
+2026-12-04	jlpt.n4.kanji.known	45
+2026-12-04	common.top100.seen	95
+2026-12-04	common.top100.known	54
+2026-12-04	common.top300.seen	228
+2026-12-04	common.top300.known	114
+2026-12-04	common.top1000.seen	491
+2026-12-04	common.top1000.known	229
+2026-12-04	ref.cg::l01.cards	63
+2026-12-04	ref.cg::l01.seen	28
+2026-12-04	ref.cg::l01.known	16
+2026-12-04	ref.cg::l02.cards	87
+2026-12-04	ref.cg::l02.seen	48
+2026-12-04	ref.cg::l02.known	23
+2026-12-04	ref.cg::l03.cards	119
+2026-12-04	ref.cg::l03.seen	57
+2026-12-04	ref.cg::l03.known	29
+2026-12-04	ref.cg::l04.cards	5
+2026-12-04	ref.cg::l04.seen	4
+2026-12-04	ref.cg::l04.known	2
+2026-12-04	ref.tatoeba.cards	100
+2026-12-04	ref.tatoeba.seen	37
+2026-12-04	ref.tatoeba.known	13
+2026-12-04	ref.verb_book::s1.cards	87
+2026-12-04	ref.verb_book::s1.seen	72
+2026-12-04	ref.verb_book::s1.known	32
+2026-12-04	ref.verb_book::s2.cards	64
+2026-12-04	ref.verb_book::s2.seen	29
+2026-12-04	ref.verb_book::s2.known	4
+2026-12-04	ref.verb_book::s3.cards	41
+2026-12-04	ref.verb_book::s3.seen	4
+2026-12-04	ref.verb_book::s3.known	1
+2026-12-04	retention7.young.reviews	529
+2026-12-04	retention7.young.passed	391
+2026-12-04	retention7.mature.reviews	4
+2026-12-04	retention7.mature.passed	4
+2026-12-04	pace14.new_per_day	22.4
+2026-12-04	pace14.n5_per_day	12.4
+2026-12-04	pace.n5_left	246
+2026-12-04	pace.n5_done_estimate	2026-12-24
+2026-12-04	today.reviews	187
