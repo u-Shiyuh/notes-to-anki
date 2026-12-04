@@ -969,6 +969,21 @@ def text_radicals_line(text, label):
     return radicals_lines(items, label)
 
 
+def kanji_meanings_line(kanji):
+    """The faded "Kanji:" line of a word-type card (2026-12-04, user's
+    request): each kanji's own meaning from its Core Kanji row, first two
+    senses, e.g. "Kanji: 小 small, little · 説 opinion, theory". A kanji used
+    twice is listed once; "" when the word has no kanji with a row."""
+    texts = []
+    for k in dict.fromkeys(kanji):
+        row = core_kanji().get(k)
+        if row and row["meanings"] and row["meanings"][0]:
+            texts.append(f"{k} {', '.join(row['meanings'][:2])}")
+    if not texts:
+        return ""
+    return _NOTE.format(html.escape("Kanji: " + " · ".join(texts)))
+
+
 def verb_back(row):
     """Back layout: meaning, reading (unless the word is all kana), the
     ます/ない/た/て forms, then the file's note, the radicals and the group
@@ -980,6 +995,7 @@ def verb_back(row):
     parts.append(conjugation_lines(row))
     if row["note"]:
         parts.append(_NOTE.format(esc(row["note"])))
+    parts.append(kanji_meanings_line(_KANJI_CHAR.findall(row["word"])))
     parts.append(verb_radicals_line(row))
     parts.append(parts_lines([k for k, _ in row["radicals"]]))
     facts = [VERB_GROUPS[row["group"]]]
@@ -1086,6 +1102,7 @@ def word_back(row):
         parts.append(_LINE.format(esc(row["kana"])))
     if row["note"]:
         parts.append(_NOTE.format(esc(row["note"])))
+    parts.append(kanji_meanings_line(_KANJI_CHAR.findall(row["word"])))
     parts.append(text_radicals_line(row["word"], f"Word {row['word']}"))
     parts.append(parts_lines(_KANJI_CHAR.findall(row["word"])))
     facts = [row["level"].upper()] if row["level"] else []
@@ -1172,6 +1189,7 @@ def number_back(row):
     return "".join([_HEADLINE.format(esc(row["kana"])),
                     _LINE.format(esc(row["meaning"])),
                     _NOTE.format(esc(row["note"])) if row["note"] else "",
+                    kanji_meanings_line(_KANJI_CHAR.findall(row["front"])),
                     text_radicals_line(row["front"], f"Number {row['front']}"),
                     parts_lines(_KANJI_CHAR.findall(row["front"])),
                     _NOTE.format(esc(row["group"]))])
