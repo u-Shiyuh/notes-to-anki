@@ -1110,22 +1110,23 @@ def word_examples():
             for line in f:
                 if line.startswith("#") or not line.strip():
                     continue
-                word, _, reg, jpn, eng, _ = (line.rstrip("\n").split("\t") + [""] * 6)[:6]
-                out[word] = {"register": reg, "japanese": jpn, "english": eng}
+                word, _, reg, jpn, eng, _, furi = (line.rstrip("\n").split("\t") + [""] * 7)[:7]
+                out[word] = {"register": reg, "japanese": jpn, "english": eng,
+                             "furigana": furi}
     except OSError:
         pass
     return out
 
 
 def example_lines(word):
-    """The "例" line (a Tatoeba sentence and its English, faded) for a word
-    card, or ""."""
+    """The "例" line (a Tatoeba sentence with furigana, and its English,
+    faded) for a word card, or ""."""
     ex = word_examples().get(word)
     if not ex or not ex["japanese"]:
         return ""
     esc = html.escape
     return _LINE.format(f'例 <span style="opacity:0.65">({sentence_style(ex["japanese"])})</span> '
-                        f"{esc(ex['japanese'])} "
+                        f"{ruby_html(ex['furigana'] or ex['japanese'])} "
                         f'<span style="opacity:0.65">{esc(ex["english"])}</span>')
 
 
@@ -1137,6 +1138,22 @@ def sentence_style(japanese):
     (casual in speech). Only the last clause counts."""
     last = re.split(r"[」]", japanese.rstrip("。？！?!…"))[-1] or japanese
     return "polite" if _POLITE_END.search(last + "。") or _POLITE_END.search(japanese) else "plain"
+
+
+_RUBY = re.compile(r"\{([^|{}]+)\|([^{}]+)\}")
+
+
+def ruby_html(text):
+    """`{漢字|かんじ}` marks (word_examples.tsv furigana column) as HTML ruby,
+    the reading small and faded above each kanji."""
+    out, i = [], 0
+    for m in _RUBY.finditer(text):
+        out.append(html.escape(text[i:m.start()]))
+        out.append(f'<ruby>{html.escape(m.group(1))}<rt style="font-size:0.55em; opacity:0.7">'
+                   f"{html.escape(m.group(2))}</rt></ruby>")
+        i = m.end()
+    out.append(html.escape(text[i:]))
+    return "".join(out)
 
 
 def register_fact(word):

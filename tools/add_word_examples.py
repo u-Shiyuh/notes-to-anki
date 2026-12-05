@@ -16,6 +16,14 @@ have none, so the card shows nothing.
 Rows are only added, never changed: edit the sentence or the register by
 hand, or blank them to drop the line. Delete a row to have it re-picked.
 
+The furigana column (2026-12-05, user's request; romaji rejected as a
+crutch) is the sentence with each kanji word marked {漢字|かんじ}: the
+reading of each word comes from the B line (or, when it gives none, the
+word's only JmdictFurigana reading, else JMdict's first), split per kanji by
+JmdictFurigana, and applied to the word as written in the sentence (作った:
+作 keeps つく). A blank furigana cell is filled; a sentence edited by hand
+gets none (its ids no longer match), so fill it by hand.
+
 Sources: Tatoeba (https://tatoeba.org), CC BY 2.0 FR, via EDRDG's
 examples.utf (tools/cache/examples.utf.gz, from tools/readable_sentences.py);
 JMdict, (c) EDRDG, CC BY-SA 4.0 (the release pinned in check_data.py).
@@ -44,15 +52,24 @@ HEADER = """\
 # Sentences: Tatoeba (https://tatoeba.org), CC BY 2.0 FR; ids = Japanese_English
 #   Tatoeba sentence ids, for attribution. Index: EDRDG examples.utf.
 # Registers: JMdict usage labels, (c) EDRDG, CC BY-SA 4.0.
-# Columns: word, kana, register, japanese, english, ids
+# Columns: word, kana, register, japanese, english, ids, furigana ({漢字|かんじ};
+#   JmdictFurigana, CC BY-SA 4.0, Doublevil)
 """
 MIN_LEN, MAX_LEN = 6, 28
+# One-kana prefixes: the index can't tell お～ from the interjection お.
+NO_SENTENCE = {"お～", "ご～"}
 REGISTERS = {"hon": "honorific", "hum": "humble", "pol": "polite", "form": "formal",
              "fam": "casual", "col": "colloquial", "sl": "slang", "male": "male speech",
              "fem": "female speech", "chn": "children's word", "vulg": "vulgar",
              "dated": "dated", "arch": "archaic", "sens": "sensitive"}
 _TOKEN = re.compile(r"^([^(\[{~|]+)(?:\(([^)#][^)]*)\))?")
 _SURFACE = re.compile(r"\{([^}]+)\}")
+
+
+def _stem(word):
+    """The word without trailing okurigana: 早い -> 早; kana words whole."""
+    stem = re.sub(r"[ぁ-ん]+$", "", word)
+    return stem or word
 
 
 def sentences():
@@ -76,6 +93,106 @@ def sentences():
                 a = None
 
 
+def load_furi():
+    """(text, reading) -> [(start, end, kana)], and text -> [readings]."""
+    furi, readings = {}, {}
+    with open(ROOT / "tools" / "cache" / "furigana.txt", encoding="utf-8-sig") as f:
+        for line in f:
+            text, reading, parts = line.rstrip("\n").split("|")
+            segs = []
+            for p in parts.split(";"):
+                idx, kana = p.split(":")
+                a, _, b = idx.partition("-")
+                segs.append((int(a), int(b or a) + 1, kana))
+            furi[(text, reading)] = segs
+            readings.setdefault(text, []).append(reading)
+    return furi, readings
+
+
+def word_ruby(head, reading, surface, furi, readings, index):
+    """`surface` with its kanji marked {漢字|かな}, or None if unsure."""
+    if not main._KANJI_CHAR.search(surface):
+        return surface
+    if not reading:
+        rs = readings.get(head, [])
+        if len(rs) == 1:
+            reading = rs[0]
+        else:
+            for entry in index.get(head, []):
+                kana = [k["text"] for k in entry["kana"]
+                        if k["appliesToKanji"] == ["*"] or head in k["appliesToKanji"]]
+                if kana:
+                    reading = kana[0]
+                    break
+    segs = furi.get((head, reading))
+    if segs is None:
+        return None
+    # Head split into runs: kanji runs with their kana, kana runs plain.
+    runs, i = [], 0
+    for a, b, kana in sorted(segs):
+        if a > i:
+            runs.append((head[i:a], None))
+        runs.append((head[a:b], kana))
+        i = b
+    if i < len(head):
+        runs.append((head[i:], None))
+    out, j = "", 0
+    for text, kana in runs:
+        if surface.startswith(text, j):
+            out += f"{{{text}|{kana}}}" if kana else text
+            j += len(text)
+        else:
+            break
+    rest = surface[j:]
+    if main._KANJI_CHAR.search(rest):
+        return None
+    return out + rest
+
+
+def sentence_ruby(jpn, toks, furi, readings, index):
+    """The whole sentence with furigana marks; kanji it can't place stay bare."""
+    out, i = "", 0
+    for head, reading, surface, _ in toks:
+        surf = surface or head
+        k = jpn.find(surf, i)
+        if k < 0:
+            continue
+        r = word_ruby(head, reading, surf, furi, readings, index)
+        out += jpn[i:k] + (r if r is not None else surf)
+        i = k + len(surf)
+    return out + jpn[i:]
+
+
+def fill_furigana(write):
+    """Fill blank furigana cells (7th column) from the sentence's B line."""
+    lines = OUT.read_text(encoding="utf-8").split("\n")
+    want = {}
+    for n, line in enumerate(lines):
+        if line and not line.startswith("#"):
+            c = (line.split("\t") + [""] * 7)[:7]
+            if c[3] and not c[6]:
+                want.setdefault(c[5], []).append(n)
+    if not want:
+        print("furigana: nothing to fill")
+        return
+    furi, readings = load_furi()
+    _, index = load_full_jmdict()
+    done = 0
+    for jpn, _, ids, toks in sentences():
+        for n in want.pop(ids, []):
+            c = (lines[n].split("\t") + [""] * 7)[:7]
+            if c[3] != jpn:
+                continue
+            c[6] = sentence_ruby(jpn, toks, furi, readings, index)
+            lines[n] = "\t".join(c)
+            done += 1
+            if done <= 12:
+                print(c[0], c[6])
+    print(f"furigana: {done} sentence(s) filled")
+    if write and done:
+        OUT.write_text("\n".join(lines), encoding="utf-8")
+
+
 def register(index, word, kana):
     for entry in index.get(word, []) + index.get(kana, []):
         if (any(k["text"] == word for k in entry["kanji"]) or
@@ -96,8 +213,10 @@ def main_(argv):
             if line and not line.startswith("#"):
                 have.add(line.split("\t")[0])
     todo = [(w, k) for w, k in dict.fromkeys(words) if w not in have]
+    found_ok = {w for w, _ in todo if w not in NO_SENTENCE}
     if not todo:
         print("word_examples.tsv: nothing to add")
+        fill_furigana(write)
         return
     # Match like main.WordSet; affixes (～歳) and (て) decoration stripped.
     bare = {re.sub(r"[～〜]|\(.*?\)", "", w): w for w, _ in todo}
@@ -110,7 +229,14 @@ def main_(argv):
             continue
         for t in toks:
             b = targets.find(t[:3])
-            if not b:
+            # The word as written, not another spelling of the same sound
+            # (速い for 早い; もたれる, which EDRDG indexes under 持つ): its kanji
+            # part, or the kana word, in the sentence's own text; and the
+            # same reading when the index gives one.
+            if not b or bare[b] not in found_ok or _stem(b) not in (t[2] or t[0]):
+                continue
+            kana = re.sub(r"[～〜]", "", dict(todo)[bare[b]])
+            if t[1] and kana and t[1] != kana:    # 辛い read つらい, not からい
                 continue
             hard = sum(1 for o in toks if o is not t and o[0] not in main.SENTENCE_GRAMMAR
                        and not easy.find(o[:3]))
@@ -135,6 +261,7 @@ def main_(argv):
         if text and not text.endswith("\n"):
             text += "\n"
         OUT.write_text(text + "".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
+        fill_furigana(write)
     else:
         print("Dry run; pass --write to apply.")
 
