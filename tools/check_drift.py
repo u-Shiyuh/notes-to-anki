@@ -117,6 +117,10 @@ def compared_tags(tags):
 
 
 def main_():
+    # Card text depends on which kanji are mature (no furigana over them,
+    # 2026-12-05); read that from the real collection before the rebuild
+    # points main at the empty fake one.
+    main.mature_kanji()
     built = defaultdict(list)
     for note in rebuild():
         built[note["fields"]["Front"]].append(note)
