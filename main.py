@@ -1633,10 +1633,19 @@ def _require_anki():
         sys.exit(1)
 
 
+TARGET_LEVELS = ("n5", "n4")    # the user's goal: JLPT N4 (2026-12-05)
+
+
+def target_words():
+    """Fronts of words.tsv rows at a TARGET_LEVELS level."""
+    return {r["word"] for r in load_words() if r["level"] in TARGET_LEVELS}
+
+
 def order_words(dry_run=False):
     """Put the new Words cards whose kanji all have a studied Core Kanji card
     (kana-only words count as ready) first. (Added 2026-11-11: 71% of the
-    studied words used a kanji not yet studied.)"""
+    studied words used a kanji not yet studied.) Since 2026-12-05 only
+    TARGET_LEVELS words do; others keep their frequency place."""
     _require_anki()
     known = {kanji_key(_field(n, "Front")) for n in anki_request(
         "notesInfo", notes=anki_request(
@@ -1646,7 +1655,11 @@ def order_words(dry_run=False):
              if all(k in known for k in _KANJI_CHAR.findall(_field(c, "Front")))]
     unlock = set(unlock_words(cards))
     first = [c for c in ready if _field(c, "Front") in unlock]
-    ready = [c for c in ready if _field(c, "Front") not in unlock]
+    # Only N5/N4 words jump the queue (user's goal: N4, 2026-12-05); a ready
+    # N3 or unlisted word waits in frequency order behind them.
+    target = target_words()
+    ready = [c for c in ready if _field(c, "Front") not in unlock
+             and _field(c, "Front") in target]
     print(f"Words: {len(known)} kanji studied; {len(first) + len(ready)} new words "
           f"ready (kanji all studied, or kana only), "
           f"{len(cards) - len(first) - len(ready)} waiting.")
@@ -1769,6 +1782,10 @@ def order_kanji(dry_run=False):
     unlocking = [c for c in cards if kanji_key(_field(c, "Front")) in first]
     ready = [c for c in cards if kanji_key(_field(c, "Front")) in seen - first]
     needed = []
+    # Kanji for N5/N4 words first (TARGET_LEVELS, 2026-12-05), then the rest.
+    target = target_words()
+    new_words = ([w for w in new_words if _field(w, "Front") in target]
+                 + [w for w in new_words if _field(w, "Front") not in target])
     for w in new_words:
         for k in _KANJI_CHAR.findall(_field(w, "Front")):
             if k in by_kanji and k not in seen and k not in first and k not in needed:
