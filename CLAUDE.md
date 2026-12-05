@@ -50,7 +50,7 @@ no file = the user's behaviour. His progress record goes to `users/verge/progres
 - To push changes to Anki: use the **`sync`** skill.
 - **Fast lanes** (user's choice, 2026-11-14): `Nihongo::Lessons` and `Nihongo::Kanji N5-N4` hold new
   cards with their own daily limits, so the home decks' limits stay fixed. `--order` moves new cards in
-  and, once mature (21 days), back home (`fill_lanes`, `LANES`); studied cards never move in. Seeds count
+  and, once mature (21 days), back home (`fill_lanes`, `LANES`); studied cards never move in, except young N5/N4 kanji into Kanji N5-N4 (2026-12-05, progress tracking). Seeds count
   a card in its lane as in place. It's the same note, so it keeps its deck's format. Easy cards: press Easy.
   **A new study deck must be added to `LANES`/`LANE_HOME_TAGS` and its seed's scope must use `deck_query`**,
   or a lesson card moved to Lessons looks missing to its seed (duplicates).

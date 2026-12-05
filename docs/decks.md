@@ -31,7 +31,7 @@ Kanji's queue, should come up soon without raising the home decks' limits (the u
 deck and wants Core Kanji's limit static). Two sibling decks act as lanes for the home decks (`LANES`):
 - `Nihongo::Lessons`: new Words, Verbs and Core Kanji cards whose Front is in `references.tsv`, plus new
   Core Kanji cards for any kanji inside those Fronts (飼い猫 pulls 飼 and 猫). Lessons wins over N5-N4.
-- `Nihongo::Kanji N5-N4`: other new Core Kanji cards whose kanji is JLPT N5/N4.
+- `Nihongo::Kanji N5-N4`: other new Core Kanji cards whose kanji is JLPT N5/N4. Since 2026-12-05 (user's request, for progress tracking) also the young (studied, not mature) N5/N4 kanji still in Core Kanji, so every unfinished N5/N4 kanji sits in this deck (46 moved); it doesn't change their schedule.
 
 `fill_lanes`, the first step of `--order`, moves only new cards in (a studied kanji stays in Core Kanji,
 user's rule), leaves young studied cards where they are, and moves mature cards (interval >= 21 days,

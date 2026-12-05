@@ -1689,7 +1689,8 @@ def fill_lanes(dry_run=False):
     also a kanji inside a mentioned word), else a new N5/N4 kanji to
     BASICS_DECK, else it stays home. A katakana word goes to KATAKANA_DECK
     (new and lesson-mentioned: LESSON_DECK first). A mature card (interval >= MATURE_DAYS)
-    goes home; a young one stays where it is. Runs first in --order. Moving
+    goes home; a young one stays where it is, except a young N5/N4 kanji in
+    Core Kanji, which goes to BASICS_DECK (2026-12-05). Runs first in --order. Moving
     keeps the note, its format and its review history."""
     _require_anki()
     mentioned = set(references())
@@ -1704,7 +1705,13 @@ def fill_lanes(dry_run=False):
             return KATAKANA_DECK
         if card["interval"] >= MATURE_DAYS:
             return home
-        if card["type"] != 0:            # studied but young: stays put
+        if card["type"] != 0:            # studied but young: stays put,
+            # except a young N5/N4 kanji still at home, which joins
+            # BASICS_DECK so every unfinished N5/N4 kanji is in one deck
+            # (user's request, 2026-12-05, for progress tracking).
+            if (home == KANJI_DECK and card["deckName"] == home
+                    and jlpt.get(kanji_key(front)) in BASICS_LEVELS):
+                return BASICS_DECK
             return card["deckName"]
         if home == KANJI_DECK:
             k = kanji_key(front)
