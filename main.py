@@ -280,7 +280,9 @@ REF_TAG_PREFIX = "ref::"
 #                steps; "default": it follows default_order.tsv instead.
 #   furigana     false: example sentences on Words/Verbs cards show no
 #                readings over their kanji (added 2026-12-05, so the user can
-#                drop them; rerun --seed-words and --seed-verbs after).
+#                drop them; rerun --seed-words and --seed-verbs after). When
+#                true, kanji with a mature Core Kanji card show none either,
+#                so those cards change as kanji mature (each sync's seeds).
 USERS_DIR = os.path.join(os.path.dirname(KANJI_FILE), "users")
 USER_DEFAULTS = {"ref_sources": None, "order": "adaptive", "furigana": True}
 USER_ORDERS = ("adaptive", "default")
@@ -1129,7 +1131,7 @@ def example_lines(word):
         return ""
     esc = html.escape
     return _LINE.format(f'例 <span style="opacity:0.65">({sentence_style(ex["japanese"])})</span> '
-                        f"{ruby_html(ex['furigana'] if USER['furigana'] and ex['furigana'] else ex['japanese'])} "
+                        f"{ruby_html(ex['furigana'], mature_kanji()) if USER['furigana'] and ex['furigana'] else esc(ex['japanese'])} "
                         f'<span style="opacity:0.65">{esc(ex["english"])}</span>')
 
 
@@ -1146,12 +1148,29 @@ def sentence_style(japanese):
 _RUBY = re.compile(r"\{([^|{}]+)\|([^{}]+)\}")
 
 
-def ruby_html(text):
+@functools.cache
+def mature_kanji():
+    """Kanji whose Core Kanji card is mature (interval >= MATURE_DAYS); empty
+    when Anki isn't open (then every reading shows)."""
+    if not anki_available():
+        return frozenset()
+    cards = anki_request("findCards", query=f"{deck_query(KANJI_DECK)} prop:ivl>={MATURE_DAYS}") or []
+    infos = anki_request("cardsInfo", cards=cards) or []
+    return frozenset(kanji_key(_field(c, "Front")) for c in infos)
+
+
+def ruby_html(text, known=frozenset()):
     """`{漢字|かんじ}` marks (word_examples.tsv furigana column) as HTML ruby,
-    the reading small and faded above each kanji."""
+    the reading small and faded above each kanji. Marks whose kanji are all
+    in `known` stay plain (2026-12-05, user's request: no furigana on kanji
+    already mature)."""
     out, i = [], 0
     for m in _RUBY.finditer(text):
         out.append(html.escape(text[i:m.start()]))
+        if all(c in known for c in m.group(1)):
+            out.append(html.escape(m.group(1)))
+            i = m.end()
+            continue
         out.append(f'<ruby>{html.escape(m.group(1))}<rt style="font-size:0.55em; opacity:0.7">'
                    f"{html.escape(m.group(2))}</rt></ruby>")
         i = m.end()
