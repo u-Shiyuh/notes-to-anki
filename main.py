@@ -278,8 +278,11 @@ REF_TAG_PREFIX = "ref::"
 #                book also drops its references.tsv lessons, so no Lessons lane.
 #   order        "adaptive": --order runs the fast lanes and the review-based
 #                steps; "default": it follows default_order.tsv instead.
+#   furigana     false: example sentences on Words/Verbs cards show no
+#                readings over their kanji (added 2026-12-05, so the user can
+#                drop them; rerun --seed-words and --seed-verbs after).
 USERS_DIR = os.path.join(os.path.dirname(KANJI_FILE), "users")
-USER_DEFAULTS = {"ref_sources": None, "order": "adaptive"}
+USER_DEFAULTS = {"ref_sources": None, "order": "adaptive", "furigana": True}
 USER_ORDERS = ("adaptive", "default")
 USER = dict(USER_DEFAULTS)
 
@@ -1126,7 +1129,7 @@ def example_lines(word):
         return ""
     esc = html.escape
     return _LINE.format(f'例 <span style="opacity:0.65">({sentence_style(ex["japanese"])})</span> '
-                        f"{ruby_html(ex['furigana'] or ex['japanese'])} "
+                        f"{ruby_html(ex['furigana'] if USER['furigana'] and ex['furigana'] else ex['japanese'])} "
                         f'<span style="opacity:0.65">{esc(ex["english"])}</span>')
 
 
