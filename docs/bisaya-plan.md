@@ -1,7 +1,7 @@
 # Bisaya (Cebuano) plan
 
 **Status: ON HOLD. This is a plan only and nothing is built (updated 2026-12-05, after the safety and feasibility reviews).**
-Steps 0-3 can start now. Step 4 (the first cards) waits for the user to answer **Q1 (goal)**. See "Open questions".
+Steps 0-3 can start now. **Answered 2026-12-05:** Bisaya is **for the user only** (`User 1`; no other profile ever gets `bisaya.json`), the goal is **speaking**, and **another person validates** the rows.
 
 **Sources decided 2026-12-05: only human-written material, no bot-generated data and no AI-written card text** (the user doesn't want to sound like AI when speaking). Course: Peace Corps Cebuano materials. Dictionary: Wolff (1972). Spelling: KWF 2022 guide. Checks: the user (speaks Tagalog) and, when possible, a native speaker.
 
@@ -523,9 +523,15 @@ New code: `resolve_profile`, `load_optin`, `load_setup`, `write`, `ensure_note_t
 
 | Question | Affects | If the answer is… |
 |---|---|---|
-| **Q1. Goal: speaking or reading?** | steps 4-8: `produce` defaults, sizes, order | **Speaking:** Phrases (about 100) → core words → roots → grammar (actor focus) → sentences late and optional. **Reading:** core words → roots (500+) → grammar (object focus) → sentences → phrases (about 30), with `produce=y` only on the top ~150 words. **Both:** the speaking order, with Produce cards on Phrases and content words |
+| ~~Q1. Goal~~ **Answered: speaking** (use the Speaking order) | steps 4-8: `produce` defaults, sizes, order | **Speaking:** Phrases (about 100) → core words → roots → grammar (actor focus) → sentences late and optional. **Reading:** core words → roots (500+) → grammar (object focus) → sentences → phrases (about 30), with `produce=y` only on the top ~150 words. **Both:** the speaking order, with Produce cards on Phrases and content words |
 | ~~Q2. Is there a course or textbook?~~ | — | **Answered 2026-12-05:** Peace Corps Cebuano materials (step 1 verifies the document's copyright first). Code goes in `bisaya/study/profile.md` |
-| Q3. Is there a native speaker who can review rows? | `checked` values | If not, the user's `user:<date>` checks count, and check_data reports them separately |
+| ~~Q3. Native reviewer?~~ | `checked` values | **Answered: another person validates.** Their check is `native:<code>:<date>`; rows wait (held back) until validated |
+
+## Bad card found while studying
+
+- In the Anki reviewer press **Cmd+1** (red flag) on a card that is wrong or sounds unnatural, and keep studying. Use **!** (suspend note) only if it must stop showing at once.
+- `bisaya.py --flagged` (read-only) lists red-flagged and suspended `Bisaya` cards with their TSV rows. The row is fixed or set to `checked=skip` in the TSV, the validator re-checks it, and the seed updates the card.
+- Bisaya tools never unflag or unsuspend; the user does that by hand after the fix (flag off: Cmd+1 again; unsuspend: ! again or in the Browser).
 
 ## Decisions the user must make
 
