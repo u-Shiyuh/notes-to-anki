@@ -33,7 +33,7 @@ import add_kanji_extra as ake  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 KANJI_FILES = [ROOT / "kanji_top1000.tsv", ROOT / "kanji_extra.tsv"]
 EXAMPLE, EXAMPLE2 = 7, 11  # 0-based columns
-KEEP = {"夏"}  # hand-picked examples (夏季, 2026-11-06)
+KEEP = {"夏", "歳"}  # hand-picked: 夏季 (2026-11-06), 何歳 (2026-12-05)
 
 
 def own_words():
