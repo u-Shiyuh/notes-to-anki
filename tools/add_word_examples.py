@@ -7,6 +7,8 @@ The sentence is a Tatoeba sentence whose EDRDG index (examples.utf B line)
 lists the word, and is the easiest one:
   1. the fewest other words outside the N5/N4 lists and the user's decks
      (particles and です/だ don't count);
+  1b. the word in its first sense (the index's [01], or unmarked), as the
+     card's meaning starts with it (2026-12-05);
   2. one EDRDG marked as a good example of the word (~) before others;
   3. not too short or long (MIN_LEN-MAX_LEN characters), then the shortest.
 The register is JMdict's usage label on the word's first sense, if any
@@ -57,7 +59,10 @@ HEADER = """\
 """
 MIN_LEN, MAX_LEN = 6, 28
 # Sentences never used (Tatoeba ids): unpleasant content.
-BAD_IDS = {"293199_110487"}
+BAD_IDS = {"293199_110487",
+           "296383_100654"}  # 鼻が高い: an idiom (proud), not "high" on 高い
+# Hand picks (word -> Tatoeba ids), used whenever the sentence qualifies.
+PICK = {"久しぶり": "71719_234344"}  # the greeting (user, 2026-12-05), not 「ほんと随分…」
 # One-kana prefixes: the index can't tell お～ from the interjection お.
 NO_SENTENCE = {"お～", "ご～"}
 REGISTERS = {"hon": "honorific", "hum": "humble", "pol": "polite", "form": "formal",
@@ -86,6 +91,13 @@ def attached(word, jpn, surface):
     """An affix must be used as one (2026-12-05, 「目は心の鏡」 on ～目):
     a counter after a number, a verb suffix after a verb stem, any other
     kanji suffix (～語, ～家) after a number, kanji or katakana word."""
+    if word[-1] in "～〜":                  # prefix: 何～ needs 何本, not 何に
+        k = jpn.find(surface)
+        nxt = jpn[k + len(surface):k + len(surface) + 1]
+        if word[:-1] == "何":                # 何本, 何人, 何時: a counter follows
+            return bool(nxt) and any(jpn.startswith(c, k + len(surface))
+                                     for c in COUNTERS | {"人", "曜", "回", "階"})
+        return bool(nxt and _ATTACH.match(nxt))
     if word[0] not in "～〜":
         return True
     bare = word[1:]
@@ -101,7 +113,8 @@ def attached(word, jpn, surface):
 
 
 def sentences():
-    """(japanese, english, ids, [(head, reading, surface, good)])."""
+    """(japanese, english, ids, [(head, reading, surface, good, sense)]);
+    sense is the index's [NN] sense number, 0 if none."""
     with gzip.open(main.EXAMPLES_FILE, "rt", encoding="utf-8") as f:
         a = None
         for line in f:
@@ -115,8 +128,9 @@ def sentences():
                     m = _TOKEN.match(tok)
                     if m:
                         s = _SURFACE.search(tok)
+                        sense = re.search(r"\[(\d+)\]", tok)
                         words.append((m.group(1), m.group(2) or "", s.group(1) if s else "",
-                                      "~" in tok))
+                                      "~" in tok, int(sense.group(1)) if sense else 0))
                 yield jpn, eng.strip(), ids.strip(), words
                 a = None
 
@@ -202,7 +216,7 @@ def word_ruby(head, reading, surface, furi, readings, index):
 def sentence_ruby(jpn, toks, furi, readings, index):
     """The whole sentence with furigana marks; kanji it can't place stay bare."""
     out, i = "", 0
-    for head, reading, surface, _ in toks:
+    for head, reading, surface, *_ in toks:
         surf = surface or head
         k = jpn.find(surf, i)
         if k < 0:
@@ -292,7 +306,10 @@ def main_(argv):
                 continue
             hard = sum(1 for o in toks if o is not t and o[0] not in main.SENTENCE_GRAMMAR
                        and not easy.find(o[:3]))
-            key = (hard, not t[3], len(jpn))
+            # The card teaches the word's first sense, so a sentence the
+            # index marks with another one ([02]: 目 as "eye" vs "-th") is a
+            # last resort; unmarked ones are fine.
+            key = (PICK.get(bare[b]) != ids, hard, t[4] > 1, not t[3], len(jpn))
             if b not in best or key < best[b][0]:
                 best[b] = (key, jpn, eng, ids)
     _, index = load_full_jmdict()
