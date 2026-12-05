@@ -109,25 +109,9 @@ def load_furi():
     return furi, readings
 
 
-def word_ruby(head, reading, surface, furi, readings, index):
-    """`surface` with its kanji marked {漢字|かな}, or None if unsure."""
-    if not main._KANJI_CHAR.search(surface):
-        return surface
-    if not reading:
-        rs = readings.get(head, [])
-        if len(rs) == 1:
-            reading = rs[0]
-        else:
-            for entry in index.get(head, []):
-                kana = [k["text"] for k in entry["kana"]
-                        if k["appliesToKanji"] == ["*"] or head in k["appliesToKanji"]]
-                if kana:
-                    reading = kana[0]
-                    break
-    segs = furi.get((head, reading))
-    if segs is None:
-        return None
-    # Head split into runs: kanji runs with their kana, kana runs plain.
+def _apply(head, segs, surface):
+    """Mark `surface` by `head`'s furigana segments, as far as it follows the
+    head (作る -> 作った keeps 作|つく); None if a kanji is left over."""
     runs, i = [], 0
     for a, b, kana in sorted(segs):
         if a > i:
@@ -144,9 +128,47 @@ def word_ruby(head, reading, surface, furi, readings, index):
         else:
             break
     rest = surface[j:]
-    if main._KANJI_CHAR.search(rest):
-        return None
-    return out + rest
+    return None if main._KANJI_CHAR.search(rest) else out + rest
+
+
+def word_ruby(head, reading, surface, furi, readings, index):
+    """`surface` with its kanji marked {漢字|かな}, or None if unsure.
+    Tried in turn: the head's furigana; the surface's own (私達 for 私たち);
+    per kanji from the head (お乗り, １２月); a one-kanji-run word written
+    with another kanji (速く for 早い: the stem's reading, はや)."""
+    if not main._KANJI_CHAR.search(surface):
+        return surface
+    if not reading:
+        rs = readings.get(head, [])
+        if len(rs) == 1:
+            reading = rs[0]
+        else:
+            for entry in index.get(head, []):
+                kana = [k["text"] for k in entry["kana"]
+                        if k["appliesToKanji"] == ["*"] or head in k["appliesToKanji"]]
+                if kana:
+                    reading = kana[0]
+                    break
+    segs = furi.get((head, reading))
+    if segs is not None:
+        r = _apply(head, segs, surface)
+        if r is not None:
+            return r
+    if (surface, reading) in furi:
+        r = _apply(surface, furi[(surface, reading)], surface)
+        if r is not None:
+            return r
+    if segs:
+        by_char = {head[a]: kana for a, b, kana in segs if b == a + 1}
+        if all(c in by_char for c in main._KANJI_CHAR.findall(surface)):
+            return "".join(f"{{{c}|{by_char[c]}}}" if c in by_char else c for c in surface)
+    h = re.fullmatch(r"([一-龯々]+)([ぁ-ん]*)", head)
+    m = re.fullmatch(r"([ぁ-ん]*)([一-龯々]+)([ぁ-ん]*)", surface)
+    if h and m and reading and reading.endswith(h.group(2)):
+        stem = reading[:len(reading) - len(h.group(2))]
+        if stem:
+            return f"{m.group(1)}{{{m.group(2)}|{stem}}}{m.group(3)}"
+    return None
 
 
 def sentence_ruby(jpn, toks, furi, readings, index):
