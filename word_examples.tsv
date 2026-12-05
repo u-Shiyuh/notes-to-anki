@@ -1,0 +1,1193 @@
+# Example sentence and register for each Words / Verbs card (the faded
+#   "例" line and the register after the level). Added by
+#   tools/add_word_examples.py; edit by hand (blank a cell to drop it).
+# Sentences: Tatoeba (https://tatoeba.org), CC BY 2.0 FR; ids = Japanese_English
+#   Tatoeba sentence ids, for attribution. Index: EDRDG examples.utf.
+# Registers: JMdict usage labels, (c) EDRDG, CC BY-SA 4.0.
+# Columns: word, kana, register, japanese, english, ids
+こんにちは	こんにちは		こんにちは、ぼくの名前は斎藤健です。	Hi, my name is Ken Saitou.	54602_217294
+おはようございます	おはようございます	polite	皆さん、おはようございます。	Good morning, everyone.	22127_184996
+ありがとうございます	ありがとうございます	polite	贈り物をありがとうございます。	Thank you very much for your present.	274354_140219
+すみません	すみません	polite	すみません、この席あいていますか。	Excuse me, is this seat taken?	51498_214207
+日本	にほん		日本の人形です。	This is a Japanese doll.	281422_122581
+日本語	にほんご		日本語が話せますか。	Do you speak Japanese?	69058_122329
+中国	ちゅうごく		彼は中国から帰ってきた。	He had come back from China.	301533_102161
+東京	とうきょう		そこは東京です。	There is Tokyo.	50895_213608
+何時	なんじ		あなたの時計では何時ですか。	What time is it by your watch?	17108_233246
+携帯	けいたい		警官は笛を携帯している。	The policeman carries a whistle.	238140_176324
+後	あと		彼は後を見た。	He looked back.	296209_107477
+一番	いちばん		時間は一番大切だ。	Time is the most precious thing.	263979_150577
+意味	いみ		意味は分かります。	I'm catching on.	28197_191036
+映画	えいが		映画に行くの？	You're going to a movie?	26480_189331
+音楽	おんがく		音楽は好き？	Are you fond of music?	25421_188279
+外国	がいこく		あなたは外国の本を持っていますか。	Do you have any foreign books?	69532_232163
+外国人	がいこくじん		ある外国人が私に駅がどこにあるかと聞いた。	A foreigner asked me where the station was.	67260_229897
+会社	かいしゃ		明日会社でね。	See you tomorrow in the office.	323399_80318
+学生	がくせい		彼は学生です。	He is a student.	294855_108833
+家族	かぞく		あなたの家族はきっと親切でしょう。	Your family must be very nice.	70790_233420
+学校	がっこう		この学校はたくさんの生徒がいます。	This school has many students.	59930_222600
+家庭	かてい		教育は家庭に始まる。	Education starts at home.	19122_237051
+九	きゅう		九引く六はいくつですか。	How many is nine minus six?	519105_519104
+銀行	ぎんこう		私は銀行に行きます。	I'm going to the bank.	256982_157549
+午後	ごご		午後は休みだった。	We had the afternoon off.	240079_174389
+午前	ごぜん		その電車は午前９時にここを出発します。	The train departs here at 9:00 a.m.	44829_207576
+今年	ことし		今年は春が遅い。	Spring is late this year.	243160_171316
+言葉	ことば		言葉が出てこなかった。	Words failed me.	239755_174713
+子供	こども		子供に甘くするな！	Don't be soft with kids.	245824_168667
+今月	こんげつ		今月は雨が多かった。	We've had a lot of rain this month.	242019_172456
+～時間	～じかん		起きる時間よ。	Time to get up.	20090_182969
+仕事	しごと		さあ仕事だ。	Let's get down to business.	54185_216878
+質問	しつもん		質問をどうぞ。	Ask your question.	265049_149512
+自動車	じどうしゃ		自動車は工場で作られる。	Automobiles are made in factories.	264520_150037
+自分	じぶん		自分の事をしろ。	Show your own business.	264739_149820
+写真	しゃしん		この写真大好き。	I love this picture.	58760_221437
+新聞	しんぶん		ジョンのことが新聞に出ていた。	John was mentioned in the paper.	52759_215457
+少し	すこし		少しテレビを見てもいいですか。	Do you mind if I watch TV for a while?	267705_146856
+大学	だいがく		兵庫大学に入りました。	I have got into Hyogo University.	320098_83618
+電話	でんわ		電話しよう。	Let's make a phone call.	279270_124724
+話	はなし		話は決まった。	Let's leave it at that.	326561_77158
+一つ	ひとつ		星一つ見えなかった。	Not a star was to be seen.	271535_143033
+病院	びょういん		ここは病院だ。	This is a hospital.	61614_224278
+二人	ふたり		二人は結婚した。	They got married.	280928_123072
+毎日	まいにち		私は毎日歩きます。	I walk every day.	261858_152691
+問題	もんだい		何が問題なの？	What is the problem?	416891_4848
+来年	らいねん		来年外国へ行きます。	I will go abroad next year.	262162_152388
+一緒	いっしょ		「ご一緒してもいいですか」「もちろんです」	"May I go with you?" "Of course."	54523_217215
+英語	えいご		アメリカでは英語を話します。	They speak English in America.	67625_230259
+今日	きょう		今日は暑い。	It's hot today.	242881_171593
+結婚	けっこん		二人は結婚した。	They got married.	280928_123072
+公園	こうえん		私は公園に歩く。	I walk to the park.	257355_157178
+雑誌	ざっし		その雑誌はどこで買えますか。	Where can I buy that magazine?	47747_210481
+生徒	せいと		トムは生徒です。	Tom is a student.	37077_199875
+先月	せんげつ		先月は、ほとんど雨が降らなかった。	We had little rain last month.	272690_141880
+先生	せんせい		先生が来る。	There comes our teacher.	272802_141767
+大切	たいせつ		大切なものはここに置かないで下さい。	Please don't leave valuable things here.	275800_137436
+大変	たいへん		今日は大変寒い。	It is very cold today.	242732_171553
+電気	でんき		電気を消すのを忘れないで。	Don't forget to turn the light off.	279155_124838
+動物	どうぶつ		私はその動物の名前を知っている。	I know the name of this animal.	254601_159921
+名前	なまえ		名前は何ですか。	What's its name?	322937_80778
+はく	はく		私たちは靴をはくのに慣れている。	We are accustomed to wearing shoes.	248602_165902
+半分	はんぶん		私のクラスの生徒の半分は犬が好きです。	Half of my class like dogs.	250300_164209
+一人	ひとり		私は一人の弟がいます。	I have one brother.	256071_158458
+病気	びょうき		彼は病気です。	He is sick.	371410_100585
+二つ	ふたつ		椅子が二つ空いていた。	Two seats were vacant.	28187_191028
+部屋	へや		マユコは部屋に入った。	Mayuko entered the room.	32368_195194
+本当	ほんとう		ああ、本当？	Oh, have you?	72111_234733
+夜	よる		あなたは夜よく寝れませんか。	Don't you sleep well at night?	68888_231522
+料理	りょうり		料理うまいね。	You are a good cook, aren't you?	325763_77955
+旅行	りょこう		旅行は楽しい。	It's fun to travel.	325560_78158
+練習	れんしゅう		あなたはいつピアノの練習をしますか。	When do you practice the piano?	70199_232827
+大人	おとな		君はもう大人だ。	You are now an adult.	16387_177535
+教室	きょうしつ		教室は生徒でいっぱいだった。	The classroom was full of pupils.	19027_180166
+授業	じゅぎょう		それは授業の終わりだった。	That was the end of the class.	42331_205089
+全部	ぜんぶ		全部で５０人いた。	There were fifty persons in all.	273815_140758
+そば	そば		すぐそこでそばを立ち食いしてきた。	I had a bowl of noodles at a street nearby.	52277_214981
+大使館	たいしかん		彼はアメリカ大使館に出入りしている。	He has access to the American Embassy.	288864_114807
+建物	たてもの		高い建物ですね。	That is a high building, is it not?	67071_229710
+手紙	てがみ		手紙書いてね。	Write me sometime, OK?	265968_148547
+番号	ばんごう		ええ、じゃあ私の電話番号教えるね。	OK. Let me give you my number.	65369_228016
+三つ	みっつ		これを三つください。	I'd like three of these.	54957_217647
+野菜	やさい		その店は野菜を売っている。	The store deals in vegetables.	44856_207603
+有名	ゆうめい		私の妹は有名だ。	My sister is famous.	251921_162593
+来月	らいげつ		来月お会いしましょう。	I'll see you next month.	325025_78691
+両親	りょうしん		彼は両親を見つけた。	He found his parents.	389523_98965
+大きな	おおきな		大きなスーパーがある。	We have a big supermarket.	275490_137746
+大勢	おおぜい		私の家族は大勢です。	My family is a large one.	250059_163924
+お金	おかね	polite	お金が欲しい。	I want money.	64620_227268
+自転車	じてんしゃ		ケンは自転車を白く塗りました。	Ken painted his bicycle white.	62463_225128
+そこ	そこ		そこの角ですよ。	It's at the corner.	50921_213634
+電車	でんしゃ		電車で行こう。	Let's take a train.	279178_124815
+広い	ひろい		彼は顔が広い。	He knows a lot of people.	294993_108696
+明日	あした		明日学校でね。	See you tomorrow at school.	323402_80315
+お母さん	おかあさん	honorific	お母さんはどこ？	Where is mother?	63954_226610
+兄弟	きょうだい		兄弟はいるか。	Do you have any brothers?	71127_236839
+警官	けいかん		彼は警官を見て逃げた。	He ran at the sight of the policeman.	295734_107951
+玄関	げんかん		だれか玄関にいる。	Someone is at the door.	40433_203197
+今週	こんしゅう		私は、今週休みです。	I am on holiday this week.	252252_162262
+静か	しずか		君静かにしろよ。	You be quiet.	237721_176741
+先週	せんしゅう		先週彼は病気だった。	He was sick last week.	272762_141808
+地下鉄	ちかてつ		地下鉄に乗ろう。	Let's take the subway.	277075_127015
+地図	ちず		これは地図です。	This is a map.	55509_218197
+どう	どう		最近どうだ？	How have you been recently?	372787_373204
+図書館	としょかん		明日図書館でね。	See you tomorrow at the library.	323425_80292
+どの	どの	polite	どの話も面白い。	All the stories are interesting.	37450_200249
+友達	ともだち		彼は私の友達です。	He is my friend.	298009_105678
+夏休み	なつやすみ		楽しい夏休みをね。	Have a nice summer vacation.	21304_184176
+飛行機	ひこうき		飛行機が見えた。	I saw a plane.	317979_85733
+文章	ぶんしょう		彼は文章がうまい。	He is a good writer.	303504_100193
+毎週	まいしゅう		彼らは毎週日曜日に教会へ行く。	They go to church every Sunday.	307564_96141
+休み	やすみ		今度の休みはどこへ行くの？	Where are you going on your vacation?	242301_172173
+留学生	りゅうがくせい		留学生も入れるのかしら。	Can foreign students be in the club?	325478_237462
+医者	いしゃ		彼は医者だ。	He is a doctor.	293611_110076
+後ろ	うしろ		後ろを見ろ。	Look back!	240166_174302
+お茶	おちゃ	polite	お茶が一杯欲しい。	I'd like a tea.	64225_126626
+女の子	おんなのこ		健は女の子に親切です。	Ken is kind to the girls.	238908_175557
+買い物	かいもの		少し買い物があるの。	I have some shopping to do.	267777_146784
+元気	げんき		元気出して。	Cheer up!	239441_175025
+大丈夫	だいじょうぶ		いや、大丈夫だ。	No, no, that's okay.	65856_228498
+天気	てんき		そっちの天気は？	How's the weather there?	50753_213467
+便利	べんり		彼の家はいろいろと便利だ。	His house is full of convenience.	285670_117994
+皆さん	みなさん	honorific	皆さんお乗りください。	All aboard!	22121_184989
+四つ	よっつ		彼はドアが４つある車を持っています。	He has a car that has four doors.	291893_111785
+来週	らいしゅう		来週は試験だ。	The exam is coming up next week.	325091_78625
+りっぱ	りっぱ		彼は大学の学業をりっぱにやっている。	He is doing well in his college work.	301245_102449
+大きい	おおきい		もっと大きい声で言ってください。	Louder, please.	30399_193234
+お父さん	おとうさん	honorific	お父さんは台所ですか。	Is Father in the kitchen?	64058_226715
+男の子	おとこのこ		私は男の子です。	I am a boy.	453328_155141
+階段	かいだん		誰かが階段を登ってくる。	There's somebody coming up the stairs.	276135_137101
+漢字	かんじ		漢字は読むのが難しい。	Kanji are difficult to read.	21026_183899
+ここ	ここ		ここが痛い。	It hurts here.	456097_224715
+台所	だいどころ		メアリーは階段をおりて台所へ行った。	Mary went down to the kitchen.	31952_194778
+時々	ときどき		うん、時々はね。	Yeah, sometimes they do.	65412_228058
+時計	とけい		時計を盗まれた。	I had my watch stolen.	258135_150479
+難しい	むずかしい		英語は難しいですね。	English is difficult, isn't it?	26246_189099
+夕方	ゆうがた		夕方私は犬と散歩する。	In the evening, I walk with my dog.	324680_79037
+郵便局	ゆうびんきょく		郵便局はどこですか。	Where is the post office?	324546_79171
+新しい	あたらしい		この本は新しい。	This book is new.	56910_219590
+うち	うち		温かいうちに食べよう。	Let's eat while the food is warm.	25478_188334
+切手	きって		趣味は切手を集めることです。	My hobby is collecting stamps.	251147_163365
+牛肉	ぎゅうにく		牛肉にしてください。	Beef, please.	19483_182303
+牛乳	ぎゅうにゅう		牛乳を飲みますか。	Do you have some milk?	19455_182264
+嫌い	きらい		みんな嫌い。	I don't like any of them.	32110_194936
+結構	けっこう		どちらの日でも結構です。	Either day is OK.	37934_200732
+砂糖	さとう		砂糖がないよ。	We have no sugar.	243584_170896
+食堂	しょくどう		食堂はどこですか。	Where is the cafeteria?	268769_145793
+大好き	だいすき		こちらはケンです。彼は自分の犬が大好きです。	This is Ken. He really likes his dog.	61491_224155
+高い	たかい		でも高いよ。	It's expensive though.	39299_202087
+たて	たて		彼は校長になり立てだ。	He has just become a principal.	296329_107357
+食べ物	たべもの		冷蔵庫の中にたくさんの食べ物が入っていますか。	Is there much food in the refrigerator?	326078_77640
+出口	でぐち		出口はどちらですか。	Where is the way out?	266811_147749
+冷蔵庫	れいぞうこ		うちの冷蔵庫は故障している。	Our refrigerator is out of order.	65505_228151
+明るい	あかるい		君はなかなか地理に明るいな。	You're pretty good with the lay of the land.	328076_75642
+五つ	いつつ		彼女はケーキを五つに分けた。	She divided the cake into five pieces.	310784_92925
+映画館	えいがかん		その映画館は人々でいっぱいだった。	The cinema was filled with people.	49497_212218
+風邪	かぜ		風邪ですね。	It's just a cold.	319735_83981
+果物	くだもの		君は果物が好きだ。	You like fruit.	16243_177392
+作文	さくぶん		ジャックは作文でたくさん間違えた。	Jack made a lot of mistakes in his composition.	53118_215817
+背	せい		君の失敗はジムのせいだ。	You have Jim to thank for your failure.	17094_178242
+洗濯	せんたく		洗濯、手伝ってよ。	Help me with the wash.	273354_141218
+そう	そう		もう私は大人だから、そうは考えない。	Now that I'm a grownup, I think otherwise.	31352_194183
+掃除	そうじ		あなたの部屋を掃除しましたか。	Did you clean your room?	70407_233037
+その	その		その川は広い。	The river is wide.	45748_208499
+荷物	にもつ		彼は荷物を下に置いた。	He put the luggage down.	294508_109182
+帽子	ぼうし		彼は帽子を脱いだ。	He took off his hat.	288288_100013
+喫茶店	きっさてん		母は喫茶店をしています。	Mother has a coffee shop.	320705_83011
+切符	きっぷ		この切符で二人入れるよ。	The ticket admits two persons.	58182_220860
+昨日	きのう		昨日本を買った。	I bought a book yesterday.	244674_169812
+去年	きょねん		ビルは去年の秋に私に会いに来た。	Bill came to see me last autumn.	34518_197333
+財布	さいふ		彼に財布を渡して。	Just give him the wallet.	63487_226147
+散歩	さんぽ		公園を散歩しましょう。	Let's take a walk in the park.	240456_174014
+辞書	じしょ		辞書で調べます。	I will look it up in the dictionary.	254820_159702
+廊下	ろうか		廊下の突き当たりで火事が起きました。	There's a fire down the hall.	326374_77345
+黄色	きいろ		庭の花はすべて黄色だ。	All the flowers in the garden are yellow.	278490_125502
+交差点	こうさてん		事故が起きた交差点はこの近くです。	The crossroads where the accident happened is near here.	263672_150884
+封筒	ふうとう		封筒をください。	I need an envelope.	319648_84069
+毎朝	まいあさ		父は毎朝散歩する。	My father takes a walk every morning.	319360_84355
+洋服	ようふく		ヒロミは新しい洋服を着ている。	Hiromi wears a new dress.	34449_197267
+よく	よく		よく彼に会う。	I often see him.	29927_192761
+鉛筆	えんぴつ		ペンか鉛筆を持っていますか。	Do you have a pen or a pencil?	33824_196645
+上手	じょうず		彼は上手に泳げる。	He can swim well.	293922_104003
+背広	せびろ		私は新しい背広を買った。	I bought a new suit of clothes.	258812_155725
+下さい	ください	honorific	来て下さい。	Please come.	324997_78718
+紅茶	こうちゃ		私に紅茶を一杯下さい。	Please give me a cup of tea.	64198_164398
+宿題	しゅくだい		宿題で忙しい。	I'm busy with my homework.	258541_147872
+多分	たぶん		たぶん大丈夫だ。	I guess that would be all right.	40581_203344
+七つ	ななつ		７つの海って何ですか。	What are the seven seas?	72392_235014
+眼鏡	めがね		私の眼鏡はどこ？	Where are my glasses?	438930_163890
+熱い	あつい		このお茶はとても熱い。	This tea is very hot.	61267_223931
+低い	ひくい		月が空に低く出ている。	The moon is low in the sky.	238784_175681
+赤い	あかい		顔が赤いよ。	Your face is red.	20768_183646
+余り	あまり		この手の本はあまり読まない。	I don't read this kind of book much.	58680_221356
+丈夫	じょうぶ		この橋はじょうぶそうだ。	This bridge looks secure.	59659_222332
+茶色	ちゃいろ		彼の靴は茶色だ。	His shoes are brown.	285911_117753
+長い	ながい		彼に長い手紙を書いた。	I wrote a long letter to him.	285134_118529
+晴れ	はれ		今日は晴れだ。	It is sunny today.	242909_171566
+下手	へた		彼は字が下手だ。	His handwriting is poor.	298357_105331
+向こう	むこう		その男の子は向こうにいます。	The boy is over there.	45404_208147
+いくつ	いくつ		彼はいくつなの？	How old is he?	288982_114689
+痛い	いたい		ここが痛い。	It hurts here.	456097_224715
+白い	しろい		ケンは自転車を白く塗りました。	Ken painted his bicycle white.	62463_225128
+少ない	すくない		この病気に勝てる人は少ない。	Not many survive this disease.	57427_220108
+楽しい	たのしい		旅行は楽しい。	It's fun to travel.	325560_78158
+早い	はやい		あれは世界で最も速い電車です。	That is the fastest train in the world.	67052_229691
+古い	ふるい		ケンが使っている机はもう古い。	The desk that Ken uses is old.	1355445_225203
+細い	ほそい		彼は先の細い鉛筆を使う。	He uses a pencil with a fine point.	300622_103071
+上着	うわぎ		彼は上着を脱いだ。	He took off his coat.	289807_103995
+火曜日	かようび		授業は来週の火曜日に始まる。	Classes begin next Tuesday.	266232_148327
+豚肉	ぶたにく		この豚肉は１キロいくらですか。	How much is this pork a kilo?	57569_220250
+忙しい	いそがしい		私は忙しい。	I'm busy.	261721_152827
+遅い	おそい		彼女は走るのが遅い。	She is a slow runner.	315548_88159
+黒い	くろい		彼女は色が黒い。	She is dark-skinned.	315089_88618
+交番	こうばん		向こうの交番で聞いてください。	Ask at the police station over there.	1584073_173841
+強い	つよい		彼は君より強い。	He's stronger than you.	295648_108038
+欲しい	ほしい		水が欲しい。	I want some water.	270753_143813
+毎晩	まいばん		私は毎晩家にいます。	I am at home every evening.	261868_152681
+昨夜	ゆうべ		昨夜は暑かった。	It was hot last night.	244845_169640
+甘い	あまい		子供に甘くするな！	Don't be soft with kids.	245824_168667
+面白い	おもしろい		これは私が読んだ中で一番面白い本です。	This is the funniest book in my reading.	55647_218336
+靴下	くつした		彼女は靴下を直した。	She mended her socks.	313353_90361
+今朝	けさ		今朝はとても寒かった。	It was very cold this morning.	242185_172291
+また	また		また会えて嬉しいよ。	Nice to see you again!	32636_195461
+丸い	まるい		彼女は丸い顔をしている。	She has a round face.	313077_90635
+薄い	うすい		コーヒーは薄いのが好きです。	I'd like my coffee weak.	62233_224899
+曇り	くもり		曇りの日です。	It's a cloudy day.	280744_123255
+近い	ちかい		４０近いはずだ。	He must be nearly forty.	72623_235244
+飲み物	のみもの		飲物はいかが？	Would you care for a drink?	27098_189942
+太い	ふとい		彼は太い首をしている。	He has a thick neck.	301140_102554
+万年筆	まんねんひつ		万年筆を持っていますか。	Do you have a fountain pen with you?	322624_81091
+あれ	あれ		あれは僕の写真？	Is that a picture of me?	67030_229669
+九つ	ここのつ		太陽は９つの惑星を持つ。	The sun has nine planets.	275108_138127
+灰皿	はいざら		灰皿を下さい。	I need an ashtray.	22144_185012
+椅子	いす		座るいすがないな。	There's no chair to sit upon.	243640_170840
+鶏肉	とりにく		彼女は鶏肉を買った。	She bought chicken.	313387_87832
+辛い	からい		つらい仕事だった。	We had a tough job.	39751_202521
+小さい	ちいさい		この本は小さい。	This book is small.	56916_3477255
+弱い	よわい		地理は弱い。	I am weak in geography.	277270_126820
+青い	あおい		なぜ空が青いか知っているか。	Do you know why the sky is blue?	36403_199202
+重い	おもい		この本は重い。	This book is heavy.	56922_219601
+短い	みじかい		彼女の髪は短い。	She has short hair.	309638_94068
+八百屋	やおや		その八百屋は客にとても親切だ。	The greengrocer is very kind to his customers.	44444_207193
+花瓶	かびん		彼は花瓶を落とした。	He dropped a vase.	294506_109184
+本棚	ほんだな		ジョンは本棚を作った。	John built a bookcase.	52520_215222
+あちら	あちら		あちらが私の待っていた人です。	That's the person I've been waiting for.	1483483_234351
+誰か	だれか		誰かいるの？	Is somebody there?	276106_137131
+冷たい	つめたい		今日は風が冷たい。	The wind is cold today.	242972_171503
+厚い	あつい		彼は情に厚い人だ。	He is a man of warm heart.	299732_103960
+いつ	いつ		あなたは来年のいつに三田に住むつもりですか。	When will you live in Sanda next year?	68864_231497
+今晩	こんばん		今晩は予定がある？	What are you doing tonight?	243253_171224
+ああ	ああ		ああ悲しい。	Ah, me!	72075_234699
+明後日	あさって		明後日には出発します。	We're leaving the day after tomorrow.	249408_10515260
+あそこ	あそこ		あそこで何をしていたの？	What were you doing down there?	71803_234427
+暖かい	あたたかい		暖かい日でした。	It was a warm day.	276784_127305
+あっち	あっち		さあ、あっちへ行ってよ。	Oh, off with you.	54280_216973
+あなた	あなた		あなたは走る。	You do run.	69137_231770
+アパート	アパート		いいアパートね。	This is a great apartment.	66822_229463
+あの	あの		あの建物を見て。	Look at that building.	68431_231063
+いい	いい	archaic	いい人です。	He is nice.	66702_229344
+いかが	いかが		飲物はいかが？	Would you care for a drink?	27098_189942
+一日	いちにち		それは１日でできる。	It can be done in a day.	42833_205587
+五日	いつか		三日から五日で。	Maybe three to five days.	244995_169490
+いつも	いつも		彼はいつも明るい。	He is always cheerful.	289223_114448
+入口	いりぐち				
+うるさい	うるさい		ラジオが少しうるさい。	The radio is a bit loud.	29797_192633
+ええ	ええ		君、ええ仕事をしてるな。	You're doing good work there.	328799_74920
+エレベーター	エレベーター		エレベータが故障している。	The elevator is out of order.	65236_227883
+美味しい	おいしい		とてもおいしいよ。	It tastes very good.	37861_200661
+お菓子	おかし		彼女はおかしそうに私を見た。	She looked at me in amusement.	310569_93140
+奥さん	おくさん	honorific	彼は奥さんが怖かった。	He was afraid of his wife.	294141_109549
+おじいさん	おじいさん		おじいさんの世話をする。	I take care of my grandfather.	65097_227744
+お手洗い	おてあらい		お手洗いはどこですか。	Where's the restroom?	38932_227063
+おととし	おととし				
+お腹	おなか	polite	お腹が痛いの。	I have a stomachache.	64954_227601
+お兄さん	おにいさん	honorific	私は君のお兄さんをよく知っている。	I know your brother very well.	257090_157442
+お姉さん	おねえさん	honorific	彼女はトムのお姉さんです。	She's Tom's sister.	311826_91886
+おばあさん	おばあさん		おばあさんはバスから降りた。	The old lady got off the bus.	2160727_227592
+お風呂	おふろ		私はほとんど毎日お風呂に入ります。	I take a bath almost every day.	255608_158918
+お弁当	おべんとう		普通のお弁当にしてね。	Make it a normal packed lunch, OK?	631925_631924
+カップ	カップ		テーブルの上にカップがある。	There is a cup on the table.	39602_202407
+かばん	かばん		私のかばんです。	This is my bag.	55628_164225
+カメラ	カメラ		このカメラあげるよ。	I'll give you this camera.	17561_178709
+カレー	カレー		昨夜カレーを食べた。	I had curry and rice last night.	244375_169688
+カレンダー	カレンダー		彼はカレンダーをめくった。	He turned over a calendar.	289587_114085
+ギター	ギター		ギターが弾けますか。	Can you play the guitar?	63394_226054
+綺麗	きれい		田舎は春がきれいだ。	The countryside is beautiful in the spring.	279101_124892
+キロ	キロ		今日は１０キロ歩いた。	Today I walked 10 kilometers.	242428_172047
+金曜日	きんようび		やっと金曜日だ。	Thank God it's Friday!	30234_193069
+クラス	クラス		トムはクラスで一番だ。	Tom is first in his class.	37303_200102
+グラム	グラム		このジャムの正味重量は２００グラムです。	The net weight of this jam is 200 grams.	61023_223687
+月曜日	げつようび		月曜日です。	It's Monday.	238862_175603
+コート	コート		いいコートだね。	That's a nice coat.	66766_229407
+コーヒー	コーヒー		コーヒーください。	I'd like to have a coffee.	62269_224934
+九日	ここのか		大会９日目、ベスト８が出揃った。	The top eight players survived the ninth day of the tournament.	275583_137653
+こちら	こちら		こちらの方があちらより値段が高い。	This costs more than that.	61499_224162
+こっち	こっち		彼がこっちに来るのが見えました。	I saw him come this way.	283011_120995
+コップ	コップ		そのコップを落すな。	Don't drop that cup.	50488_213202
+この	この		この本です。	It's this book.	57102_219783
+これ	これ		これは面白い本だよ。	This is an interesting book.	372417_218077
+こんな	こんな		こんなこと初めてだ。	This is the first time.	54780_217471
+さあ	さあ		さあ仕事だ。	Let's get down to business.	54185_216878
+しかし	しかし		しかし、たいへん息子を欲しがっていました。	But he wanted a son very much.	53642_216338
+字引	じびき				
+じゃあ	じゃあ		じゃあ寝ようよ。	Let's hit the hay.	53198_215898
+シャツ	シャツ		あなたのシャツは洗う必要がある。	Your shirts need to be washed.	70893_233523
+シャワー	シャワー		彼女は毎朝シャワーを浴びます。	She takes a shower every morning.	412845_86635
+水曜日	すいようび		彼女は先週の水曜日から病気です。	She has been sick since last Wednesday.	315454_88253
+スカート	スカート		彼女は短いスカートが好きだ。	She likes short skirts.	315750_87957
+好き	すき		君が好きだ。	I love you.	1434_179014
+すぐに	すぐに		すぐに行きます。	I'm coming at once.	52187_214893
+涼しい	すずしい		今日は涼しいです。	It's cool today.	242990_171486
+ストーブ	ストーブ		彼はストーブで体を暖めた。	He warmed himself at the stove.	290308_113365
+スプーン	スプーン		この赤ん坊はまだスプーンが使えない。	The baby cannot use a spoon yet.	58189_220867
+スポーツ	スポーツ		スポーツは好きですか。	Do you like playing sports?	51626_214334
+ズボン	ズボン		私はズボンをはいた。	I put on my trousers.	254041_160480
+セーター	セーター		このセーターは洗っても大丈夫です。	This sweater will stand washing.	60941_223605
+ゼロ	ゼロ		卵の形が「ゼロ」（０）の形に似ているからであろう。	The shape of an egg is like the shape of a naught (0).	325216_78501
+そして	そして		そして、男の子はそうしました。	And the boy did.	50824_213538
+そちら	そちら		そちらは暑いですか。	Is it hot over there?	50759_213473
+そっち	そっち		そっちの天気は？	How's the weather there?	50753_213467
+それ	それ		それ消して。	Turn it off.	41719_204477
+それから	それから		それから家に急いだ。	Then she hurried home.	43168_205922
+それでは	それでは		それでは私は結構です。	That will do me well.	42997_205753
+タクシー	タクシー		タクシーに乗ろうよ。	Let's take a taxi.	40958_203719
+誕生日	たんじょうび		今日は、妹の誕生日です。	Today is my sister's birthday.	242653_171822
+小さな	ちいさな		小さな島が見えてきた。	The small island came into sight.	46544_209283
+近く	ちかく		交番が近くにある。	A police station is close at hand.	240370_174099
+茶碗	ちゃわん		テーブルの上に小さな茶碗と卵がある。	There is a small teacup and an egg on the table.	39605_202393
+丁度	ちょうど		ちょうど間にあった。	I got there just in time.	40161_202925
+ちょっと	ちょっと		ちょっと、そこのきみ！	Hey, you there!	329023_74695
+つまらない	つまらない		彼はつまらない男だ。	He's nothing.	291799_111879
+テープ	テープ		君はそのコンサートをテープにとったか。	Did you tape that concert?	16621_177769
+テーブル	テーブル		テーブルの下よ。	It's under the table.	39623_202412
+テスト	テスト		どんなテストですか。	What kind of test is that?	36771_199569
+では	では		では始めましょう。	Then let us begin.	39348_202136
+デパート	デパート		デパートで買った。	I bought it at a department store.	254796_159726
+でも	でも		でも高いよ。	It's expensive though.	39299_202087
+テレビ	テレビ		あなたはどこでテレビを見ますか。	Where do you watch television?	69859_232489
+ドア	ドア		ドアを閉めて。	Shut the door.	38992_201780
+トイレ	トイレ		トイレの水が止まりません。	The toilet won't stop running.	38943_201731
+どうして	どうして		どうして私なの？	Why me?	24958_201455
+どうぞ	どうぞ		写真をどうぞ見せて下さい。	Please show me your picture.	265307_149251
+どうも	どうも		どうも失礼。	I'm sorry.	38387_201180
+十日	とおか		会議は１０日後です。	The meeting is ten days away.	22511_185379
+どちら	どちら		「花子と太郎のどちらが若いですか」「太郎です」	"Who is younger, Hanako or Taro?" "Taro is."	73742_236377
+どっち	どっち		彼はどっちつかずだ。	He's sitting on the fence.	292044_111639
+とても	とても		「これはとてもおもしろそうだね」とひろしが言います。	"This looks pretty interesting," Hiroshi says.	1514_4925
+どなた	どなた	honorific	「どなたですか」「お母さんよ」	"Who is it?" "It's your mother."	1505_4914
+土曜日	どようび		私は土曜日からここにいます。	I've been here since Saturday.	259645_154894
+どれ	どれ		どれが君の本ですか。	Which is your book?	36873_199671
+どんな	どんな		どんな天気ですか。	How's the weather?	36584_199382
+ない	ない		元気ないね。	You seem to be a little under the weather.	239434_175033
+ナイフ	ナイフ		ナイフがない。	There is a knife missing.	36555_199353
+なぜ	なぜ		あなたはなぜ働いているの。	How come you're still working?	69807_232436
+七日	なのか		一週間は七日です。	There are seven days in a week.	27727_190567
+にぎやか	にぎやか		森は鳥でにぎやかだ。	The wood is alive with birds.	269491_145072
+日曜日	にちようび		その店は日曜日は閉まっている。	The shop is closed on Sundays.	44861_207608
+ニュース	ニュース		私はそのニュースで驚いた。	I was surprised at the news.	45186_160355
+温い	ぬるい		このコーヒーはぬるいです。	This coffee is not hot enough.	61137_223801
+ネクタイ	ネクタイ		ネクタイは必要ですか。	Do I need a tie?	35825_198631
+ノート	ノート		私はノートがほしい。	I want a notebook.	255352_159173
+パーティー	パーティー		パーティーは終わった。	The party is over.	35626_198435
+葉書	はがき		この店に葉書がたくさんある。	There are many postcards in this store.	57755_220432
+初め	はじめ		初めから知っていました。	I've known it all along.	266995_147565
+初めて	はじめて		こんなこと初めてだ。	This is the first time.	54780_217471
+バス	バス		バスで行こう。	Let's take a bus.	35385_198193
+バター	バター		バターは牛乳から作る。	We make butter from milk.	35201_198013
+二十歳	はたち		彼女は二十歳だと言ったが、それは嘘だった。	She said she was twenty years old, which was not true.	310118_87650
+二十日	はつか		私は二十日までに帰るつもりです。	I expect to be back by the 20th.	259774_154765
+パン	パン		私は今朝バターつきのパンを食べた。	I ate bread and butter this morning.	257535_156999
+ハンカチ	ハンカチ		このハンカチはいくらですか。	How much is this handkerchief?	60638_223306
+晩御飯	ばんごはん		母は晩御飯の支度で忙しい。	Mother is busy cooking the dinner.	320838_82878
+一月	ひとつき		私は１９６８年の１月２日に生まれた。	I was born on January 2 in 1968.	252431_162084
+フィルム	フィルム		カメラにフィルムを入れるのを忘れた。	I failed to put film in my camera.	63566_226226
+プール	プール		彼は今プールで泳いでいる。	He is swimming in the pool.	296506_107180
+フォーク	フォーク		彼は上手にナイフとフォークを使った。	He handled the knife and fork very well.	299687_104005
+二日	ふつか		彼は２日前に着いた。	He arrived two days previously.	288501_115170
+ページ	ページ		１ページ足りない。	There is a page missing.	73207_235826
+ベッド	ベッド		ベッドの下に猫がいる。	There is a cat under the bed.	33972_196793
+ペット	ペット		彼はペットに優しい。	He's gentle with our pets.	292656_111025
+ペン	ペン		ペンか鉛筆を持っていますか。	Do you have a pen or a pencil?	33824_196645
+ボールペン	ボールペン		ボールペンで書いてください。	Write with a ballpoint pen.	33637_196459
+ポケット	ポケット		ポケットに何を持っていますか。	What do you have in your pocket?	69768_232398
+ポスト	ポスト		彼はポストに手紙を入れた。	He dropped a letter into the mailbox.	292733_110953
+ボタン	ボタン		ボタンを押しましたか。	Did you push the button?	33423_196246
+ホテル	ホテル		ホテルが見えてきた。	The hotel was in sight.	33394_196217
+まずい	まずい		あ！まずい！ガソリンが切れてきた。	Oh, no! We're running out of gas.	72150_234772
+まだ	まだ		彼はまだ若い。	He is still young.	292861_110825
+まっすぐ	まっすぐ		まっすぐ行け。	Go straight on.	32539_195365
+マッチ	マッチ		マッチを持っていますか。	Have you got a match?	32522_195348
+三日	みっか		三日から五日で。	Maybe three to five days.	244995_169490
+みんな	みんな		みんな嫌い。	I don't like any of them.	32110_194936
+六日	むいか		６日間学校に行けませんでした。	I missed school for six days.	72397_235021
+六つ	むっつ		彼女はそのケーキを６つに分けた。	She divided the cake into six pieces.	311097_92613
+メートル	メートル		４０メートルに出る。	Run in the 40 meters.	72624_235247
+もう	もう		もうそろそろ帰る時間だ。	It is about time we were leaving.	31576_194403
+木曜日	もくようび		昨日は木曜日だった。	Yesterday was Thursday.	528533_169944
+もしもし	もしもし		もしもし、後藤さんのお宅ですか。	Hello. Is this the Gotos' residence?	30975_193807
+もっと	もっと		もっと小さくして。	Quieter!	30433_193268
+八つ	やっつ		母はケーキを８つに分けました。	Mother divided the cake into eight pieces.	320638_83078
+八日	ようか		学校は４月８日から始まります。	School begins on April 8.	21553_184424
+四日	よっか		長くても４日しか待てませんよ。	I can wait four days at the longest.	278084_125908
+ラジオ	ラジオ		そのニュースはラジオで聞いたよ。	I heard the news on the radio.	50087_212803
+レコード	レコード		彼らは、レコードを買います。	They will buy a record.	305343_98359
+レストラン	レストラン		今夜はレストランに行こうよ。	Why don't we eat at a restaurant tonight?	243347_171132
+ワイシャツ	ワイシャツ		このワイシャツは洗濯する必要がある。	This shirt needs washing.	60315_222984
+若い	わかい		彼は若そうだ。	He looks young.	299157_104533
+醤油	しょうゆ		同社は醤油その他の食品を生産する。	The company produces soy sauce and other food products.	280340_123656
+速い	はやい		彼は走るのがとても速い。	He can run so fast!	300904_102790
+可愛い	かわいい		私の妹はかわいいです。	My sister is pretty.	251899_162615
+石鹸	せっけん		石けんをください。	I need some soap.	272215_142355
+同じ	おなじ		彼と私は同じ部屋です。	He and I share a room.	284477_119186
+暑い	あつい		今日は暑い。	It's hot today.	242881_171593
+軽い	かるい		軽い風邪です。	It's only a slight cold.	238411_176053
+遠い	とおい		彼の家はここから遠くない。	His house is not far from here.	285671_117993
+汚い	きたない		彼の部屋は汚い。	His room is untidy.	287461_116208
+平仮名	ひらがな				
+いくら	いくら		このハンカチはいくらですか。	How much is this handkerchief?	60638_223306
+たばこ	たばこ		たばこは体に悪いよ。	Smoking is bad for your health.	40661_203415
+段々	だんだん		日はだんだん長くなる。	The day is getting longer and longer.	281096_122906
+危ない	あぶない		火は非常に危ない。	Fire is very dangerous.	23863_186727
+易しい	やさしい		この仕事は決してやさしくない。	This work is by no means easy.	59138_221812
+一昨日	おととい		一昨日成田に着きました。	I arrived at Narita the day before yesterday.	27762_190602
+おまわりさん	おまわりさん	casual	そのおまわりさんは勤務中です。	The policeman is on duty.	50605_213319
+寒い	さむい		寒い冬が来た。	Cold winter came on.	21160_184031
+夕飯	ゆうはん		私は昨日夕飯を作った。	I cooked supper last night.	257813_156721
+黄色い	きいろい		彼は黄色いあの家に住んでいる。	He lives in that yellow house.	294169_109521
+暗い	くらい		もう暗いよ。	It is already dark.	31530_194357
+色々	いろいろ		彼はいろいろ知っている。	He knows lots.	289278_114394
+沢山	たくさん		たくさん欲しい。	I want a lot.	40984_203744
+飴	あめ		息子は箱から飴を一つ取った。	My son took a candy from the box.	274440_139909
+多い	おおい		冬は火事が多い。	We often have fires in winter.	279641_124353
+テープレコーダー	テープレコーダー		このテープレコーダーは新しくない。	This tape recorder is not new.	60853_223518
+御飯	ごはん		私はごはんよりパンのほうが好きだ。	I like bread more than rice.	253767_160753
+狭い	せまい		狭き門より入れ。	Enter by the narrow gate.	18957_180097
+どこ	どこ		あなたはどこでテレビを見ますか。	Where do you watch television?	69859_232489
+安い	やすい		彼は人の名前を忘れやすい。	He is apt to forget people's name.	300116_103577
+悪い	わるい		体に悪いよ。	It's not healthy for you.	275222_138013
+朝御飯	あさごはん				
+はい / いいえ	いいえ		いえ、結構です。	No, thank you.	31390_229316
+～円	～えん		５０円です。	It's 50 yen.	72556_235179
+お～	お～		誰か尾の男を捕まえてください。	Someone! Catch that man!	276386_136850
+お酒	おさけ	polite	お酒を飲もうよ。	Let's have sake.	64382_227035
+お皿	おさら		彼女の仕事はお皿を洗うことです。	Her work is to wash the dishes.	309315_94391
+おじさん	おじさん	honorific, casual	おじさんの家族は多い。	My uncle has a large family.	65084_227730
+おばさん	おばさん	honorific, casual	彼女は会社ではおばさんで通っている。	She is known as auntie at the office.	312934_90778
+～回	～かい		３回吐きました。	I threw up three times.	72718_235340
+～階	～かい		火事は１階から出た。	A fire broke out on the first floor.	23809_186675
+～か月	～かげつ				
+片仮名	かたかな				
+～月	～がつ		月は昇った。	The moon is risen.	238788_175637
+～がる	～がる		私が早く去るので彼らは残念がった。	My leaving early made them feel sorry.	246897_167603
+～側	～がわ		あの窓のそばの机は使うな。	Don't use the desk by that window.	68011_230643
+～くらい	～くらい		千人くらいの人がいた。	There were toward a thousand people.	273138_141433
+～個	～こ		パンを２こ買ったよ。	I bought two loaves of bread.	34921_197734
+～語	～ご		この語は何と言う意味か。	What does this word mean?	48085_222016
+コピーする	コピーする				
+～ごろ	～ごろ		彼女は夏頃から病気だった。	She has been ill since about summer.	312841_90873
+～歳	～さい		彼は８歳だ。	He is eight.	288654_115017
+～冊	～さつ		机の上に本が１冊ある。	There is a book on the desk.	20551_183430
+さ来年	さらいねん				
+～さん	～さん	honorific, casual	あの高い山は筑波山です。	That tall mountain is Mt. Tsukuba.	68395_231026
+～時	～じ		今７時です。	It is seven now.	241586_172887
+～中	～じゅう		隣の部屋では会議中です。	There is a conference going on in the next room.	325960_77758
+～週間	～しゅうかん		２週間後に来てください。	Please come again two weeks from today.	72854_235476
+～人	～じん		いい人です。	He is nice.	66702_229344
+～すぎ	～すぎ		値段が高すぎです。	It's too expensive.	276955_127134
+～ずつ	～ずつ		どうぞ一人ずつお入りください。	Please come in one by one.	38510_201302
+～台	～だい		車を何台お持ちですか。	How many cars do you have?	265601_148957
+～だけ	～だけ		来たのはメアリーだけだった。	No one came except Mary.	324988_78728
+～たち	～たち		あなたたちは美しい。	You are beautiful.	20097_182976
+～度	～ど		私は熱が３８度ある。	My temperature is 38 degrees.	251396_163116
+～など	～など		彼は嘘など言わない。	He doesn't tell lies.	1173823_109811
+何～	なん～		学校の前に何本か木が見えます。	You see some trees in front of the school.	21559_184431
+～日	～にち		日が出ている。	The sun is up.	281047_122954
+～年	～ねん		一月は年の一番目の月です。	January is the first month of the year.	27821_190663
+～杯	～はい		私はコーヒーを２杯飲んだ。	I had two cups of coffee.	253446_161072
+～番	～ばん		君の番だよ。	It's your move.	16925_178073
+～匹	～ひき		私は昨日魚を五匹とった。	I caught five fish yesterday.	257763_156771
+昼御飯	ひるごはん				
+～分	～ふん		彼のほうに分がある。	The odds are in his favor.	285420_118244
+～本	～ほん		これ誰の本？	Whose book is this?	54871_217562
+～枚	～まい		何枚撮りですか。	How many exposures would you like?	24437_187300
+毎月	まいげつ; まいつき		この雑誌は毎月出る。	This magazine is issued every month.	59196_221870
+毎年	まいねん; まいとし		彼は毎年軽井沢へ行く。	He goes to Karuizawa every year.	303927_99770
+～前	～まえ		私はバスの前の席に座った。	I sat in the front of the bus.	255400_159125
+～屋	～や		さあ、みんなで食べ放題の焼き肉屋さんに行こうよ。	Let's all go to an all-you-can-eat Yakiniku restaurant.	54264_216956
+ゆっくりと	ゆっくりと		ゆっくりと急げ。	Make haste slowly.	3561683_391947
+意見	いけん		私の意見は違います。	I think otherwise.	250447_164062
+運動	うんどう		運動してもいいですか？	Can I do exercises?	26563_189413
+必要	ひつよう		歯医者に行く必要はないですよ。	You don't need to go to the dentist's.	503853_150948
+人口	じんこう		その町は人口が多い。	The city has a large population.	45043_207789
+時代	じだい		これからは彼の時代だ。	He is here to stay.	56282_218966
+社長	しゃちょう		この会社の社長は誰ですか。	Who is the boss of this company?	60002_222672
+世界	せかい		彼は世界を知らない。	He is ignorant of the world.	15963_103425
+戦争	せんそう		戦争より悪いものはない。	Nothing is worse than war.	273321_141250
+事務所	じむしょ		彼は事務所にいない。	He is out of the office.	298354_105335
+試合	しあい		その試合、見ました？	Did you watch the game?	16590_177738
+事故	じこ		事故にあいました。	I just had an accident.	263688_150868
+原因	げんいん		それで事故の原因が分かった。	That accounts for the accident.	42972_205727
+場所	ばしょ		この場所に？	Just right here?	58406_221084
+予定	よてい		今日の予定は？	What's the program for today?	242639_2850263
+形	かたち		あの雲は魚の形をしている。	That cloud is in the shape of a fish.	68580_231213
+技術	ぎじゅつ		私は彼の運転の技術は素晴らしいと思う。	I admire his skill at driving.	260547_153996
+貿易	ぼうえき		彼の仕事は貿易に関係している。	His work is concerned with international trade.	286439_117226
+反対	はんたい		いや、私は反対です。	I oppose it.	65858_228500
+空港	くうこう		どの空港から出発しますか。	Which airport do I leave from?	37525_200324
+気持ち	きもち		彼は気持ちが若い。	He is young at heart.	295121_108565
+部長	ぶちょう		彼が私のところの部長です。	He is the chief of my department.	283724_120285
+男性	だんせい		男性より女性が先。	Ladies before gentlemen.	276944_127145
+理由	りゆう		私があやまる理由はない。	There is no reason for me to apologize.	246431_168064
+生産	せいさん		この自動車の生産は１９８０年に始まった。	Production of this automobile started in 1980.	46953_209691
+教育	きょういく		教育は家庭に始まる。	Education starts at home.	19122_237051
+女性	じょせい		男性より女性が先。	Ladies before gentlemen.	276944_127145
+国際	こくさい		今月は国際貿易見本市が開かれている。	We are having an international trade fair this month.	242020_172455
+最近	さいきん		最近どうだ？	How have you been recently?	372787_373204
+歴史	れきし		私は地理より歴史が好きだ。	I prefer history to geography.	259417_155123
+特に	とくに		特に犬が好きだ。	He loves dogs above all.	280522_123475
+計画	けいかく		私の計画に反対ですか。	Are you against my plan?	250744_163767
+経済	けいざい		アメリカ経済はしっかりしていますよ。	The American economy is in solid shape.	67507_230142
+輸入	ゆにゅう		輸入車の需要は強い。	Imported cars are in strong demand.	324280_79437
+産業	さんぎょう		彼らは、産業を勉強します。	They study industry.	305362_98340
+放送	ほうそう		今放送中です。	They are on the air now.	243286_171191
+政治	せいじ		メアリーは政治に興味がある。	Mary is interested in politics.	31763_194590
+市民	しみん		その新しい法律が市民から自由を奪った。	The new law has deprived the citizens of their liberty.	46105_208845
+高校	こうこう		私の息子は、高校に入学した。	My son entered high school.	251374_163138
+最も	もっとも		君が怒るのももっともだ。	You have good reason to be angry.	17776_178922
+最後	さいご		それで最後だ！	That's the last straw!	42979_205733
+最初	さいしょ		彼が最初に来た。	He was the first to come.	283664_120345
+将来	しょうらい		私は将来の事を考えた。	I thought about the future.	258628_155907
+文化	ぶんか		彼は西洋文化が好きだ。	He likes Western culture.	300528_103165
+自由	じゆう		彼は湖で自由に泳げた。	He could swim free in the lake.	296173_107513
+工場	こうじょう		彼らは工場で働いた。	They labored in the factories.	306521_97181
+警察	けいさつ		警察を呼んで！	Call the police!	1718_5120
+特別	とくべつ		特別いい気分だ。	I feel just fine.	280539_123458
+研究	けんきゅう		彼は鳥の飛び方を研究した。	He studied the flight of birds.	301657_102037
+安全	あんぜん		君は安全な場所にいる。	You are in a safe place.	16326_177476
+会議	かいぎ		会議に出席する。	Attend the meeting.	22526_185394
+生活	せいかつ		この生活に疲れた。	I'm tired of living this life.	58239_220917
+関係	かんけい		彼はその事故と関係がある。	He has something to do with the traffic accident.	290781_112769
+番組	ばんぐみ		この番組見る？	Do you want to watch this program?	57467_220148
+輸出	ゆしゅつ		彼の会社は自動車の輸出で利益を上げている。	His company makes profits from car exports.	285755_117910
+社会	しゃかい		男は社会を形成する。	The men form a society.	270292_144273
+医学	いがく		二人の医者が医学の話をしていた。	Two doctors were talking shop.	280881_123119
+今度	こんど		今度の土曜日、テニスをしませんか。	How about playing tennis next Saturday?	242329_172146
+機会	きかい		またの機会にしましょう。	Let's make it some other time.	32655_195481
+課長	かちょう		彼らは彼を課長に選んだ。	They chose him to be section head.	10576867_96303
+地震	じしん		私は地震が怖い。	I'm afraid of earthquakes.	259413_155126
+利用	りよう		彼は雨を利用した。	He availed himself of the rain.	293875_109814
+準備	じゅんび		明日の準備で忙しい。	I'm busy getting ready for tomorrow.	328727_74992
+連絡	れんらく		連絡してね。	Keep in touch.	320383_77408
+確か	たしか		気は確かか。	Are you crazy?	20379_183256
+以内	いない		すっかり食べ終わってはいない。	I haven't quite finished eating.	51961_214668
+運転	うんてん		彼は運転が上手だ。	He is good at driving.	293895_109795
+法律	ほうりつ		必要の前に法律はない。	Necessity knows no law.	416289_85439
+試験	しけん		来週は試験だ。	The exam is coming up next week.	325091_78625
+交通	こうつう		その事故で交通は止まった。	The accident stopped the traffic.	47187_209924
+科学	かがく		彼は科学に熱心だ。	He is keen on science.	294219_109222
+彼ら	かれら		彼らは勝った。	They won the day.	306858_96846
+例えば	たとえば		例えば、君は英語が好きですか。	For example, do you like English?	326011_77707
+十分	じゅうぶん		水は十分ある。	We have water enough.	270808_143758
+説明	せつめい		私に規則を説明して下さい。	Please explain the rule to me.	250096_164412
+危険	きけん		その川は危険だ。	The river is dangerous.	45760_208501
+彼女	かのじょ		彼女は歩く。	She walks.	316925_86784
+専門	せんもん		詩は彼の専門ではない。	Poetry is not in his line.	263392_151164
+普通	ふつう		普通でいいですか？	Would you like regular prints?	318812_84900
+会場	かいじょう		私たちは会場の後ろに座った。	We sat at the back of the hall.	248496_166008
+文学	ぶんがく		文学の講義をする。	Give a lecture on literature.	320038_83678
+工業	こうぎょう		７月の工業生産は急増した。	Industrial production rose sharply in July.	72372_234995
+経験	けいけん		彼はたくさんの経験がある。	He has a great deal of experience.	291612_112066
+簡単	かんたん		口で言うのは簡単だ。	It is easy to talk.	240520_173949
+途中	とちゅう		途中であきらめるな。	Don't give up halfway.	279409_124585
+相談	そうだん		私は姉に相談した。	I consulted with my sister.	257951_156583
+競争	きょうそう		私は彼と競争した。	I had a race with him.	260202_154340
+必ず	かならず		人は必ず死ぬ。	Man is mortal.	270072_144442
+複雑	ふくざつ		それは問題をより複雑にするでしょう。	That'll complicate matters more.	42057_204815
+小説	しょうせつ		トムは小説を読んでいる。	Tom is reading a novel.	1660875_2312937
+出席	しゅっせき		出席します。	I will join it!	266828_147732
+残念	ざんねん		残念ですが。	That's too bad.	433625_169258
+気分	きぶん		気分悪いの？	Are you feeling sick?	20279_183157
+住所	じゅうしょ		これが住所です。	Here's the address.	56186_218870
+決して	けっして		嘘は決してつくな！	Never tell a lie!	26657_189506
+小学校	しょうがっこう		あなたは小学校に通っているの？	Do you go to an elementary school?	69210_231844
+美術館	びじゅつかん		この道を行けば美術館に出ます。	This road will take you to the museum.	57594_220274
+一度	いちど		一度食べてみて下さい。	Please try one.	27455_190298
+空気	くうき		山の空気はすばらしい。	The air in the mountain is fresh and clean.	245056_169430
+校長	こうちょう		彼は校長が嫌いだ。	He dislikes the principal.	296328_107358
+卒業	そつぎょう		学校を卒業した。	I graduated from the school.	21479_184351
+高校生	こうこうせい		高校生ですか？	Are you a senior high school student?	16152_232071
+割合	わりあい		彼らは１時間３マイルの割合で歩いた。	They walked at the rate of three miles an hour.	305408_98294
+息子	むすこ		彼は息子を先生にした。	He made his son a teacher.	300989_102704
+代わり	かわり		自分で行く代わりに手紙を送りました。	Instead of going myself, I sent a letter.	375995_190489
+食事	しょくじ		食事ですよ。	Dinner's ready.	268698_145864
+運転手	うんてんしゅ		彼はバスの運転手だ。	He is a bus driver.	292404_111279
+心配	しんぱい		心配するな。	Never mind!	20394_145541
+郊外	こうがい		私の家は郊外にある。	My house is in the suburbs.	250551_163959
+注意	ちゅうい		注意して仕事をしろ。	Do your work with more care.	30383_126359
+台風	たいふう		昨日台風が来ました。	We had a storm yesterday.	244629_169857
+中学校	ちゅうがっこう		彼は中学校に入った。	He entered junior high school.	301528_102166
+季節	きせつ		この季節は卵が安い。	Eggs are cheap this season.	59773_222446
+以下	いか		以下は彼の話です。	The following is his story.	28378_191218
+会話	かいわ		彼女は熱心に会話を始めた。	She entered into conversation with zeal.	316120_87588
+興味	きょうみ		私は歴史に興味がある。	I'm interested in history.	262259_152288
+入学	にゅうがく		私の息子は、高校に入学した。	My son entered high school.	251374_163138
+遊び	あそび		今度の旅行は仕事じゃなくて遊びです。	Our next trip is for pleasure, not for work.	242359_172116
+値段	ねだん		このラジオの値段はいくらですか。	What is the price of this radio?	60364_223033
+格好	かっこう		こんな格好でしつれいします。	Pardon me for being in this dress.	54691_217382
+仕方	しかた		しかたがないと諦める。	Abide by the inevitable.	53506_216203
+失敗	しっぱい		試験に失敗した。	He failed the exam.	263447_151108
+入院	にゅういん		彼は入院している。	He is in hospital.	378501_101415
+看護婦	かんごふ		私は看護婦です。	I'm a nurse.	256726_157804
+楽しみ	たのしみ		水泳が私の楽しみの１つです。	Swimming is one thing I enjoy.	270868_143698
+漫画	まんが		僕の趣味は漫画を読む事です。	My hobby is reading comics.	321511_82204
+盛ん	さかん		彼はまだ元気盛んだ。	He is still full of energy.	292849_110837
+無理	むり		無理するなよ！	Don't work too hard!	322830_80885
+人形	にんぎょう		それは人形です。	That's a doll.	42293_205051
+故障	こしょう		テレビが故障した。	My TV has broken down.	39263_202051
+柔道	じゅうどう		柔道を練習しています。	I'm practising judo.	400580_147995
+終わり	おわり		それは授業の終わりだった。	That was the end of the class.	42331_205089
+熱心	ねっしん		彼は科学に熱心だ。	He is keen on science.	294219_109222
+おかしい	おかしい		彼の話はおかしい。	His story sounds strange.	287879_115790
+公務員	こうむいん		私は公務員です。	I'm a government worker.	257360_157173
+用意	ようい		行く用意はいいか？	Are you ready to go?	241099_173370
+海岸	かいがん		このバスは、海岸に行きますか。	Does this bus go to the beach?	60676_223352
+招待	しょうたい		彼を招待したの？	Did you invite him?	268114_146448
+教会	きょうかい		私は日曜日に教会に行く。	I go to church on Sunday.	259857_154683
+周り	まわり		彼は家の周りを見た。	He looked about the house.	294408_109282
+是非	ぜひ		是非どうぞ。	By all means.	38522_143328
+駐車場	ちゅうしゃじょう		彼はあの駐車場で車を盗まれた。	He had his car stolen in that parking lot.	288782_114889
+安心	あんしん		安心しました。	I feel relieved.	28489_191327
+先輩	せんぱい		彼は仕事の上では私の先輩だ。	He has more experience on the job than I.	297052_106634
+約束	やくそく		約束は約束。	A promise is a promise.	324187_79531
+世話	せわ		おじいさんの世話をする。	I take care of my grandfather.	65097_227744
+出発	しゅっぱつ		出発する時間だ。	It is really time for us to go.	266854_147706
+新聞社	しんぶんしゃ		私はこの新聞社に勤めて４年になります。	I have been working for this newspaper for 4 years.	253673_160845
+紹介	しょうかい		私の姉を紹介します。	Let me introduce my sister.	250981_163531
+神社	じんじゃ		その神社は２００年前に建てられた。	The shrine was built two hundred years ago.	46054_208795
+趣味	しゅみ		趣味は何ですか。	What do you do for fun?	266094_148465
+表	おもて		表に出ようか。	Shall we take this outside?	329022_74697
+売り場	うりば		ＸＸＸ売り場はどこですか。	Where is the XXX department?	72153_234776
+正月	しょうがつ		もうすぐお正月です。	It will soon be New Year.	31618_194445
+規則	きそく		彼らは規則を知らない。	They are ignorant of the rules.	306338_97364
+一生懸命	いっしょうけんめい		一生懸命働いた。	He worked hard.	27567_190409
+赤ちゃん	あかちゃん		赤ちゃんは寝ています。	The baby is sleeping.	272329_142241
+適当	てきとう		ＩＮＦ社の誰か最も適当な人を教えてください。	Can you please let me know the most suitable person in INF Co., Ltd?	72215_234838
+水道	すいどう		水道の水は危険だ。	The water of the water supply is dangerous.	270919_143648
+予約	よやく		予約してある。	I have a reservation.	324726_78990
+近所	きんじょ		彼はこの近所に住んでいる。	He lives in this neighborhood.	289890_113783
+習慣	しゅうかん		悪い習慣はつきやすい。	A bad habit is easily acquired.	28635_191473
+翻訳	ほんやく		彼女はそれを一語一語翻訳した。	She translated it word for word.	311472_92239
+動物園	どうぶつえん		私は動物園へ行った。	I went to the zoo.	259713_154827
+案内	あんない		私は彼を部屋に案内した。	I showed him into the room.	260981_153563
+店員	てんいん		彼は店員に金を渡した。	He handed the salesclerk the money.	301780_101913
+都合	つごう		一身上の都合です。	For personal reasons.	27666_190505
+道具	どうぐ		道具はポケットに入れた。	Got the tools in my pocket.	280444_123552
+帰り	かえり		これが帰りの切符だ。	Here's my return ticket.	56257_218941
+具合	ぐあい		具合悪いの？	Are you feeling under the weather?	18364_179506
+日記	にっき		彼女はそのことを日記に書いた。	She wrote about it in her diary.	311105_92605
+久しぶり	ひさしぶり		ほんと随分久しぶりじゃない。	Yeah, it's been a long time.	33065_195890
+背中	せなか		背中が少し痛いんです。	I've got a bit of an ache in my back.	259910_154630
+両方	りょうほう		私は犬も猫も両方好きです。	I like both dogs and cats.	28947_157288
+水泳	すいえい		水泳が私の楽しみの１つです。	Swimming is one thing I enjoy.	270868_143698
+大事	だいじ		僕は仕事より家庭の方が大事だ。	My family comes before my career.	321834_81881
+西洋	せいよう		彼は西洋文化が好きだ。	He likes Western culture.	300528_103165
+会議室	かいぎしつ		会議室は階段を降りたところにあります。	The meeting room is downstairs.	22470_185338
+美しい	うつくしい		美しい日です。	It's a beautiful day.	318150_85563
+踊り	おどり		踊りに行きませんか。	Let's go dancing, shall we?	324920_78796
+昼間	ひるま		昼間は星は見えない。	No stars are to be seen in the daytime.	277582_126408
+返事	へんじ		彼は返事に困った。	He was at a loss for an answer.	303569_100128
+講義	こうぎ		その講義へ来た人はほとんどいなかった。	Few people came to the lecture.	47943_210673
+展覧会	てんらんかい		その展覧会は来月開かれるでしょう。	The exhibition will be held next month.	44919_207666
+研究室	けんきゅうしつ		私たちはその研究室を利用した。	We have made use of the laboratory.	248095_166408
+うん	うん		うん、君は？	Fine. And you?	377816_228062
+丁寧	ていねい		彼に丁寧な返事を書くつもりです。	I will write him a civil answer.	285133_118530
+場合	ばあい		雨の場合私は行かない。	In case it rains, I won't go.	26729_189576
+食料品	しょくりょうひん		あの店では良質の食料品を売っている。	They sell good foods at that shop.	67913_230545
+細かい	こまかい		細かい雨が降っていた。	A fine rain was falling.	244198_170285
+旅館	りょかん		あの旅館は家庭的だ。	The hotel has a homey atmosphere.	67787_230419
+祖父	そふ		私は先週祖父に会った。	I saw grandfather last week.	259062_155476
+着物	きもの		彼女はその着物を着ると変に見える。	She looks odd in those clothes.	311363_92348
+田舎	いなか		去年の夏、父の田舎に行きました。	I visited my father's hometown last summer.	19432_182223
+注射	ちゅうしゃ		注射をしましょう。	I'll give you a shot.	277659_126332
+数学	すうがく		私は数学が弱い。	I am weak in mathematics.	258922_155615
+屋上	おくじょう		昨夜、屋上から星を観察した。	Last night, we watched the stars from the rooftop.	244773_169713
+布団	ふとん		布団をはがされた。	My futon was peeled away.	318799_84914
+地理	ちり		私は地理より歴史が好きだ。	I prefer history to geography.	259417_155123
+辞典	じてん		私はいつも辞典を３冊手元に置いています。	I always keep three dictionaries at hand.	253138_161379
+祖母	そぼ		私は祖母が大好きです。	I love my grandmother very much.	259156_155382
+火事	かじ		家が火事だ。	The house is on fire!	24281_187144
+講堂	こうどう		その教師は講堂に学生を集めた。	The teacher assembled the students in the hall.	48683_211408
+こう	こう		問題はこうです。	The question is this.	323870_79847
+特急	とっきゅう		特急のホームは何番ですか。	What's the track for the limited express?	280531_123466
+苦い	にがい		私は苦いものが好きだ。	I have a fancy for bitter things.	256988_157543
+ぶどう	ぶどう		ぶどうからぶどう酒を作る。	We make grapes into wine.	34323_197142
+下着	したぎ		私は新しい下着が気に入っている。	I'm pleased with my new underwear.	258793_155744
+引き出し	ひきだし		机の引き出しが開いている。	The desk drawer is open.	20590_183467
+承知	しょうち		承知しました。	All right.	268108_146454
+留守	るす		母は留守です。	Mother is away from home.	320877_82839
+大分	だいぶ		今日はだいぶ暖かい。	It is pretty warm today.	242710_171764
+消しゴム	けしゴム		消しゴムを借りてもいい？	May I borrow your eraser?	268144_146418
+冷房	れいぼう		この部屋は冷房してある。	This room is air-conditioned.	57295_219975
+以上	いじょう		以上ですか？	Is that all?	28376_191216
+退院	たいいん		彼はもうすぐ退院するでしょう。	It will not be long before he leaves the hospital.	293057_110629
+花見	はなみ		水戸市は花見客でいっぱいだった。	The city of Mito was crowded with blossom viewers.	270894_143673
+大体	だいたい		仕事はだいたい終わった。	The work is mostly done.	245373_169114
+贈り物	おくりもの		彼女は贈り物を紙に包んだ。	She wrapped the present in paper.	315554_88153
+品物	しなもの		この品物は安い。	This article is cheap.	57417_220098
+飛行場	ひこうじょう		彼の飛行機はまだ飛行場に着いていない。	His plane has not arrived at the airport yet.	287364_116305
+赤ん坊	あかんぼう		赤ん坊に泣かれた。	I was bothered by the baby's crying.	272366_142204
+景色	けしき		景色もすばらしいはずよ。	The scenery's supposed to be breathtaking.	237958_176506
+邪魔	じゃま		邪魔するのか。	You get in my way?	265656_148902
+指輪	ゆびわ		この指輪をある場所で買った。	I bought this ring at a certain place.	59066_221740
+優しい	やさしい		優しい人です。	He is kind.	324290_79426
+見物	けんぶつ		私は見物に来ました。	I've come to see the sights.	257265_157268
+電報	でんぽう		電報でご返事下さい。	Please answer me by telegram.	279235_124759
+泥棒	どろぼう		彼は泥棒だ。	He is a thief.	301724_101970
+親切	しんせつ		あなたの家族はきっと親切でしょう。	Your family must be very nice.	70790_233420
+または	または		紅茶またはコーヒーはいかが？	Would you like some tea or coffee?	813321_173494
+一杯	いっぱい		仕事の後で、一杯どう？	How about going out for a drink after work?	245352_169135
+支度	したく		母は夕飯の仕度をしている。	Mother is preparing dinner.	320874_82842
+暖房	だんぼう		暖房を消しましたか。	Did you turn off the heater?	276799_127290
+素晴らしい	すばらしい		素晴らしいですね！	How wonderful!	36125_140645
+全然	ぜんぜん		全然わかりません。	I have no idea.	273786_140787
+発音	はつおん		あなたの名前はどう発音するの？	How do you pronounce your name?	70360_232989
+下宿	げしゅく		私は下宿を探していました。	I was on the hunt for lodgings.	256349_158181
+手袋	てぶくろ		ポールは出かける前に手袋をした。	Paul put on gloves before going out.	33647_196468
+厳しい	きびしい		その先生は生徒に厳しい。	The teacher is strict with his students.	45790_208530
+できるだけ	できるだけ		彼はできるだけ速く走った。	He ran as fast as he could.	291831_111845
+小鳥	ことり		彼は小鳥を狙った。	He aimed at the bird.	299567_104125
+今夜	こんや		今夜、パーティーを開きます。	We're giving a party tonight.	243293_171184
+昼休み	ひるやすみ				
+怖い	こわい		私は犬が恐い。	I am afraid of dogs.	374213_157297
+乗り物	のりもの		ここは公共の乗り物が不便だ。	This place isn't convenient to public transportation.	61652_224317
+遠慮	えんりょ		遠慮しないで。	Don't hold back.	25791_188646
+汽車	きしゃ		汽車はまだ着きません。	The train has not arrived yet.	20254_183132
+柔らかい	やわらかい		この牛肉は柔らかい。	This beef is tender.	59703_222376
+急行	きゅうこう		これは急行ですか。	Is this an express?	55761_218451
+家内	かない	humble	家内は医師です。	My wife is a doctor.	370580_404078
+お嬢さん	おじょうさん	polite	お嬢さんのお名前は？	What's your daughter's name?	64364_227016
+とうとう	とうとう		とうとう彼女は来なかった。	After all she did not come.	38418_201211
+嘘	うそ		うそを言うな。	Don't tell lies.	65615_228260
+文法	ぶんぽう		文法の授業が難しくなった。	I got the grammar lesson without difficulty.	320061_83655
+おもちゃ	おもちゃ		僕のおもちゃを直して。	Please fix my toy.	321448_82267
+不便	ふべん		電話がないのは不便なことだ。	Not having a telephone is an inconvenience.	279242_124752
+木綿	もめん		私は木綿のシャツを２枚買った。	I bought two cotton shirts.	261972_152577
+深い	ふかい		君はこのことに深い関係がある。	You are deeply involved with this.	16705_177853
+大抵	たいてい		たいてい寝坊している。	I usually get up late.	41160_203918
+だめ	だめ		もうだめだ。	It's all over.	328458_75261
+挨拶	あいさつ		挨拶に困った。	I was at a loss for an answer.	28680_191516
+電灯	でんとう		電灯が消えた。	The electric light went out.	279228_124766
+正しい	ただしい		大体正しい。	That's mostly right.	500364_137402
+用事	ようじ		私は街に用事がある。	I have an errand to do in town.	259501_155038
+以外	いがい		日曜日以外は毎日働く。	I work every day save Sundays.	484987_122120
+すり	すり		すりは人ごみの中に消えた。	The pickpocket disappeared into the crowd.	51397_214107
+恥ずかしい	はずかしい		自分の下手な英語が恥ずかしい。	I am ashamed of myself for my poor English.	264655_1039353
+匂い	におい		あの花はにおいが強いな。	That flower has a powerful smell.	68521_231152
+すっと	すっと		カタツムリがすっと角を出した。	The snail shot out its horns.	326925_76795
+ガソリン	ガソリン		たいていこのガソリンスタンドで自動車にガソリンを入れる。	I usually gas up the car at this service station.	41209_203967
+しっかり	しっかり		ドアはしっかり閉まっている。	The door is shut fast.	39058_201847
+やっぱり	やっぱり		疲れているが、やっぱり行くつもりだ。	I'm tired, but I'm going anyway.	317817_85894
+ステレオ	ステレオ		私はあの店で新しいステレオを買った。	I got a new stereo at that store.	252956_161560
+テキスト	テキスト		このテキストは易しい英語で書かれている。	This textbook is written in simple English.	60846_223511
+床屋	とこや		床屋に行くつもりだよ。	I intend to go to the barbershop.	258702_155835
+オートバイ	オートバイ		オートバイに乗るのは楽しい。	It's fun to ride a motorcycle.	65133_227779
+もし	もし		もし車が故障したら、歩きますよ。	If the car breaks down, we'll walk.	30769_193602
+大学生	だいがくせい		私の兄は大学生です。	My brother is a college student.	250722_163789
+非常に	ひじょうに		彼は非常に親切だ。	He is a very decent fellow.	302980_100717
+お宅	おたく	honorific	お宅の犬は大きいですね。	Your dog is very big.	64241_226893
+ほとんど	ほとんど		ほとんど話せない。	He can hardly speak.	1439701_196097
+アフリカ	アフリカ		彼はアフリカで生まれた。	He was born in Africa.	288790_114882
+レポート	レポート		君のレポートを読んでおきましょう。	I'll study your report.	17331_178479
+すると	すると		するとあなたは幸せでしょう。	Then you will be happy.	51387_214097
+ガラス	ガラス		テーブルの上にガラスのコップがある。	There is a glass on the table.	39616_202406
+エスカレーター	エスカレーター		上りのエスカレーターはどこですか？	Where's the up-escalator?	268288_146274
+ちっとも	ちっとも		最近エリザベスにちっともあってない。	I have not seen anything of Elizabeth lately.	243759_170722
+ガス	ガス		もうガスは消した？	Have you turned off the gas yet?	31661_194488
+アルバイト	アルバイト		あなたはアルバイトをしているの。	Do you have a part-time job?	70222_232852
+それに	それに		それに、みんなに仲間もできるしね。	And, we get each other's company to boot.	42954_205709
+パート	パート		その試験は２つのパートに分かれていた。	The exam was divided into two parts.	47306_210043
+だから	だから		これが最後だから。	This is the last time.	56235_218920
+さっき	さっき		私は仕事でさっきつきました。	I just flew in on business.	257895_156640
+なるべく	なるべく		なるべく安いほうがいいです。	I would like the least expensive one.	36258_199061
+サンドイッチ	サンドイッチ		サンドイッチはいりません。	I do not want any sandwiches.	53928_216623
+ビル	ビル		ねえ、ビル。	Come on, Bill.	35838_198645
+そんな	そんな		そんなことを言う人は嫌いだ。	I don't like those who say so.	41583_204342
+やっと	やっと		やっと着いた。	Well, here we are at last!	30225_193061
+再来月	さらいげつ		再来月は１２月だ。	The month after next is December.	243675_170805
+寝坊	ねぼう		彼はときどき寝坊する。	He sometimes sleeps in.	292000_111682
+パパ	パパ	casual	パパどこに行くの？	Where are you going, Dad?	35117_197927
+どんどん	どんどん		彼はどんどん走り続けた。	He ran on and on.	292213_111471
+お礼	おれい	polite	トムは彼に贈り物のお礼を言った。	Tom thanked me for the gift.	37041_199839
+ベル	ベル		ベルが鳴ってるよ。	There's the bell.	33884_196705
+答	こたえ		無理が彼の体にこたえ始めた。	The strain is beginning to tell on him.	322826_80889
+もちろん	もちろん		「ご一緒してもいいですか」「もちろんです」	"May I go with you?" "Of course."	54523_217215
+受付	うけつけ		これを受付にお出しください。	Please hand this in at the front desk.	387426_217638
+スクリーン	スクリーン				
+サラダ	サラダ		ステーキとサラダの食事をしました。	We dined off steak and salad.	51922_214629
+ステーキ	ステーキ		ステーキがもっと欲しい。	I want more of the steak.	321637_82078
+オーバー	オーバー		彼はオーバーを脱いだ。	He took off his overcoat.	289403_114269
+ご主人	ごしゅじん	honorific	あなたのご主人は食事にうるさいのかな？	Is your husband a picky eater?	70915_233544
+すっかり	すっかり		すっかり忘れたよ。	I've clean forgotten.	51960_214667
+アナウンサー	アナウンサー		アナウンサーは英語を話した。	The announcer spoke English.	71657_234282
+お土産	おみやげ	polite	これはお土産です。	This is a little gift for you.	55943_218629
+お祝い	おいわい	honorific	ケイトはまず誕生日のお祝いをすることはない。	Kate hardly ever celebrates her birthday.	62698_225361
+ジャム	ジャム		イチゴはジャムに作られる。	Strawberries are made into jam.	66419_229062
+よろしい	よろしい	honorific	あなたに頼んでもよろしいですか。	May I request a favour of you?	71023_233649
+おつり	おつり	polite	おつりが違いますよ。	You gave me the wrong change.	64979_227625
+ワープロ	ワープロ		このワープロは大変便利だ。	This word-processor is very convenient.	49691_236903
+ごちそう	ごちそう	polite	一杯ごちそうしようか。	Can I buy you a drink?	27375_190218
+はっきり	はっきり		海がはっきりしない。	The sea is not clear.	22268_185138
+凄い	すごい		すごいですね。	It's amazing.	52021_214726
+パソコン	パソコン		私はパソコンが欲しい。	I want a personal computer.	255416_159109
+アメリカ	アメリカ		アメリカでは英語を話します。	They speak English in America.	67625_230259
+あんな	あんな		昔はあんな人ではなかった。	He is not what he used to be.	272158_142412
+再来週	さらいしゅう		再来週の木曜日はどう？	How about two weeks from Thursday?	243676_170804
+ひどい	ひどい		ひどく歯が痛い。	I have a bad toothache.	34695_197509
+中々	なかなか		その車はなかなか新しい。	That car is quite new.	46841_209579
+随分	ずいぶん		君は今週は随分働いたね。	You worked a lot this week.	16140_177291
+押し入れ	おしいれ		私は押入れに閉じ込められるのがこわかった。	I was afraid of being put into a closet.	256305_158225
+サンダル	サンダル		あんな底の厚いサンダル履いてたら、転んで捻挫しちゃうぞ。	You're going to fall and sprain your ankle wearing sandals with such huge platforms.	66890_229530
+うまい	うまい		料理うまいね。	You are a good cook, aren't you?	325763_77955
+レジ	レジ		レジはどこですか。	Where's the checkout counter?	29518_192354
+しばらく	しばらく		しばらくね。	Nice to see you again.	53411_216109
+通り	とおり		通りを渡れ。	Cross the street.	278389_125603
+ハンバーグ	ハンバーグ		彼女はハンバーグの肉をたたいて平たくした。	She patted the hamburger meat into a flat shape.	312012_91700
+きっと	きっと		彼はきっと来る。	He is certain to come.	289674_113998
+まず	まず		まず彼は駅へ行った。	First of all, he went to the station.	32734_195560
+遠く	とおく		彼は遠くに行った。	He went far away.	294126_109564
+お金持ち	おかねもち		どうしたらお金持ちになれるのかしら？	How can I become rich?	38798_201588
+それほど	それほど		彼はそれほど怒っていた。	He was that angry.	291449_112228
+プレゼント	プレゼント		プレゼントをどうぞ。	This is a present for you.	55745_196917
+スーツ	スーツ		どこでスーツを作ったの？	Where did you have your suit made?	38201_200996
+天気予報	てんきよほう		天気予報はどうでしたか。	What was the weather report?	278913_125080
+それで	それで		それで最後だ！	That's the last straw!	42979_205733
+そろそろ	そろそろ		そろそろ時間だ。	It's about time.	41699_204456
+ファックス	ファックス		それを私にファックスしてください。	Please send it to me by fax.	41824_204583
+そんなに	そんなに		そんなに怒るなよ。	Don't be so angry.	41478_8612406
+なるほど	なるほど		ああ、なるほど！	Ah, gotcha!	9611880_9611877
+ご存じ	ごぞんじ	honorific	御存知ですよね。	You know about that, don't you?	240214_174255
+アジア	アジア		アジアの歴史に興味があります。	I am interested in Asian history.	71857_234481
+カーテン	カーテン		カーテンは緑に決めた。	I have settled on green for the curtains.	63826_226481
+この間	このあいだ		この間彼に会った。	I met him the other day.	273122_222557
+眠い	ねむい		眠いですか？	Are you sleepy?	322709_81007
+スーパー	スーパー		私はスーパーでよく彼女と会う。	I often run into her at the supermarket.	253946_160574
+アクセサリー	アクセサリー		彼女は服にアクセサリーを付けている。	She is wearing accessories.	316864_86846
+スーツケース	スーツケース		私は彼にスーツケースを運ばせた。	I made him carry the suitcase.	260285_154258
+ひげ	ひげ		ひげを剃って下さい。	Please shave my beard.	34802_197616
+けれども	けれども	polite	彼は若いけれども経験がある。	He is young, but experienced.	299095_104595
+コンサート	コンサート		コンサートはどうだった？	How did you enjoy the concert?	54823_217514
+コンピューター	コンピューター		そのコンピューターの色は赤い。	The computer's color is red.	50358_213074
+ケーキ	ケーキ		ケーキをどうぞ。	Help yourself to the cake.	62648_225312
+この頃	このごろ		このごろ暖かい日が多い。	Recently we have had many mild days.	61074_223738
+ガソリンスタンド	ガソリンスタンド		左に曲がるとガソリンスタンドがある。	Turning to the left, you will find the gas station.	243545_170935
+テニス	テニス		テニスをします。	I like to play tennis.	39392_202180
+ピアノ	ピアノ		誰かがピアノを弾いている。	Somebody is playing the piano.	40474_203238
+タイプ	タイプ		彼女は私のタイプだ。	She's my type.	314284_89427
+嬉しい	うれしい		ああ嬉しい。	How glad I am!	72079_234702
+アルコール	アルコール		彼はアルコールを一切飲まない。	He never drinks alcohol.	288897_114774
+ソフト	ソフト		スミスさんはソフトな語り口の人物です。	Mr Smith is a softly-spoken person.	3234381_3234378
+これから	これから		これから帰ります。	I'm going home now.	56277_218960
+たまに	たまに		たまには会いに来て下さい。	Come and see me once in a while.	40529_203293
+失礼	しつれい		それではそろそろ失礼します。	Well, I must be going.	43011_205767
+拝見	はいけん	humble, polite	搭乗券を拝見します。	May I see your boarding pass, please?	279695_124299
+歯医者	はいしゃ		今日歯医者へ行きました。	Today I went to the dentist's.	243034_171440
+味噌	みそ		この電子辞書は携帯しやすいところが味噌です。	The good thing about this electronic dictionary is that it's easy to carry.	326992_76728
+喉	のど		のどが痛いです。	I have a sore throat.	417891_198561
+珍しい	めずらしい		彼が怒るのは珍しい。	It is rare for him to get angry.	284046_119616
+寂しい	さびしい		会えなくて淋しい。	I miss you.	1308_4735
+忘れ物	わすれもの		今日忘れ物をした。	I left behind something today.	243057_171417
+つもり	つもり		何するつもり？	What are you going to do?	25000_187861
+悲しい	かなしい		そんな悲しい目で見ないで。	Don't give me such a sad look.	41289_1502040
+予習	よしゅう		彼は予習した。	He prepared his lessons.	304498_99201
+ごみ	ごみ		毎週月曜日にゴミを集めにきます。	They collect our garbage every Monday.	322359_81356
+真面目	まじめ		彼はまじめな生活をした。	He led a sober life.	292810_110876
+復習	ふくしゅう		その課の復習をしましたか。	Have you gone over the lesson?	49202_211923
+はず	はず		４０近いはずだ。	He must be nearly forty.	72623_235244
+浅い	あさい		春はまだ浅かった。	The spring was still young.	266951_147609
+固い	かたい		彼は考えがかたい。	He is rigid in his views.	296338_107348
+～区	～く		英国の南東区は人口密度が高い。	The South East region of England is densely populated.	26152_189005
+～会	～かい	archaic	私は会に出席した。	I presented myself at the meeting.	256559_157971
+～ございます	～ございます	polite	特別料理がございますが。	We have something special for you, sir.	280557_123440
+～製	～せい		何社製のコンピューターをお使いですか。	What make of computer do you use?	24547_187409
+～軒	～けん		２軒の家が並んでたっている。	The two houses stand alongside of each other.	72883_235505
+～学部	～がくぶ		学部の選択で迷った。	He was at a loss as to which faculty to choose.	21316_184188
+～式	～しき		私が講堂に入るか入らないかのうちに式が始まった。	No sooner had I entered the hall than the ceremony began.	246753_167746
+～家	～か		家に帰るよ。	I leave to go home.	24233_187096
+～建て	～だて				
+いくら～ても	いくら～ても				
+～(て) しまう	～(て) しまう				
+お祭り	おまつり	polite			
+～員	～いん		野球部員ですか？	Do you belong to the baseball club?	237617_176844
+けがする	けがする				
+～ばかり	～ばかり		彼は笑ってばかりいる。	He does nothing but laugh.	299651_104042
+～だす	～だす				
+チェックする	チェックする				
+～ちゃん	～ちゃん	casual	愛ちゃんは私のそばに座った。	Ai sat down beside me.	328725_74994
+続ける	つづける		ケンはその歌を歌い続けた。	Ken kept on singing that song.	62501_225166
+～やすい	～やすい				
+びっくりする	びっくりする				
+始める	はじめる		彼は走り始めた。	He began running.	300897_102797
+～まま	～まま		町は昔のままだった。	The town was exactly the same as before.	49866_212583
+～(に) よると	～(に) よると				
+～おわる	～おわる				
+お子さん	おこさん	honorific	お宅のお子さんは丈夫ですね。	Your children look healthy.	64244_226897
+お見舞い	おみまい		彼女のお見舞いに行こうよ。	Why don't we go and see her in the hospital?	308972_94734
+～様	～さま		どうもご親切さま。	That's very kind of you.	38401_201194
+あ	あ		あ、汽車が来た。	Here comes the train!	72148_234771
+～代	～だい		父は５０代です。	My father is in his fifties.	318947_84767
+～おき	～おき				
+御～	ご～	honorific, polite, humble	お塩とって。	Pass me the salt.	64750_227398
+～君	～くん	casual	君が欲しい。	I want you.	17707_178853
+～(に) ついて	～(に) ついて				
+もうすぐ	もうすぐ		もうすぐ雨が降りそうだ。	It is going to rain very soon.	31614_194440
+真中	まんなか				
+～町	～ちょう		金沢は静かな町です。	Kanazawa is a quiet city.	18496_179638
+お陰	おかげ		永田さんのおかげです。	Thanks to Mr Nagata.	26420_189273
+～にくい	～にくい		彼は付き合いにくい。	He is hard to deal with.	68075_100443
+～目	～め		目は心の鏡。	The eye is the mirror of the soul.	323764_79953
+乗り場	のりば		空港バスの乗り場はどこですか。	Where do I get an airport bus?	18200_179343
+自由席 / 指定席	じゆうせき / していせき				
+精算	せいさん		彼は精算をしてホテルを出た。	He checked out of the hotel.	300518_103175
+禁煙	きんえん		彼は禁煙した。	He abstained from smoking.	295416_108270
+両替	りょうがえ		彼は銀行に行き両替した。	He went to the bank and changed his money.	295553_108133
+ピンク	ピンク		あのピンクの服を着た女性はだれですか。	Who is the woman dressed in pink?	68628_231261
+オレンジ	オレンジ		彼はオレンジが好き。	He likes oranges.	386734_115686
+灰色	はいいろ		私の父は青と灰色のネクタイを持っている。	My father has a blue and gray tie.	251702_162811
+金色	きんいろ		ドアには大きな金色の星がついていました。	There was a big gold star on the door.	39082_201871
+銀色	ぎんいろ		女王は華麗な銀色のドレスを着ていた。	The queen was wearing a magnificent silver dress.	267264_147296
+膝	ひざ		彼女の手はひざの上に置かれていた。	Her hands rested on her lap.	309378_94328
+りんご	りんご		林檎の形は丸い。	An apple is round in shape.	325927_77791
+夫婦	ふうふ		その夫婦に、男の子が生まれた。	A son was born to the couple.	44280_207030
+記念	きねん		図書館はその学者を記念して建てられた。	The library was founded in memory of the scholar.	270699_143868
+カキ	かき		今はカキの最盛期だ。	Oysters are in season now.	241795_172680
+下駄	げた		下駄を突っかけて表に飛び出した。	I slipped on my geta and dashed outside.	2217328_2217324
+天ぷら	てんぷら		野菜てんぷらはどうですか。	What do you think about vegetable tempura?	324116_79602
+折り紙	おりがみ		彼は私に折り紙をどこで買ったらいいか話してくれた。	He told me where to buy origami.	297671_106015
+金魚	きんぎょ		金魚に餌をやってるの。	I'm feeding the goldfish.	18548_179689
+私立	しりつ		あなたは、私立高校の生徒ですか。	Are you a student of a private high school?	70288_232918
+ピザ	ピザ		私の父はピザが大好きです。	My father likes pizza very much.	251649_162864
+ソファ	ソファ		そのソファーに座るな。	Don't sit down on the sofa.	50284_212999
+アイロン	アイロン		このアイロンを直して下さい。	Please fix the iron.	61375_224039
+富士山	ふじさん		ここから富士山が見えるよ。	Mt Fuji can be seen from here.	62065_224730
+人間	にんげん		彼は、人間です。	He is human.	288208_115462
+貿易会社	ぼうえきがいしゃ		ある貿易会社に勤めています。	I'm working for a trading firm.	67141_229779
+女言葉	おんなことば				
+ごみ箱	ごみばこ		そのごみ箱は悪臭を放っていた。	The garbage-can gave off a bad smell.	50389_213104
+シャボン玉	しゃぼんだま		子供たちがシャボン玉を吹いている。	The children are blowing bubbles.	245687_168803
+焼き肉	やきにく		焼き肉の火加減を見なさい。	Please check if the meat is being roasted at the right heat.	3084515_3084514
+飼い猫	かいねこ				
+読み書き	よみかき		彼は読み書きができる。	He can read and write.	302097_101596
+立ち読み	たちよみ				
+酒好き	さけずき				
+人間嫌い	にんげんぎらい		人間嫌いは一人の生活を楽しむ。	The misanthrope enjoys his solitude.	270334_144231
+私たち	わたしたち		私達は目で見る。	We see with our eyes.	249430_151258
+僕たち	ぼくたち	male speech	僕たちは空に変な物をみた。	We saw a strange object in the sky.	321380_82336
+あなたたち	あなたたち				
+彼女ら	かのじょら		彼女らはかわいい。	They are pretty.	317553_86158
+ご兄弟	ごきょうだい	honorific			
+弟さん	おとうとさん	honorific			
+妹さん	いもうとさん	honorific	妹さんは元気？	How's your sister?	322300_81415
+主人	しゅじん		主人は料理がとても上手です。	My husband is a very good cook.	251602_148699
+おじ	おじ		彼はおじに育てられた。	He was brought up by his uncle.	289412_114260
+おば	おば		かつてのアイドルも４０過ぎるとただのおばさんか。	Former pop stars are just plain old women by the time they're 40.	63679_226338
+リットル	リットル		ガソリンはリットル単位で売られる。	Gasoline is sold by the liter.	63715_226372
+センチ	センチ		私はほとんど１８０センチです。	I am almost 180 centimeters tall.	255601_158925
+ミリ	ミリ				
+マイル	マイル		彼は５マイル走った。	He ran five miles.	288584_115088
+インチ	インチ		彼女のウエストは２４インチある。	Her waist measures 24 inches.	308965_94741
+ドル	ドル		５ドルをやる。	Here's $5.	72539_235161
+行く	いく		お母さん、泳ぎに行ってもいい？	Can I go swimming, Mother?	63992_226648
+書く	かく		書く紙がない。	There is no paper to write on.	267138_147422
+描く	えがく		弟が描きました。	My brother did.	278526_125466
+歩く	あるく		彼女は歩く。	She walks.	316925_86784
+泳ぐ	およぐ		彼は泳げる。	He can swim.	293936_109755
+聞く	きく		音楽が好きで、毎日聴いています。	I like music, and I listen to it every day.	28978_191816
+急ぐ	いそぐ		急ぎましょう。	Let's hurry up.	19660_182499
+泣く	なく		彼女は泣いた。	She cried.	313193_90519
+磨く	みがく		私の靴は磨く必要がある。	My shoes need polishing.	250674_163836
+引く	ひく		あんな本みたらフツーの女は引くもんな！	Obviously a normal woman would lose interest if she saw a book like that!	326845_76875
+着く	つく		駅に着いたよ。	I arrived at the station.	256264_158266
+咲く	さく		花が咲き始めている。	The flowers are opening.	23768_186632
+吹く	ふく		あの日は強い風が吹いていました。	There was a strong wind that day.	67878_230511
+乾く	かわく		口は乾いていました。	My mouth was dry.	240546_173924
+驚く	おどろく		これは驚いた。	My stars!	55762_218450
+話す	はなす		明日お話します。	I will speak to you tomorrow.	71835_234458
+消す	けす		寝る前に電気を消してください。	Turn off the light before you go to bed.	268914_145648
+返す	かえす		お金は明日返すよ。	I'll give you back the money tomorrow.	64585_227236
+貸す	かす		夏の間彼らは家を人に貸した。	They rented their house for the summer.	24365_187228
+探す	さがす		私は寝る場所を探した。	I looked for a place in which to sleep.	258761_155776
+起こす	おこす		メアリーを起こして来て。	Go and wake up Mary.	31864_194691
+出す	だす		ここではおいしい食べ物が出されます。	They serve excellent food here.	61969_224634
+直す	なおす		なおして下さい。	Can you get it repaired?	36526_199325
+落とす	おとす		彼は花瓶を落とした。	He dropped a vase.	294506_109184
+壊す	こわす		彼はその箱を壊した。	He crushed the box.	291225_112451
+引っ越す	ひっこす		来月に引っ越す予定です。	I am moving next month.	325030_78685
+言う	いう		言わぬが花。	Speech is silver, silence is gold.	239721_174747
+会う	あう		彼は時々私の息子に会いに来る。	He comes to see my son now and then.	298409_105280
+買う	かう		いい服を買え。	Get yourself a decent suit.	66682_229324
+吸う	すう		たばこは吸いますか。	Do you smoke?	506948_203425
+使う	つかう		何に使うの？	What for?	24867_187729
+手伝う	てつだう		手伝ってよ。	Help me.	266065_148493
+笑う	わらう		彼は笑った。	He laughed.	299650_104041
+付き合う	つきあう		一杯付き合いませんか。	Would you join me in a drink?	27368_190210
+間に合う	まにあう		汽車に間にあった。	I got there in time for the train.	20265_183143
+通う	かよう		私は歩いて学校に通う。	I go to school on foot.	261668_152878
+飲む	のむ		彼は少し飲んだ。	He drank a little.	299592_104100
+読む	よむ		彼は読めません。	He can't read it.	302101_101592
+住む	すむ		森は僕の住む家だ。	The woods are my home.	269492_145071
+楽しむ	たのしむ		グレイ先生は仕事を楽しんでいませんでした。	Mr Grey did not enjoy his job.	62779_225442
+包む	つつむ		彼女は贈り物を紙に包んだ。	She wrapped the present in paper.	315554_88153
+盗む	ぬすむ		時計を盗まれた。	I had my watch stolen.	258135_150479
+待つ	まつ		待ってあげる。	I'll wait for you.	275296_137941
+持つ	もつ		彼は壁にもたれた。	He leaned against the wall.	303545_100152
+立つ	たつ		失礼しますといって席を立った。	I excused myself from the table.	264981_149579
+勝つ	かつ		この病気に勝てる人は少ない。	Not many survive this disease.	57427_220108
+遊ぶ	あそぶ		２人の子供が通りで遊んでいた。	There were two children playing on the street.	72834_235456
+呼ぶ	よぶ		あなたが呼べば、彼は来るでしょう。	He will come if you call him.	71459_234086
+選ぶ	えらぶ		これを選びます。	This is my choice.	54934_217624
+並ぶ	ならぶ		彼らは並んで座った。	They sat side by side.	307513_96190
+飛ぶ	とぶ		飛行機は山の上を飛んだ。	The plane flew over the mountain.	318070_85643
+運ぶ	はこぶ		これを運んでください。	Carry this for me.	54977_217667
+死ぬ	しぬ		死なないで。	Please don't die!	246322_168173
+習う	ならう		車の運転を習っています。	I've been learning to drive.	265505_149053
+連れていく	つれていく				
+脱ぐ	ぬぐ		彼は帽子を脱いだ。	He took off his hat.	288288_100013
+開く	あく		本を開くな。	Don't open your book.	453893_81627
+頼む	たのむ		田中さんのことを頼むよ。	Take care of Mr. Tanaka for me!	329010_74709
+つく	つく		テレビがつきません。	The TV won't turn on.	39259_202047
+置く	おく		消しておいて。	Leave it off.	268145_146416
+動く	うごく		動かないで！	Hold it!	280203_123792
+働く	はたらく		一生懸命働いた。	He worked hard.	27567_190409
+ある	ある		ある学生に会うところです。	I'm going to meet a certain student.	504362_229895
+やる	やる	colloquial	手伝ってやる。	Let me do this.	266064_148495
+売る	うる		私は本を売った。	I sold a book.	261756_236806
+撮る	とる		これは私の妹を撮った写真です。	This is a picture of my sister.	55609_218296
+取る	とる		どんな雑誌をとっていますか。	What magazines do you subscribe to?	36650_199448
+走る	はしる		彼は走った。	He did run.	300889_102805
+乗る	のる		乗りますか。	Do you want a ride?	268377_146185
+入る	はいる		目に砂が入りました。	I got some sand in my eye.	323745_79972
+知る	しる		あなたは１９９０年から彼女を知っているのですか？	Have you known her since 1990?	70267_232897
+切る	きる		切らないでよ！	Don't hang up!	272455_142115
+作る	つくる		どこへ行っても、彼は必ず友達を作る。	Wherever he may go, he is sure to make friends.	38085_200881
+始まる	はじまる		また始まった。	There you go again.	32612_195437
+終わる	おわる		夏は終わった。	Summer is gone.	24338_187201
+泊まる	とまる		昨日は彼の家に泊まった。	I stayed at his place yesterday.	244534_169951
+登る	のぼる		あなたは、上れませんよ。	You cannot climb!	70285_232915
+怒る	おこる		彼は怒った。	He got angry.	507233_101836
+送る	おくる		誰に送るの？	Who are they for?	276497_136739
+謝る	あやまる		謝る必要はないよ。	Don't apologize.	265404_149155
+助かる	たすかる		大変助かりました。	It was a great help!	275978_3357826
+閉まる	しまる		ドアが風で閉まった。	The door blew shut.	39108_201897
+貼る	はる		私は封筒に切手をはるのを忘れた。	I forgot to attach a stamp to the envelope.	261578_152967
+曲がる	まがる		ネクタイが曲がってるよ。	Your tie is crooked.	35826_198633
+決まる	きまる		いつ始めるのかはまだ決まっていない。	It is still undecided when we will begin.	66012_228654
+触る	さわる		それに触るな。	Don't touch it.	433652_205634
+塗る	ぬる		壁を塗るつもりです。	We're going to paint the wall.	320275_83441
+食べる	たべる		教室で食べるの。	I eat in the classroom.	500368_180183
+起きる	おきる		「事故が起きれば、すぐにわかるよ」と彼は言う。	"If there is an accident," he says, "they will know right away."	73651_236286
+寝る	ねる		もう寝ます。	I will hit the sack.	31224_194055
+見る	みる		映画を観に行かない？	Would you like to take in a movie?	26448_189303
+いる	いる		映画に行くのと家にいるの、どっちがいい？	Which would you rather do, go to the cinema or stay at home?	26479_189332
+出かける	でかける		出かけないか。	Don't you want to go out?	266739_147821
+開ける	あける		窓を開けて。	Open the window.	274210_140363
+閉める	しめる		窓を閉めて。	Close the window.	274237_140336
+降りる	おりる		ここで降ります。	I'll get off here.	61892_224558
+借りる	かりる		電話借りてもいい？	May I use your phone?	16969_3559212
+教える	おしえる		道を教えます。	I'll show you the way.	280431_123566
+つける	つける		シャツにボタンをつける。	Sew buttons onto a shirt.	53082_215781
+覚える	おぼえる		覚えてろよ。	I will get even with you some day.	21676_184548
+忘れる	わすれる		傘忘れないでね。	Don't forget your umbrella.	1543657_2312105
+かける	かける		スーツにそんなにお金をかけるにはためらいがある。	I hesitate to pay so much for a suit.	52364_215068
+着る	きる		着てみない？	Why not try it on?	277442_126606
+出る	でる		私が出ます。	I'll get it.	246823_167677
+決める	きめる		そこに行くことに決めた。	I made up my mind to go there.	50954_213665
+疲れる	つかれる		冬は疲れる。	I feel more tired in the wintertime.	279651_124342
+やめる	やめる		サム、止めて！	Sam, don't!	54041_216734
+別れる	わかれる		私は彼と通りで別れた。	I parted from him on the street.	260224_154318
+諦める	あきらめる		諦めないで。	Don't give up!	278606_125387
+あげる	あげる				
+くれる	くれる		太郎、手伝ってくれる？	Will you lend a hand, Taro?	470846_138068
+できる	できる		私はそれができる。	I can do it.	254742_159779
+気をつける	きをつける		言葉に気をつけろ！	Watch your mouth!	239767_174701
+調べる	しらべる		辞書で調べます。	I will look it up in the dictionary.	254820_159702
+捨てる	すてる		彼は家族を捨てた。	He abandoned his family.	294456_109232
+見える	みえる		彼は若く見えた。	He appeared young.	299153_104537
+集める	あつめる		趣味は切手を集めることです。	My hobby is collecting stamps.	251147_163365
+入れる	いれる		それは引き出しに入れておきました。	I put it in the drawer.	42572_205330
+見せる	みせる		どんな手を使ってでも勝ちとってみせる。	I'll win no matter what it takes.	36618_199417
+答える	こたえる		その質問は答えやすい。	That question is easy to answer.	46911_209650
+浴びる	あびる		彼は冷たい水を浴びた。	He poured cold water over himself.	304785_98915
+生まれる	うまれる		いつ生まれましたか。	When were you born?	65989_228631
+並べる	ならべる		メイドはテーブルにナイフとフォークを並べた。	The maid arranged the knives and forks on the table.	31863_194690
+慣れる	なれる		習うより慣れろ。	Practice makes perfect.	266400_148159
+足りる	たりる		１ページ足りない。	There is a page missing.	73207_235826
+伝える	つたえる		そう伝えます。	I'll tell him that.	51053_213766
+待たせる	またせる		自動車を門の外に待たせてある。	The car is waiting at the gate.	264529_150028
+晴れる	はれる		晴れそうだ。	The sky is likely to clear up.	271541_143027
+いじめる	いじめる		彼はいつも私をいじめる。まぁ、いつもの事だが。	He gives me a bad time, as he always does.	289141_114530
+着替える	きがえる		私はもう着替えました。	I have already changed my clothes.	255787_158741
+ためる	ためる		彼女はお金をためるために一生懸命働いた。	She worked hard in order to save money.	310613_93096
+間違える	まちがえる		彼女は砂糖を塩と間違えた。	She mistook the sugar for salt.	313761_89954
+見つける	みつける		僕は君をみつけた。	I found you.	243290_171187
+育てる	そだてる		私は田舎で育てられた。	I was brought up in the country.	259607_154932
+助ける	たすける		彼が私を助けに来た。	He came to my rescue.	283751_120258
+負ける	まける		これ以上まけられませんか。	Is this the last price?	54901_217591
+受ける	うける		私は電話を受けました。	I catch the telephone.	259628_154911
+比べる	くらべる		彼らは古い車と比べた。	They compared the new car with the old one.	306473_97229
+建てる	たてる		トムの建てた家はすばらしい。	The house Tom built is wonderful.	1049070_200155
+逃げる	にげる		泥棒が逃げた。	The thief ran away.	36818_125376
+濡れる	ぬれる		私は寒くてぬれています。	I'm cold and wet.	256712_157819
+植える	うえる		ここにたくさん植えよう。	I will grow many trees here.	61814_224479
+投げる	なげる		その子は犬に石を投げた。	That child threw a stone at the dog.	47487_210222
+知らせる	しらせる		知らせてください。	Please let me know.	250098_127098
+増える	ふえる		彼の家族が一人増えた。	There was a new addition to his family.	285719_117945
+減る	へる		この町の人口は減った。	The population of this city has decreased.	57845_220522
+届ける	とどける		私は車が盗まれたことを警察に届けた。	I reported the theft of my car to the police.	258387_156148
+捕まえる	つかまえる		ここでタクシーをつかまえられますか。	Can I catch a taxi here?	61996_224661
+考える	かんがえる		考えておくよ。	I'll think about it.	31268_173469
+する	する		彼は三日したら出発する。	He is leaving in three days.	296987_106699
+来る	くる		曇ってきた。	It's getting cloudy.	280741_123258
+勉強する	べんきょうする				
+結婚する	けっこんする				
+運転する	うんてんする				
+掃除する	そうじする				
+洗濯する	せんたくする				
+料理する	りょうりする				
+運動する	うんどうする				
+散歩する	さんぽする				
+練習する	れんしゅうする				
+けんかする	けんかする				
+紹介する	しょうかいする				
+遅刻する	ちこくする				
+留学する	りゅうがくする				
+緊張する	きんちょうする				
+心配する	しんぱいする				
+相談する	そうだんする				
+卒業する	そつぎょうする				
+予約する	よやくする				
+案内する	あんないする				
+説明する	せつめいする				
+旅行する	りょこうする				
+買い物する	かいものする				
+経験する	けいけんする				
+約束する	やくそくする				
+準備する	じゅんびする				
+出発する	しゅっぱつする				
+放送する	ほうそうする				
+計画する	けいかくする				
+世話をする	せわをする		彼らは犬の世話をしない。	They don't take care of that dog.	306456_97246
+失敗する	しっぱいする				
+競争する	きょうそうする				
+安心する	あんしんする				
+連絡する	れんらくする				
+賛成する	さんせいする				
+反対する	はんたいする				
+お願いする	おねがいする				
+我慢する	がまんする				
+交換する	こうかんする				
+注文する	ちゅうもんする				
+分かる	わかる		「博、君の気持ちは分かるよ」とマイクが言います。	"I understand how you feel, Hiroshi," says Mike.	73581_236205
+なる	なる		頭が痛くなる。	It is getting on my nerves.	280133_123862
+帰る	かえる		家に帰るよ。	I leave to go home.	24233_187096
+休む	やすむ		父はまだ休んでいる。	Father is still in bed.	319052_84662
+座る	すわる		座りませんか。	Won't you take a chair?	243638_170842
+違う	ちがう		君は違う方にいきますよ。	You're going the wrong way.	60701_223368
+洗う	あらう		血で血を洗う。	Blood will have blood.	238749_175716
+歌う	うたう		鳥は歌います。	Birds sing.	278174_125799
+降る	ふる		星降る夜に。	Make a wish on a starry night.	271538_143030
+消える	きえる		雪は消えた。	The snow has disappeared.	272602_141968
+困る	こまる		挨拶に困った。	I was at a loss for an answer.	28680_191516
+押す	おす		時間が押してる。	Time presses.	8360373_150622
+渡る	わたる		橋は安全です。車でわたれます。	The bridge is safe; you can drive across.	18983_180123
+渡す	わたす		彼に財布を渡して。	Just give him the wallet.	63487_226147
+止まる	とまる		時計が止まった。	A clock stopped.	264046_150511
+上げる	あげる		待ってあげる。	I'll wait for you.	275296_137941
+要る	いる		心配いりません。	Don't worry about that.	41461_145551
+無くす	なくす		彼女は新しい時計をなくした。	She lost her new watch.	315145_88562
+弾く	ひく		誰かがピアノを弾いている。	Somebody is playing the piano.	40474_203238
+かぶる	かぶる		変な帽子かぶってるな。	You're wearing an odd cap, aren't you?	320336_83380
+曇る	くもる		今日は曇っている。	It is cloudy today.	242947_171528
+差す	さす		彼は雨の中を傘もささずに歩きつづけた。	He went on walking in the rain without an umbrella.	293868_109822
+締める	しめる		口と財布は締めるが得。	Keep your purse and your mouth closed.	240522_173948
+勤める	つとめる		彼女は銀行に勤めている。	She works in a bank.	313334_237426
+鳴く	なく		その動物はキーキー鳴いた。	The animal made a squeaking sound.	44701_207448
+生きる	いきる		彼はまだ生きている。	He is still alive.	292869_110817
+申す	もうす	humble	鈴木と申します。	This is Mr Suzuki speaking.	326105_77613

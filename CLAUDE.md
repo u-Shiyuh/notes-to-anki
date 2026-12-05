@@ -15,7 +15,7 @@ progress. The user studies early N5, mostly through these decks plus textbooks.
 | Kana::Hiragana / Katakana | `--seed-kana` | built into `main.py` | done; never changes |
 | Core Kanji | `--seed-kanji` | `kanji_top1000.tsv`, `kanji_extra.tsv`, `radicals.tsv`, `parts.tsv` | frequency order |
 | Verbs | `--seed-verbs` | `verbs.tsv` | reviewer book sections + `extra` + `cg` |
-| Words | `--seed-words` | `words.tsv` | skips verbs and words a kanji card covers |
+| Words | `--seed-words` | `words.tsv`, `word_examples.tsv` | skips verbs and words a kanji card covers; example sentence + register (also on Verbs) |
 | Numbers & Time | `--seed-numbers` | `numbers.tsv` | real-world formats (3本, 午後2時) |
 | Sentences | `--seed-sentences` | `sentences.tsv` | Tatoeba, from `tools/add_sentences.py` |
 | Kanji Look-alikes | `--seed-lookalikes` | `lookalikes.tsv` | only pairs of studied kanji |

@@ -996,6 +996,7 @@ def verb_back(row):
     if row["kana"] != row["word"]:
         parts.append(_LINE.format(esc(row["kana"])))
     parts.append(conjugation_lines(row))
+    parts.append(example_lines(row["word"]))
     if row["note"]:
         parts.append(_NOTE.format(esc(row["note"])))
     parts.append(kanji_meanings_line(_KANJI_CHAR.findall(row["word"])))
@@ -1004,6 +1005,7 @@ def verb_back(row):
     facts = [VERB_GROUPS[row["group"]]]
     if row["group"] == "godan":
         facts.append(f"ends in {row['word'][-1]}")
+    facts += register_fact(row["word"])
     parts.append(_NOTE.format(esc(" · ".join(facts))))
     return "".join(parts)
 
@@ -1095,6 +1097,54 @@ def seeded_words():
             if r["word"] not in verbs and not kanji_card_covers(r)]
 
 
+EXAMPLE_FILE = os.path.join(os.path.dirname(WORD_FILE), "word_examples.tsv")
+
+
+@functools.cache
+def word_examples():
+    """Word -> {"register", "japanese", "english"} from EXAMPLE_FILE
+    (tools/add_word_examples.py; Tatoeba sentences, JMdict registers)."""
+    out = {}
+    try:
+        with open(EXAMPLE_FILE, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("#") or not line.strip():
+                    continue
+                word, _, reg, jpn, eng, _ = (line.rstrip("\n").split("\t") + [""] * 6)[:6]
+                out[word] = {"register": reg, "japanese": jpn, "english": eng}
+    except OSError:
+        pass
+    return out
+
+
+def example_lines(word):
+    """The "例" line (a Tatoeba sentence and its English, faded) for a word
+    card, or ""."""
+    ex = word_examples().get(word)
+    if not ex or not ex["japanese"]:
+        return ""
+    esc = html.escape
+    return _LINE.format(f'例 <span style="opacity:0.65">({sentence_style(ex["japanese"])})</span> '
+                        f"{esc(ex['japanese'])} "
+                        f'<span style="opacity:0.65">{esc(ex["english"])}</span>')
+
+
+_POLITE_END = re.compile(r"(です|ます|ました|ません|でした|ましょう|ください|ませんか|ですか|ますか|でしょう)[。？！?!」…]*$")
+
+
+def sentence_style(japanese):
+    """"polite" if the sentence ends in です/ます (or ください), else "plain"
+    (casual in speech). Only the last clause counts."""
+    last = re.split(r"[」]", japanese.rstrip("。？！?!…"))[-1] or japanese
+    return "polite" if _POLITE_END.search(last + "。") or _POLITE_END.search(japanese) else "plain"
+
+
+def register_fact(word):
+    """["polite"] etc. for the facts line, or []."""
+    reg = word_examples().get(word, {}).get("register", "")
+    return [reg] if reg else []
+
+
 def word_back(row):
     """Back layout: meaning, reading (unless the word is all kana), then the
     file's note, the radicals and the JLPT level and type in small, faded
@@ -1103,13 +1153,15 @@ def word_back(row):
     parts = [_HEADLINE.format(esc(row["meaning"]))]
     if row["kana"] != row["word"]:
         parts.append(_LINE.format(esc(row["kana"])))
+    parts.append(example_lines(row["word"]))
     if row["note"]:
         parts.append(_NOTE.format(esc(row["note"])))
     parts.append(kanji_meanings_line(_KANJI_CHAR.findall(row["word"])))
     parts.append(text_radicals_line(row["word"], f"Word {row['word']}"))
     parts.append(parts_lines(_KANJI_CHAR.findall(row["word"])))
     facts = [row["level"].upper()] if row["level"] else []
-    parts.append(_NOTE.format(esc(" · ".join(facts + [row["type"]]))))
+    facts += [row["type"]] + register_fact(row["word"])
+    parts.append(_NOTE.format(esc(" · ".join(facts))))
     return "".join(parts)
 
 

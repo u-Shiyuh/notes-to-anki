@@ -1,0 +1,144 @@
+"""Fill word_examples.tsv: one example sentence and a register label (polite,
+casual...) for every word on the Words and Verbs decks, shown on their cards
+(2026-12-05, user's request: "a lot of the words need more context. give
+sample as well ... formal informal etc").
+
+The sentence is a Tatoeba sentence whose EDRDG index (examples.utf B line)
+lists the word, and is the easiest one:
+  1. the fewest other words outside the N5/N4 lists and the user's decks
+     (particles and です/だ don't count);
+  2. one EDRDG marked as a good example of the word (~) before others;
+  3. not too short or long (MIN_LEN-MAX_LEN characters), then the shortest.
+The register is JMdict's usage label on the word's first sense, if any
+(REGISTERS: hon -> honorific, pol -> polite, fam -> casual, ...); most words
+have none, so the card shows nothing.
+
+Rows are only added, never changed: edit the sentence or the register by
+hand, or blank them to drop the line. Delete a row to have it re-picked.
+
+Sources: Tatoeba (https://tatoeba.org), CC BY 2.0 FR, via EDRDG's
+examples.utf (tools/cache/examples.utf.gz, from tools/readable_sentences.py);
+JMdict, (c) EDRDG, CC BY-SA 4.0 (the release pinned in check_data.py).
+
+Usage:
+  python3 tools/add_word_examples.py           # list the rows it would add
+  python3 tools/add_word_examples.py --write   # add them
+"""
+
+import gzip
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from check_data import load_full_jmdict  # noqa: E402
+import main  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "word_examples.tsv"
+HEADER = """\
+# Example sentence and register for each Words / Verbs card (the faded
+#   "例" line and the register after the level). Added by
+#   tools/add_word_examples.py; edit by hand (blank a cell to drop it).
+# Sentences: Tatoeba (https://tatoeba.org), CC BY 2.0 FR; ids = Japanese_English
+#   Tatoeba sentence ids, for attribution. Index: EDRDG examples.utf.
+# Registers: JMdict usage labels, (c) EDRDG, CC BY-SA 4.0.
+# Columns: word, kana, register, japanese, english, ids
+"""
+MIN_LEN, MAX_LEN = 6, 28
+REGISTERS = {"hon": "honorific", "hum": "humble", "pol": "polite", "form": "formal",
+             "fam": "casual", "col": "colloquial", "sl": "slang", "male": "male speech",
+             "fem": "female speech", "chn": "children's word", "vulg": "vulgar",
+             "dated": "dated", "arch": "archaic", "sens": "sensitive"}
+_TOKEN = re.compile(r"^([^(\[{~|]+)(?:\(([^)#][^)]*)\))?")
+_SURFACE = re.compile(r"\{([^}]+)\}")
+
+
+def sentences():
+    """(japanese, english, ids, [(head, reading, surface, good)])."""
+    with gzip.open(main.EXAMPLES_FILE, "rt", encoding="utf-8") as f:
+        a = None
+        for line in f:
+            if line.startswith("A: "):
+                a = line[3:].rstrip("\n")
+            elif line.startswith("B: ") and a:
+                jpn, _, rest = a.partition("\t")
+                eng, _, ids = rest.partition("#ID=")
+                words = []
+                for tok in line[3:].split():
+                    m = _TOKEN.match(tok)
+                    if m:
+                        s = _SURFACE.search(tok)
+                        words.append((m.group(1), m.group(2) or "", s.group(1) if s else "",
+                                      "~" in tok))
+                yield jpn, eng.strip(), ids.strip(), words
+                a = None
+
+
+def register(index, word, kana):
+    for entry in index.get(word, []) + index.get(kana, []):
+        if (any(k["text"] == word for k in entry["kanji"]) or
+                any(k["text"] == word for k in entry["kana"])):
+            misc = entry["sense"][0].get("misc", []) if entry["sense"] else []
+            return ", ".join(REGISTERS[m] for m in misc if m in REGISTERS)
+    return ""
+
+
+def main_(argv):
+    write = "--write" in argv
+    words = [(r["word"], r["kana"]) for r in main.seeded_words()]
+    words += [(r["word"], r["kana"]) for r in main.load_verbs()]
+    have = set()
+    rows = []
+    if OUT.exists():
+        for line in OUT.read_text(encoding="utf-8").splitlines():
+            if line and not line.startswith("#"):
+                have.add(line.split("\t")[0])
+    todo = [(w, k) for w, k in dict.fromkeys(words) if w not in have]
+    if not todo:
+        print("word_examples.tsv: nothing to add")
+        return
+    # Match like main.WordSet; affixes (～歳) and (て) decoration stripped.
+    bare = {re.sub(r"[～〜]|\(.*?\)", "", w): w for w, _ in todo}
+    targets = main.WordSet((b, dict(todo)[w]) for b, w in bare.items())
+    easy_rows = [r for r in main.load_words() if r["level"]] + main.load_verbs()
+    easy = main.WordSet((r["word"], r["kana"]) for r in easy_rows)
+    best = {}
+    for jpn, eng, ids, toks in sentences():
+        if not MIN_LEN <= len(jpn) <= MAX_LEN:
+            continue
+        for t in toks:
+            b = targets.find(t[:3])
+            if not b:
+                continue
+            hard = sum(1 for o in toks if o is not t and o[0] not in main.SENTENCE_GRAMMAR
+                       and not easy.find(o[:3]))
+            key = (hard, not t[3], len(jpn))
+            if b not in best or key < best[b][0]:
+                best[b] = (key, jpn, eng, ids)
+    _, index = load_full_jmdict()
+    for b, w in bare.items():
+        kana = dict(todo)[w]
+        reg = register(index, b, kana)
+        if b in best:
+            _, jpn, eng, ids = best[b]
+        else:
+            jpn = eng = ids = ""
+        rows.append([w, kana, reg, jpn, eng, ids])
+        print(f"{w} [{reg or '-'}] {jpn or '(no sentence)'} {eng}")
+    found = sum(1 for r in rows if r[3])
+    print(f"word_examples.tsv: {len(rows)} row(s) to add, {found} with a sentence, "
+          f"{sum(1 for r in rows if r[2])} with a register")
+    if write:
+        text = OUT.read_text(encoding="utf-8") if OUT.exists() else HEADER
+        if text and not text.endswith("\n"):
+            text += "\n"
+        OUT.write_text(text + "".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
+    else:
+        print("Dry run; pass --write to apply.")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main_(sys.argv[1:])
