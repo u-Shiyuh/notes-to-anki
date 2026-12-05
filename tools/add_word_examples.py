@@ -56,6 +56,8 @@ HEADER = """\
 #   JmdictFurigana, CC BY-SA 4.0, Doublevil)
 """
 MIN_LEN, MAX_LEN = 6, 28
+# Sentences never used (Tatoeba ids): unpleasant content.
+BAD_IDS = {"293199_110487"}
 # One-kana prefixes: the index can't tell お～ from the interjection お.
 NO_SENTENCE = {"お～", "ご～"}
 REGISTERS = {"hon": "honorific", "hum": "humble", "pol": "polite", "form": "formal",
@@ -70,6 +72,32 @@ def _stem(word):
     """The word without trailing okurigana: 早い -> 早; kana words whole."""
     stem = re.sub(r"[ぁ-ん]+$", "", word)
     return stem or word
+
+
+_ATTACH = re.compile(r"[一-龯々0-9０-９ァ-ヺー]")
+_NUMERAL = re.compile(r"[0-9０-９〇一二三四五六七八九十百千万何数幾]")
+# Counters need a number before them (昨日本: 本 is "book" there); verb
+# suffixes a verb stem (走り始める, not 今始めた).
+COUNTERS = set("本 枚 冊 匹 台 個 杯 回 階 歳 時 分 日 年 週間 時間 か月 月 度 番 軒 円 おき 代".split())
+STEM_SUFFIXES = {"続ける", "始める", "だす", "おわる"}
+
+
+def attached(word, jpn, surface):
+    """An affix must be used as one (2026-12-05, 「目は心の鏡」 on ～目):
+    a counter after a number, a verb suffix after a verb stem, any other
+    kanji suffix (～語, ～家) after a number, kanji or katakana word."""
+    if word[0] not in "～〜":
+        return True
+    bare = word[1:]
+    k = jpn.find(surface)
+    prev = jpn[k - 1] if k > 0 else ""
+    if bare in COUNTERS:
+        return bool(prev and _NUMERAL.match(prev))
+    if bare in STEM_SUFFIXES:
+        return bool(prev) and "\u3041" <= prev <= "\u3096" and prev not in "をがはにでとものへや"
+    if main._KANJI_CHAR.match(bare[:1]):
+        return bool(prev and _ATTACH.match(prev))
+    return True
 
 
 def sentences():
@@ -259,6 +287,8 @@ def main_(argv):
                 continue
             kana = re.sub(r"[～〜]", "", dict(todo)[bare[b]])
             if t[1] and kana and t[1] != kana:    # 辛い read つらい, not からい
+                continue
+            if ids in BAD_IDS or not attached(bare[b], jpn, t[2] or t[0]):
                 continue
             hard = sum(1 for o in toks if o is not t and o[0] not in main.SENTENCE_GRAMMAR
                        and not easy.find(o[:3]))
