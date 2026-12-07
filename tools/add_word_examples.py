@@ -42,7 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from check_data import load_full_jmdict  # noqa: E402
+from check_data import load_full_jmdict, words_of  # noqa: E402
 import main  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,7 +62,11 @@ MIN_LEN, MAX_LEN = 6, 28
 BAD_IDS = {"293199_110487",
            "296383_100654"}  # 鼻が高い: an idiom (proud), not "high" on 高い
 # Hand picks (word -> Tatoeba ids), used whenever the sentence qualifies.
-PICK = {"久しぶり": "71719_234344"}  # the greeting (user, 2026-12-05), not 「ほんと随分…」
+# A pick is used even when the index lists the word inside a phrase
+# (電話をかける), which the matching below can't see.
+PICK = {"久しぶり": "71719_234344",  # the greeting (user, 2026-12-05), not 「ほんと随分…」
+        "かける": "26104_188957",    # 電話をかけた, the card's sense (2026-12-07)
+        "けれども": "299095_104595"}  # indexed as けど
 # One-kana prefixes: the index can't tell お～ from the interjection お.
 NO_SENTENCE = {"お～", "ご～"}
 REGISTERS = {"hon": "honorific", "hum": "humble", "pol": "polite", "form": "formal",
@@ -106,7 +110,9 @@ def attached(word, jpn, surface):
     if bare in COUNTERS:
         return bool(prev and _NUMERAL.match(prev))
     if bare in STEM_SUFFIXES:
-        return bool(prev) and "\u3041" <= prev <= "\u3096" and prev not in "をがはにでとものへや"
+        # A verb stem ends in an i- or e-row kana (読み, 食べ, し), not a
+        # particle (から, に, で, へ, ね) or て.
+        return bool(prev) and prev in "いきぎしじちぢひびぴみりえけげせぜべぺめれ"
     if main._KANJI_CHAR.match(bare[:1]):
         return bool(prev and _ATTACH.match(prev))
     return True
@@ -224,7 +230,14 @@ def sentence_ruby(jpn, toks, furi, readings, index):
         r = word_ruby(head, reading, surf, furi, readings, index)
         out += jpn[i:k] + (r if r is not None else surf)
         i = k + len(surf)
-    return out + jpn[i:]
+    return fix_kuru(out + jpn[i:])
+
+
+def fix_kuru(text):
+    """来る's 来 is く only before る: き in 来た/来て/来ます, こ in
+    来ない/来よう/来られる (the B line gives くる for every form; 2026-12-07)."""
+    text = re.sub(r"\{来\|く\}(?=[たてま])", "{来|き}", text)
+    return re.sub(r"\{来\|く\}(?=[なよらさい])", "{来|こ}", text)
 
 
 def fill_furigana(write):
@@ -257,6 +270,23 @@ def fill_furigana(write):
         OUT.write_text("\n".join(lines), encoding="utf-8")
 
 
+def spellings(index, word, meaning):
+    """The index headwords a kana-only word may stand for: itself, and the
+    forms of the JMdict entries read that way whose glosses share a word
+    with the card's meaning (かける "to make a phone call" is 掛ける, not
+    賭ける "to bet", 2026-12-07; ある "to exist" is 有る, not 或る "a certain").
+    None (no limit) if no entry's glosses match."""
+    want = words_of(meaning) - {"be", "do", "one", "make", "s"}
+    out = set()
+    for entry in index.get(word, []):
+        if not any(k["text"] == word for k in entry["kana"]):
+            continue
+        glosses = " ".join(g["text"] for s in entry["sense"] for g in s["gloss"])
+        if want & words_of(glosses):
+            out |= {k["text"] for k in entry["kanji"] + entry["kana"]}
+    return out | {word} if out else None
+
+
 def register(index, word, kana):
     for entry in index.get(word, []) + index.get(kana, []):
         if (any(k["text"] == word for k in entry["kanji"]) or
@@ -287,8 +317,17 @@ def main_(argv):
     targets = main.WordSet((b, dict(todo)[w]) for b, w in bare.items())
     easy_rows = [r for r in main.load_words() if r["level"]] + main.load_verbs()
     easy = main.WordSet((r["word"], r["kana"]) for r in easy_rows)
+    _, index = load_full_jmdict()
+    meaning = {r["word"]: r["meaning"] for r in main.load_words() + main.load_verbs()}
+    allowed = {b: spellings(index, b, meaning.get(w, ""))
+               for b, w in bare.items() if main._KANA_ONLY.match(b)}
     best = {}
+    picked = {ids: w for w, ids in PICK.items()}
     for jpn, eng, ids, toks in sentences():
+        if ids in picked and picked[ids] in found_ok:
+            b = next(b for b, w in bare.items() if w == picked[ids])
+            best[b] = ((False,), jpn, eng, ids)
+            continue
         if not MIN_LEN <= len(jpn) <= MAX_LEN:
             continue
         for t in toks:
@@ -302,6 +341,8 @@ def main_(argv):
             kana = re.sub(r"[～〜]", "", dict(todo)[bare[b]])
             if t[1] and kana and t[1] != kana:    # 辛い read つらい, not からい
                 continue
+            if allowed.get(b) and t[0] not in allowed[b]:
+                continue
             if ids in BAD_IDS or not attached(bare[b], jpn, t[2] or t[0]):
                 continue
             hard = sum(1 for o in toks if o is not t and o[0] not in main.SENTENCE_GRAMMAR
@@ -312,7 +353,6 @@ def main_(argv):
             key = (PICK.get(bare[b]) != ids, hard, t[4] > 1, not t[3], len(jpn))
             if b not in best or key < best[b][0]:
                 best[b] = (key, jpn, eng, ids)
-    _, index = load_full_jmdict()
     for b, w in bare.items():
         kana = dict(todo)[w]
         reg = register(index, b, kana)
