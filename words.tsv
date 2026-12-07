@@ -454,7 +454,7 @@ n5	テーブル	テーブル	table	noun		house
 n5	テスト	テスト	test	noun (+する)		school
 n5	では	では	then, well, so	conjunction	
 n5	デパート	デパート	department store	noun		places
-n5	でも	でも	but, however	conjunction	
+n5	でも	でも	but, however	conjunction	as a particle after a noun, "even" or "... or something": 子供でもわかる (even a child gets it), お茶でも飲む? (tea or something?) (CG L7)
 n5	テレビ	テレビ	television, TV	noun		house
 n5	ドア	ドア	door (Western style)	noun		house
 n5	トイレ	トイレ	toilet, restroom	noun		house
@@ -599,7 +599,7 @@ n5	～人	～じん	counter for people	counter
 n5	～すぎ	～すぎ	past, too much	suffix	3時すぎ = past three; 食べすぎ = eating too much
 n5	～ずつ	～ずつ	at a time	suffix	
 n5	～台	～だい	counter for machines, vehicles	counter	
-n5	～だけ	～だけ	only ~, just ~, as ~	suffix	
+n5	～だけ	～だけ	only ~, just ~, as ~	suffix	neutral "only": 水だけ飲んだ (I drank only water). Compare ～しか (+ negative verb, "nothing but") and ～ばかり ("nothing but", often a complaint) (CG L7)
 n5	～たち	～たち	plural suffix	suffix	makes people plural: 私たち (we), 子供たち (children). Plainer: ～ら (CG L2)
 n5	～度	～ど	~ times, ~ degrees	counter	
 n5	～など	～など	et cetera	suffix	
@@ -1096,7 +1096,7 @@ n4	～(て) しまう	～(て) しまう	to end up ~	suffix
 n4	お祭り	おまつり	festival	noun		hobbies
 n4	～員	～いん	member of ~	suffix	
 n4	けがする	けがする	to get hurt	する-verb		health
-n4	～ばかり	～ばかり	just did ~, only	suffix	
+n4	～ばかり	～ばかり	just did ~, only	suffix	"nothing but, all the time": 遊んでばかりいる (does nothing but play), often a complaint. Neutral "only" is ～だけ (CG L7)
 n4	～だす	～だす	to start doing ~	suffix	
 n4	チェックする	チェックする	check	する-verb	チェ = チ + small ェ → "che"
 n4	～ちゃん	～ちゃん	suffix for children and close friends	suffix	after a child's or close friend's name: ゆきちゃん. Never your own (CG L2)
@@ -1184,3 +1184,4 @@ n4	～目	～め	~th (ordinal)	suffix	makes an order: 一つ目 (ひとつめ) t
 	マイル	マイル	mile	noun	(CG L3)	
 	インチ	インチ	inch	noun	(CG L3)	
 	ドル	ドル	dollar	noun	5ドル (ごドル) = $5 (CG L3)	
+	～しか	～しか	only ~ (with a negative verb)	suffix	always with a negative verb: 百円しかない (I only have 100 yen); stresses "no more than". Neutral "only" is ～だけ: 百円だけある (CG L7)	

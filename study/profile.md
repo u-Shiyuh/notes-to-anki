@@ -87,6 +87,16 @@ One list across all sources, grouped by topic. Each bullet ends with where it wa
 - Potential ("can"): る→られる (食べられる); う-verbs change the last sound to the e-row + る (書く→書ける, 飲む→飲める); する→できる, 来る→来られる (こられる). (CG L4)
 - Copula です: 犬です; negative 犬じゃありません or 犬じゃないです (plain 犬じゃない). (CG L4)
 
+### Particles
+- を: the direct object (パンを食べる); also the place you leave or move through (家を出る, 公園を歩く), and a job with する (先生をしている, works as a teacher). (CG L7)
+- が: the subject, often new information or the answer to a question: 誰が来た？ 田中さんが来た. (CG L7)
+- に (at, in, to): the target of coming, going, giving or placing (学校に行く, 友達にあげる, 机に置く); where people and things exist (部屋に猫がいる); a fixed time (3時に, 月曜日に; but not relative time: 明日 has no に). (CG L7)
+- で (at, by, in, with): where an action happens (図書館で勉強する), the tool or means (箸で食べる, バスで行く), or the condition (一人で, 全部で). に is where something is; で is where something is done. (CG L7)
+- へ (towards, read え): direction (東京へ行く); close to に. から from, まで until/as far as: 9時から5時まで. (CG L7)
+- と / や / か: と "and" for a full list, also "with" (友達と行く); や "and" for some of a list (パンや卵など); か "or" (コーヒーか紅茶). (CG L7)
+- の links nouns (私の本); は marks the topic (read わ); も "also", replacing は/が/を (私も行く). (CG L7)
+- Only: だけ neutral (水だけ); しか + negative verb, "no more than" (百円しかない); ばかり "nothing but", often a complaint (遊んでばかり). でも after a noun: "even" (子供でも) or "... or something" (お茶でも). (CG L7)
+
 ## Where lesson vocabulary goes
 
 Not here. New words and kanji go into the data files, so they get cards like everything else:
@@ -108,3 +118,4 @@ Short dated entries; the detail goes in the sections above.
   Added: 6 words (リットル センチ ミリ マイル インチ ドル), 9 Numbers & Time cards (何回 1位 5ページ 何ページ 10ページから20ページまで 5分間 1つ目 2番目 3回目), and lesson notes on 十 一つ 一人 何時 ～時間 午後 キロ ～目. No new kanji. Corrected: kiro(meteru) → キロメートル, inichi → インチ; "doru" was listed twice.
 - 2026-11-27: CG L3 addendum (months, dates): 7 month cards (2, 3, 5, 6, 8, 10, 11月) and 3 dates (19日, 30日, 31日) added; ついたち vs いちにち notes on 1日 and 一日.
 - 2026-12-02 · CG Lesson 4 (Basic verb forms: groups, ます/ない/stem, て-form rules, た/なかった, polite forms, progressive, potential, copula です). No new cards; tagged 書く 飲む 犬 する 来る and added conjugation notes on 書く and 飲む. Left out です (grammar, no card).
+- 2026-12-07 · CG Lesson 7 (Particles: を が に で へ から まで と や か の は も だけ しか ばかり でも). Added word ～しか; notes on ～だけ, ～ばかり, でも (particle use). Particles themselves have no cards (grammar, like です in L4); their uses are in the Particles section.
