@@ -50,7 +50,9 @@ HEADER = """\
 # attribution. Word indices via EDRDG's examples.utf. Rows are proposed by
 # tools/add_sentences.py (only sentences readable with studied cards) and
 # edited by hand; put "skip" in the note column to keep a row off the deck.
-id\tjapanese\tenglish\twords\tgrammar\tnote
+# kana: the whole sentence in kana, shown on the back; filled from EDRDG's
+# readings and JmdictFurigana when blank, fix by hand (numbers: ４人 よにん).
+id\tjapanese\tenglish\twords\tgrammar\tnote\tkana
 """
 
 
@@ -97,11 +99,13 @@ def proposals(limit):
 
     picked, texts = [], set(have_text)
     for _, jpn, eng, ids, heads, row_words, grammar in sorted(candidates):
+        if len(picked) >= limit:
+            break
         if jpn in texts or skeletons(heads) & seen:
             continue
         texts.add(jpn)
         seen |= skeletons(heads)
-        picked.append("\t".join([ids, jpn, eng, " ".join(row_words), " ".join(grammar), ""]))
+        picked.append("\t".join([ids, jpn, eng, " ".join(row_words), " ".join(grammar), "", ""]))
         if len(picked) >= limit:
             break
     return picked, len(existing)
@@ -130,6 +134,45 @@ def cli():
         print(f"Appended to {os.path.basename(main.SENTENCE_FILE)}.")
     elif rows:
         print("Dry run; --write to append.")
+    fill_kana(args.write)
+
+
+def fill_kana(write):
+    """Fill blank kana cells (7th column) of sentences.tsv: the sentence's
+    words read by EDRDG's index (B line), split per kanji by JmdictFurigana,
+    as for word_examples.tsv (2026-12-17, user's request). Only blank cells
+    change, so hand fixes stay."""
+    import re
+    import add_word_examples as ex
+    path = Path(main.SENTENCE_FILE)
+    lines = path.read_text(encoding="utf-8").split("\n")
+    want = {}
+    for n, line in enumerate(lines):
+        c = line.split("\t")
+        if line and not line.startswith("#") and c[0] != "id" and not (c + [""] * 7)[6]:
+            want.setdefault(c[0], []).append(n)
+    if not want:
+        print("kana: nothing to fill")
+        return
+    furi, readings = ex.load_furi()
+    _, index = ex.load_full_jmdict()
+    done = []
+    for jpn, _, ids, toks in ex.sentences():
+        for n in want.pop(ids, []):
+            c = (lines[n].split("\t") + [""] * 7)[:7]
+            if c[1] != jpn:
+                continue
+            kana = re.sub(r"\{[^|{}]+\|([^{}]+)\}", r"\1",
+                          ex.sentence_ruby(jpn, toks, furi, readings, index))
+            if re.search(r"[一-龯々0-9０-９]", kana):
+                print(f"  kana: {jpn} → {kana}  (left blank: fill by hand)")
+                continue
+            c[6] = kana
+            lines[n] = "\t".join(c)
+            done.append(kana)
+    print(f"kana: {len(done)} sentence(s) filled" + ("" if write else " (dry run)"))
+    if write and done:
+        path.write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
