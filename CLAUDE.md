@@ -19,9 +19,9 @@ progress. The user studies early N5, mostly through these decks plus textbooks.
 | Numbers & Time | `--seed-numbers` | `numbers.tsv` | real-world formats (3本, 午後2時) |
 | Sentences | `--seed-sentences` | `sentences.tsv` | Tatoeba, from `tools/add_sentences.py` |
 | Kanji Look-alikes | `--seed-lookalikes` | `lookalikes.tsv` | only pairs of studied kanji |
-| Lessons | `--order` | `references.tsv` | fast lane: new cards a lesson mentioned, and their kanji |
+| Lessons | `--order` | `references.tsv` | fast lane: new cards a lesson mentioned, never kanji |
 | Kanji N5-N4 | `--order` | kanji `jlpt` column | fast lane: new N5/N4 kanji |
-| Words::Katakana | `--order` | `words.tsv` | every all-katakana word, for good (lane of Words) |
+| Katakana | `--order` | `words.tsv` | every all-katakana word, for good (lane of Words; own deck since 2026-12-17) |
 | (all new cards) | `--order` | — | lanes first, then study order; needs the helper add-on |
 | (any mode) | `--profile NAME` | — | Anki profile to use; default `User 1` (the user's) |
 

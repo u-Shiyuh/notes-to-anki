@@ -198,8 +198,8 @@ VOCAB_DECK = f"{DECK_ROOT}::Vocab"
 # Fast lanes (2026-11-14, user's request): new cards wait here, with their own
 # daily limit, instead of deep in their home deck's queue; --order moves them
 # in and, once mature, back home (same note, history kept). LESSON_DECK: new
-# Words/Verbs/Core Kanji cards a lesson in references.tsv mentions, and the
-# kanji of those words; BASICS_DECK: other new N5/N4 kanji.
+# Words/Verbs/Numbers cards a lesson in references.tsv mentions, never kanji
+# (2026-12-16); BASICS_DECK: unfinished N5/N4 kanji.
 LESSON_DECK = f"{DECK_ROOT}::Lessons"
 BASICS_DECK = f"{DECK_ROOT}::Kanji N5-N4"
 BASICS_LEVELS = ("5", "4")
@@ -207,12 +207,13 @@ BASICS_LEVELS = ("5", "4")
 # every Words card whose Front is all katakana (コップ, エレベーター) lives
 # here for good, studied or not, unless it is new and a lesson mentions it
 # (then Lessons first). A lane of Words, so the words seed still owns it.
-KATAKANA_DECK = f"{WORD_DECK}::Katakana"  # a subdeck: Words' limit covers it
+KATAKANA_DECK = f"{DECK_ROOT}::Katakana"  # own deck and limit (user moved it out of Words, 2026-12-17)
 _KATAKANA_WORD = re.compile(r"^[ァ-ヺー・]+$")
 MATURE_DAYS = 21                # Anki's "mature": interval of 21 days or more
 # Home deck -> its lanes: a seed treats a card in one of them as in place.
 # Every study deck a lesson can mention belongs here (a future deck too), with
 # the tag its seed gives every note, so its lane cards stay in its seed's scope.
+# Core Kanji keeps LESSON_DECK so a kanji found there is recognised and moved out.
 LANES = {KANJI_DECK: (LESSON_DECK, BASICS_DECK), WORD_DECK: (LESSON_DECK, KATAKANA_DECK),
          VERB_DECK: (LESSON_DECK,), NUMBER_DECK: (LESSON_DECK,)}
 LANE_HOME_TAGS = {WORD_DECK: "word", VERB_DECK: "verb", KANJI_DECK: "core_kanji",
@@ -1334,7 +1335,7 @@ def load_sentences(path=SENTENCE_FILE):
                 cols = line.rstrip("\n").split("\t")
                 if cols[0] == "id":
                     continue
-                sid, japanese, english, words, grammar, note = (cols + [""] * 6)[:6]
+                sid, japanese, english, words, grammar, note, kana = (cols + [""] * 7)[:7]
                 if not (sid and japanese and english):
                     print(f"{os.path.basename(path)}:{n}: needs an id, the Japanese "
                           "and the English", file=sys.stderr)
@@ -1344,7 +1345,8 @@ def load_sentences(path=SENTENCE_FILE):
                     front, _, surface = w.partition("{")
                     pairs.append((front, surface.rstrip("}")))
                 rows.append({"id": sid, "japanese": japanese, "english": english,
-                             "words": pairs, "grammar": grammar.split(), "note": note})
+                             "words": pairs, "grammar": grammar.split(), "note": note,
+                             "kana": kana})
     except OSError as e:
         print(f"Could not read the sentence list: {e}", file=sys.stderr)
         sys.exit(1)
@@ -1373,11 +1375,13 @@ def sentence_word_line(front, surface):
 
 
 def sentence_back(row):
-    """Back layout: the English as the headline, one line per word (form
-    used, dictionary form, reading, meaning), then the note, the grammar
-    words and the Tatoeba attribution in small, faded text."""
+    """Back layout: the whole sentence in kana (2026-12-17, user's request),
+    the English as the headline, one line per word (form used, dictionary
+    form, reading, meaning), then the note, the grammar words and the
+    Tatoeba attribution in small, faded text."""
     esc = html.escape
-    parts = [_HEADLINE.format(esc(row["english"]))]
+    parts = [_LINE.format(esc(row["kana"]))] if row["kana"] else []
+    parts.append(_HEADLINE.format(esc(row["english"])))
     parts += [_LINE.format(esc(sentence_word_line(f, s))) for f, s in row["words"]]
     if row["note"]:
         parts.append(_NOTE.format(esc(row["note"])))
@@ -1789,16 +1793,16 @@ def unlock_words(word_cards):
 
 def fill_lanes(dry_run=False):
     """Move cards between home decks and their fast lanes (LANES). A new card
-    goes to LESSON_DECK if a lesson mentions it (references.tsv; for Core Kanji
-    also a kanji inside a mentioned word), else a new N5/N4 kanji to
-    BASICS_DECK, else it stays home. A katakana word goes to KATAKANA_DECK
+    goes to LESSON_DECK if a lesson mentions it (references.tsv), except kanji,
+    which never sit there (2026-12-16, user's request): a new N5/N4 kanji goes
+    to BASICS_DECK, any other stays in Core Kanji. A katakana word goes to KATAKANA_DECK
     (new and lesson-mentioned: LESSON_DECK first). A mature card (interval >= MATURE_DAYS)
-    goes home; a young one stays where it is, except a young N5/N4 kanji in
-    Core Kanji, which goes to BASICS_DECK (2026-12-05). Runs first in --order. Moving
+    goes home; a young one stays where it is, except a young N5/N4 kanji outside
+    BASICS_DECK, which goes there (2026-12-05), and any other kanji in
+    LESSON_DECK, which goes home. Runs first in --order. Moving
     keeps the note, its format and its review history."""
     _require_anki()
     mentioned = set(references())
-    lesson_kanji = {k for f in mentioned for k in _KANJI_CHAR.findall(f)}
     jlpt = {k: r["jlpt"] for k, r in core_kanji().items()}
 
     def target(home, card):
@@ -1809,19 +1813,13 @@ def fill_lanes(dry_run=False):
             return KATAKANA_DECK
         if card["interval"] >= MATURE_DAYS:
             return home
-        if card["type"] != 0:            # studied but young: stays put,
-            # except a young N5/N4 kanji still at home, which joins
-            # BASICS_DECK so every unfinished N5/N4 kanji is in one deck
-            # (user's request, 2026-12-05, for progress tracking).
-            if (home == KANJI_DECK and card["deckName"] == home
-                    and jlpt.get(kanji_key(front)) in BASICS_LEVELS):
-                return BASICS_DECK
-            return card["deckName"]
         if home == KANJI_DECK:
-            k = kanji_key(front)
-            if k in mentioned or k in lesson_kanji:
-                return LESSON_DECK
-            return BASICS_DECK if jlpt.get(k) in BASICS_LEVELS else home
+            # New or young: every unfinished N5/N4 kanji is in BASICS_DECK
+            # (user's request, 2026-12-05, for progress tracking), the rest at
+            # home. Never LESSON_DECK, even if a lesson mentions it (2026-12-16).
+            return BASICS_DECK if jlpt.get(kanji_key(front)) in BASICS_LEVELS else home
+        if card["type"] != 0:            # studied but young: stays put
+            return card["deckName"]
         return LESSON_DECK if front in mentioned else home
 
     lanes = sorted({lane for ls in LANES.values() for lane in ls})
