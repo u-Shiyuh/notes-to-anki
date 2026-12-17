@@ -1,4 +1,4 @@
-# notion-to-anki
+# notes-to-anki
 
 > **The Notion sync is disabled (2026-11-06).** The Notion ledger is outdated and Anki is now the source of truth, so syncing would overwrite newer cards with stale text. `python main.py` without a `--seed-*` option now exits with an error. The code is kept: set `NOTION_SYNC_ENABLED = True` in `main.py` to turn it back on. The Notion sections below describe it for that case. The seeds work as before and don't need Notion or `.env`.
 
